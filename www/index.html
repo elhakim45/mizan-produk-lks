@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Mizan Produk LKS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#17251e; --ink2:#4c5d53;
+        --line:#d9e2d9; --brand:#0b5a40; --brand2:#0e7250; --brand-soft:#e2efe7;
+        --gold:#a97f22; --gold-soft:#f6ecd2; --ok:#157347; --ok-bg:#e3f2e8;
+        --warn:#96660a; --warn-bg:#faf0d3; --bad:#b02a21; --bad-bg:#fbe7e4;
+        --shadow:0 1px 2px rgba(16,42,30,.06),0 8px 24px rgba(16,42,30,.06);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c130f; --surface:#141d17; --surface2:#1a261e; --ink:#e8efe9; --ink2:#a7b8ab;
+          --line:#2a3a2f; --brand:#3cb68c; --brand2:#55c69e; --brand-soft:#173528;
+          --gold:#d9ae55; --gold-soft:#2e2712; --ok:#5cc98d; --ok-bg:#14301f;
+          --warn:#e3b959; --warn-bg:#33270c; --bad:#f08a80; --bad-bg:#3a1a16;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+
+      /* ---------- header ---------- */
+      header.top{position:relative;overflow:hidden;background:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){header.top{background:#0d2c20}}
+      header.top .pattern{position:absolute;inset:0;opacity:.10;pointer-events:none}
+      header.top .inner{position:relative;max-width:1060px;margin:0 auto;padding:26px 16px 22px}
+      .course-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px}
+      header.top h1{margin:12px 0 6px;font-size:clamp(1.55rem,4.5vw,2.3rem);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+      header.top h1 .ar{font-family:"Amiri",serif;font-weight:400;font-size:.62em;opacity:.85}
+      header.top p{margin:0;max-width:640px;color:rgba(255,255,255,.88);font-size:.95rem}
+      .top-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .top-stats span{font-size:.8rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:8px}
+
+      /* ---------- tabs ---------- */
+      nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+      nav.tabs .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+      nav.tabs .row::-webkit-scrollbar{display:none}
+      .tab-btn{flex:1 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-weight:700;font-size:.92rem;padding:10px 18px;border-radius:999px;cursor:pointer;transition:.15s}
+      .tab-btn[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){.tab-btn[aria-selected="true"]{color:#08130d}}
+      section.panel{display:none}
+      section.panel.active{display:block;animation:fade .25s ease}
+      @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion: reduce){section.panel.active{animation:none}html{scroll-behavior:auto}}
+
+      /* ---------- product chips ---------- */
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+      .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+      .chip .ar{font-family:"Amiri",serif;font-weight:400;color:var(--gold);font-size:1.05rem;line-height:1}
+      .chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+      @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:var(--brand2)}}
+      .prod{display:none}
+      .prod.active{display:block}
+
+      /* ---------- layout & cards ---------- */
+      .grid{display:grid;grid-template-columns:1fr;gap:16px}
+      .grid>*{min-width:0}
+      @media (min-width:880px){.grid{grid-template-columns:400px 1fr}}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+      .card h2{margin:0 0 4px;font-size:1.15rem;font-weight:800}
+      .card h3{margin:0 0 10px;font-size:1rem;font-weight:800}
+      .desc{color:var(--ink2);font-size:.9rem;margin:0 0 16px}
+      .ar-inline{font-family:"Amiri",serif;color:var(--gold)}
+
+      /* ---------- form ---------- */
+      .field{margin-bottom:14px}
+      .field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:6px}
+      .field .hint{font-weight:500;color:var(--ink2);font-size:.76rem;margin-top:4px}
+      .money-wrap{position:relative}
+      .money-wrap::before{content:"Rp";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink2);font-size:.9rem}
+      input[type="text"],input[type="number"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+      .money-wrap input{padding-left:38px}
+      input:focus,select:focus{border-color:var(--brand)}
+      .range-row{display:flex;align-items:center;gap:12px}
+      .range-row input[type="range"]{flex:1;accent-color:var(--brand);min-height:2.25rem}
+      .range-val{font-weight:800;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+      .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+      .seg button{flex:1;font:inherit;font-weight:700;font-size:.85rem;background:var(--surface);color:var(--ink2);border:0;padding:9px 6px;cursor:pointer}
+      .seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#08130d}}
+      .switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+      .switch-row .lbl{font-size:.88rem;font-weight:700}
+      .switch-row .lbl small{display:block;font-weight:500;color:var(--ink2);font-size:.76rem}
+      .switch{position:relative;width:52px;height:30px;flex:0 0 auto}
+      .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+      .switch .track{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.15s;pointer-events:none}
+      .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+      .switch input:checked + .track{background:var(--brand)}
+      .switch input:checked + .track::after{transform:translateX(22px)}
+      .switch input:focus-visible + .track{outline:2px solid var(--brand);outline-offset:2px}
+
+      /* ---------- results ---------- */
+      .hero-num{background:var(--brand);color:#fff;border-radius:12px;padding:18px;margin-bottom:14px}
+      @media (prefers-color-scheme: dark){.hero-num{background:#0d2c20}}
+      .hero-num .k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+      .hero-num .v{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+      .hero-num .s{font-size:.85rem;opacity:.9}
+      .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+      @media (min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
+      .stat{background:var(--surface2);border-radius:10px;padding:12px 14px}
+      .stat .k{font-size:.74rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+      .stat .v{font-size:1.02rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+      .stat .v small{font-size:.75rem;font-weight:600;color:var(--ink2)}
+      .bar{margin:4px 0 14px}
+      .bar .track{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--surface2)}
+      .bar .a{background:var(--brand)}
+      .bar .b{background:var(--gold)}
+      .bar .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;font-weight:600;color:var(--ink2);margin-top:6px}
+      .bar .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+      .note{border-radius:10px;padding:13px 15px;font-size:.87rem;margin-top:14px}
+      .note.fiqh{background:var(--gold-soft);border:1px solid var(--gold)}
+      .note.fiqh b{color:var(--gold)}
+      .note.info{background:var(--brand-soft)}
+      .note p{margin:0 0 6px}.note p:last-child{margin:0}
+      .note ul{margin:6px 0 0;padding-left:18px}.note li{margin:3px 0}
+      .fatwa-ref{font-size:.78rem;font-weight:700;color:var(--ink2);margin-top:10px}
+
+      /* ---------- schedule table ---------- */
+      .sched-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 8px}
+      .sched-tools h3{margin:0}
+      .btn{font:inherit;font-weight:700;font-size:.85rem;border:1.5px solid var(--brand);color:var(--brand);background:transparent;border-radius:9px;padding:8px 14px;cursor:pointer;min-height:2.25rem}
+      .btn.solid{background:var(--brand);color:#fff}
+      @media (prefers-color-scheme: dark){.btn.solid{color:#08130d}}
+      table.sched{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+      table.sched th{ text-align:right;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);padding:7px 6px;border-bottom:2px solid var(--line)}
+      table.sched th:first-child,table.sched td:first-child{text-align:center}
+      table.sched td{text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+      table.sched tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+      .sched-note{font-size:.74rem;color:var(--ink2);font-weight:600;margin-top:6px}
+      @media (max-width:560px){
+        table.sched{font-size:.7rem}
+        table.sched th,table.sched td{padding:5px 2px}
+        table.sched th{font-size:.62rem}
+        .sched-scroll{padding:0 4px}
+      }
+      .sched-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+      @media (max-width:560px){
+        nav.tabs .row{flex-wrap:wrap;overflow-x:visible}
+        .tab-btn{flex:1 1 calc(50% - 8px);font-size:.85rem;padding:9px 10px}
+      }
+
+      /* ---------- checker ---------- */
+      .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+      .q .qt{font-weight:700;font-size:.94rem;display:flex;gap:10px}
+      .q .qt .no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+      .q .tag{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+      .tag.rukun{background:var(--bad-bg);color:var(--bad)}
+      .tag.syarat{background:var(--warn-bg);color:var(--warn)}
+      .q .yn{display:flex;gap:8px;margin-top:10px}
+      .q .yn button{flex:1;font:inherit;font-weight:700;font-size:.88rem;padding:9px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+      .q .yn button.sel-y{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+      .q .yn button.sel-n{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+      .q .expl{display:none;margin-top:10px;font-size:.85rem;border-radius:8px;padding:10px 12px}
+      .q .expl.show{display:block}
+      .q .expl.bad{background:var(--bad-bg)}
+      .q .expl.warn{background:var(--warn-bg)}
+      .verdict{border-radius:12px;padding:18px;margin:16px 0;display:none}
+      .verdict.show{display:block}
+      .verdict .vt{font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:10px}
+      .verdict p{margin:6px 0 0;font-size:.9rem}
+      .verdict.ok{background:var(--ok-bg);border:1.5px solid var(--ok)}
+      .verdict.warn{background:var(--warn-bg);border:1.5px solid var(--warn)}
+      .verdict.bad{background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .progress-line{font-size:.85rem;font-weight:700;color:var(--ink2);margin:10px 0}
+
+      /* ---------- materi ---------- */
+      details.mat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+      details.mat summary{cursor:pointer;padding:18px 20px;font-weight:800;font-size:1.02rem;list-style:none;display:flex;align-items:center;gap:10px;min-height:2.25rem}
+      details.mat summary::-webkit-details-marker{display:none}
+      details.mat summary .ar{font-family:"Amiri",serif;font-weight:400;color:var(--gold);font-size:1.25rem}
+      details.mat summary .chev{margin-left:auto;color:var(--ink2);transition:.2s}
+      details.mat[open ] summary .chev{transform:rotate(180deg)}
+      details.mat .body{padding:0 20px 20px}
+      details.mat h4{margin:16px 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--brand)}
+      details.mat p{margin:0 0 8px;font-size:.92rem}
+      details.mat ul,details.mat ol{margin:0;padding-left:20px;font-size:.92rem}
+      details.mat li{margin:4px 0}
+      .steps{counter-reset:st;list-style:none;padding:0!important}
+      .steps li{counter-increment:st;position:relative;padding-left:38px;margin:10px 0!important}
+      .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+      @media (prefers-color-scheme: dark){.steps li::before{color:#08130d}}
+      .cmp{display:grid;gap:12px}
+      @media (min-width:880px){.cmp{grid-template-columns:1fr 1fr}}
+      .cmp .cc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+      .cmp .cc h4{margin:0 0 8px;font-size:.95rem}
+      .cmp dl{margin:0;font-size:.87rem}
+      .cmp dt{font-weight:700;color:var(--ink2);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+      .cmp dd{margin:2px 0 0}
+
+      /* ---------- quiz ---------- */
+      .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;color:var(--ink2);margin-bottom:8px}
+      .qbar{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+      .qbar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+      .quiz-q{font-size:1.05rem;font-weight:700;margin:0 0 14px}
+      .opts{display:grid;gap:9px}
+      .opt{font:inherit;text-align:left;font-weight:600;font-size:.93rem;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:11px;padding:13px 15px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+      .opt .ol{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800}
+      .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+      .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+      .opt:disabled{cursor:default;opacity:.92}
+      .quiz-expl{display:none;margin-top:14px;border-radius:10px;padding:13px 15px;font-size:.89rem;background:var(--brand-soft)}
+      .quiz-expl.show{display:block}
+      .quiz-nav{margin-top:16px;display:flex;justify-content:flex-end}
+      .score-big{font-size:2.6rem;font-weight:800;text-align:center;line-height:1}
+      .hidden{display:none!important}
+      footer{margin-top:36px;font-size:.8rem;color:var(--ink2);text-align:center}
+    
+      .update-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1b5e3b;color:#fff;border-radius:14px;padding:14px 18px;margin:18px auto 0;max-width:1060px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+      .update-banner[hidden]{display:none}
+      .update-banner .ub-text{flex:1;min-width:200px;font-size:.95rem}
+      .update-banner .ub-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      .ub-btn{background:#fff;color:#1b5e3b;padding:10px 18px;min-height:44px;font-size:.92rem;text-decoration:none;border-radius:10px;font-weight:700}
+      .ub-close{border:0;background:transparent;color:inherit;font-size:1.05rem;line-height:1;cursor:pointer;width:40px;height:40px;border-radius:50%}
+      .ver-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+      .link-btn{border:0;background:none;color:#1b5e3b;font:inherit;font-weight:700;cursor:pointer;padding:4px 2px;text-decoration:underline}
+</style>
+  </head>
+  <body>
+    <header class="top">
+      <svg class="pattern" width="100%" height="100%" aria-hidden="true"><defs><pattern id="star8" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6 L35 21 L50 28 L35 35 L28 50 L21 35 L6 28 L21 21 Z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="28" cy="28" r="3.2" fill="none" stroke="#fff" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#star8)"/></svg>
+      <div class="inner">
+        <span class="course-tag">Fikih Produk LKS · Semester 5 · Prodi HES</span>
+        <h1>Simulator Produk Lembaga Keuangan Syariah <span class="ar">محاكاة منتجات المؤسسات المالية الإسلامية</span></h1>
+        <p>Latihan menghitung angsuran murabahah, bagi hasil mudharabah dan musyarakah, serta cicilan ijarah — lengkap dengan pemeriksa keabsahan akad berdasarkan Fatwa DSN-MUI. Bekal praktik untuk Account Officer, front/back office bank syariah, BPRS, dan BMT.</p>
+        <div class="top-stats">
+          <span>4 akad pembiayaan &amp; jasa</span><span>Pemeriksa rukun &amp; syarat akad</span><span>10 soal latihan kasus</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <nav class="tabs" aria-label="Menu utama">
+        <div class="row" role="tablist">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="simulasi">Simulasi Produk</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="cek">Cek Keabsahan Akad</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="materi">Materi Akad</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="latihan">Latihan</button>
+        </div>
+      </nav>
+
+      <!-- ================= SIMULASI ================= -->
+      <section class="panel active" id="panel-simulasi">
+        <div class="chips" role="group" aria-label="Pilih produk">
+          <button class="chip" data-prod="murabahah" aria-pressed="true">Murabahah <span class="ar">المرابحة</span></button>
+          <button class="chip" data-prod="mudharabah" aria-pressed="false">Mudharabah <span class="ar">المضاربة</span></button>
+          <button class="chip" data-prod="musyarakah" aria-pressed="false">Musyarakah <span class="ar">المشاركة</span></button>
+          <button class="chip" data-prod="ijarah" aria-pressed="false">Ijarah <span class="ar">الإجارة</span></button>
+        </div>
+
+        <!-- MURABAHAH -->
+        <div class="prod active" id="prod-murabahah">
+          <div class="grid">
+            <div class="card">
+              <h2>Murabahah — Jual Beli dengan Margin</h2>
+              <p class="desc">Bank membeli barang yang dibutuhkan nasabah, lalu menjualnya kembali dengan harga perolehan ditambah margin yang disepakati. Angsuran bersifat tetap sampai lunas.</p>
+              <div class="field">
+                <label for="mb-harga">Harga perolehan barang (harga beli bank)</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="mb-harga" value="120.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="mb-margin">Margin keuntungan bank</label>
+                <div class="range-row">
+                  <input type="range" id="mb-margin" min="1" max="40" step="0.5" value="12" />
+                  <span class="range-val" id="mb-margin-val">12%</span>
+                </div>
+                <div class="hint">Persentase dari harga perolehan, untuk keseluruhan tenor. Setara ±<span id="mb-margin-yr">12,0</span>% per tahun.</div>
+              </div>
+              <div class="field">
+                <label for="mb-tenor">Tenor (bulan)</label>
+                <div class="range-row">
+                  <input type="range" id="mb-tenor" min="3" max="60" step="1" value="24" />
+                  <span class="range-val" id="mb-tenor-val">24 bln</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mb-um">Uang muka / urbun (opsional)</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="mb-um" value="20.000.000" /></div>
+                <div class="hint">Uang muka mengurangi jumlah yang diangsur, bukan mengurangi harga jual.</div>
+              </div>
+              <div class="note fiqh">
+                <p><b>Catatan fikih.</b> Murabahah adalah jual beli amanah: bank wajib menyampaikan harga perolehan secara jujur. Bank harus memiliki barang terlebih dahulu sebelum menjualnya kepada nasabah — bila nasabah yang membeli, gunakan akad wakalah terlebih dahulu.</p>
+                <div class="fatwa-ref">Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 tentang Murabahah</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Hasil Perhitungan</h3>
+              <div class="hero-num">
+                <div class="k">Angsuran per bulan</div>
+                <div class="v" id="mb-angsuran">Rp 0</div>
+                <div class="s" id="mb-angsuran-sub">selama 24 bulan</div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="k">Margin bank</div><div class="v" id="mb-margin-rp">Rp 0</div></div>
+                <div class="stat"><div class="k">Harga jual ke nasabah</div><div class="v" id="mb-jual">Rp 0</div></div>
+                <div class="stat"><div class="k">Total diangsur (setelah uang muka)</div><div class="v" id="mb-total">Rp 0</div></div>
+              </div>
+              <div class="bar">
+                <div class="track"><div class="a" id="mb-bar-a" style="width:70%"></div><div class="b" id="mb-bar-b" style="width:30%"></div></div>
+                <div class="legend"><span><i style="background:var(--brand)"></i>Pokok (harga perolehan)</span><span><i style="background:var(--gold)"></i>Margin</span></div>
+              </div>
+              <div class="sched-tools">
+                <h3>Jadwal Angsuran</h3>
+                <button class="btn" id="mb-toggle-sched" type="button">Lihat semua bulan</button>
+              </div>
+              <div class="sched-scroll">
+                <table class="sched">
+                  <thead><tr><th>Bln</th><th>Angsuran</th><th>Pokok</th><th>Margin</th><th>Sisa</th></tr></thead>
+                  <tbody id="mb-sched"></tbody>
+                </table>
+              </div>
+              <div class="sched-note">Seluruh angka pada jadwal dalam Rupiah (Rp).</div>
+              <div class="note info">
+                <p><b>Cara membaca jadwal.</b> Angsuran murabahah bersifat flat: porsi pokok dan margin sama setiap bulan karena harga jual sudah tetap sejak akad. Berbeda dengan bunga bank konvensional yang dihitung dari sisa pinjaman, margin murabahah tidak berubah meski nasabah melunasi lebih awal — bank boleh memberi potongan (muqasah) tetapi tidak boleh diperjanjikan di awal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MUDHARABAH -->
+        <div class="prod" id="prod-mudharabah">
+          <div class="grid">
+            <div class="card">
+              <h2>Mudharabah — Bagi Hasil Modal–Pengelola</h2>
+              <p class="desc">Bank sebagai shahibul maal menyerahkan modal 100%; nasabah sebagai mudharib mengelola usaha. Keuntungan dibagi menurut nisbah, kerugian finansial ditanggung pemilik modal kecuali kelalaian pengelola.</p>
+              <div class="field">
+                <label for="md-modal">Modal dari bank (shahibul maal)</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="md-modal" value="100.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="md-laba">Proyeksi keuntungan usaha per bulan</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="md-laba" value="4.000.000" /></div>
+                <div class="hint">Keuntungan riil usaha nasabah per bulan (proyeksi untuk simulasi; realisasi bisa berbeda).</div>
+              </div>
+              <div class="field">
+                <label for="md-nisbah">Nisbah bagi hasil untuk bank</label>
+                <div class="range-row">
+                  <input type="range" id="md-nisbah" min="5" max="95" step="1" value="40" />
+                  <span class="range-val" id="md-nisbah-val">40%</span>
+                </div>
+                <div class="hint">Nasabah (mudharib) menerima <span id="md-nisbah-nas">60</span>%. Nisbah wajib berupa persentase dari keuntungan — bukan nominal tetap.</div>
+              </div>
+              <div class="field">
+                <label for="md-tenor">Jangka waktu kerja sama (bulan)</label>
+                <div class="range-row">
+                  <input type="range" id="md-tenor" min="3" max="60" step="1" value="12" />
+                  <span class="range-val" id="md-tenor-val">12 bln</span>
+                </div>
+              </div>
+              <div class="switch-row">
+                <span class="lbl">Simulasikan bulan merugi<small>Lihat siapa menanggung kerugian usaha</small></span>
+                <span class="switch"><input type="checkbox" id="md-rugi-on" /><span class="track"></span></span>
+              </div>
+              <div class="field hidden" id="md-rugi-wrap">
+                <label for="md-rugi">Jumlah kerugian pada bulan tersebut</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="md-rugi" value="3.000.000" /></div>
+              </div>
+              <div class="note fiqh">
+                <p><b>Catatan fikih.</b> Mudharib tidak boleh diminta menjamin pengembalian modal, kecuali terbukti lalai, melanggar syarat, atau menyalahgunakan dana (ta'addi, taqshir, mukhalafah). Menetapkan penghasilan tetap bagi bank mengubah akad ini menjadi pinjaman berbunga.</p>
+                <div class="fatwa-ref">Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah (Qiradh)</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Hasil Perhitungan</h3>
+              <div class="hero-num">
+                <div class="k">Bagi hasil bank per bulan</div>
+                <div class="v" id="md-bh-bank">Rp 0</div>
+                <div class="s" id="md-bh-sub">dari proyeksi keuntungan usaha nasabah</div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="k">Bagi hasil nasabah / bln</div><div class="v" id="md-bh-nas">Rp 0</div></div>
+                <div class="stat"><div class="k">Total bagi hasil bank</div><div class="v" id="md-total-bank">Rp 0</div></div>
+                <div class="stat"><div class="k">Imbal hasil efektif bank</div><div class="v" id="md-eff">0% <small>/ tahun</small></div></div>
+              </div>
+              <div class="bar">
+                <div class="track"><div class="a" id="md-bar-a" style="width:40%"></div><div class="b" id="md-bar-b" style="width:60%"></div></div>
+                <div class="legend"><span><i style="background:var(--brand)"></i>Bank (shahibul maal)</span><span><i style="background:var(--gold)"></i>Nasabah (mudharib)</span></div>
+              </div>
+              <div id="md-rugi-box" class="note hidden" style="background:var(--bad-bg)">
+                <p><b>Jika usaha merugi <span id="md-rugi-jml"></span> dalam satu bulan:</b> kerugian finansial ditanggung bank sebagai pemilik modal — nilai modal bank berkurang sebesar kerugian tersebut. Nasabah tidak menerima bagi hasil dan kehilangan jerih payahnya, tetapi tidak wajib mengganti kerugian, kecuali kerugian itu akibat kelalaian atau pelanggaran nasabah.</p>
+              </div>
+              <div class="note info">
+                <p><b>Praktik di LKS.</b> Karena bagi hasil bergantung pada laba riil, Account Officer wajib memantau laporan usaha nasabah secara berkala. Sebagian LKS memakai pendekatan revenue sharing (dari pendapatan kotor) untuk mengurangi risiko nasabah melaporkan laba lebih kecil — pilihan metode harus dinyatakan jelas di dalam akad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MUSYARAKAH -->
+        <div class="prod" id="prod-musyarakah">
+          <div class="grid">
+            <div class="card">
+              <h2>Musyarakah — Kemitraan Modal Bersama</h2>
+              <p class="desc">Bank dan nasabah sama-sama menyertakan modal. Keuntungan dibagi menurut nisbah kesepakatan — boleh berbeda dari porsi modal — sedangkan kerugian wajib dibagi persis menurut porsi modal masing-masing.</p>
+              <div class="field">
+                <label for="ms-bank">Modal bank</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ms-bank" value="150.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="ms-nas">Modal nasabah</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ms-nas" value="50.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="ms-nisbah">Nisbah keuntungan untuk bank</label>
+                <div class="range-row">
+                  <input type="range" id="ms-nisbah" min="5" max="95" step="1" value="60" />
+                  <span class="range-val" id="ms-nisbah-val">60%</span>
+                </div>
+                <div class="hint">Porsi modal bank saat ini <b id="ms-porsi">75%</b> — nisbah laba boleh berbeda dari angka ini, nisbah rugi tidak.</div>
+              </div>
+              <div class="field">
+                <label for="ms-laba">Proyeksi keuntungan usaha per bulan</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ms-laba" value="6.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="ms-tenor">Jangka waktu kemitraan (bulan)</label>
+                <div class="range-row">
+                  <input type="range" id="ms-tenor" min="3" max="60" step="1" value="12" />
+                  <span class="range-val" id="ms-tenor-val">12 bln</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ms-rugi">Simulasi kerugian satu bulan (untuk melihat pembagian rugi)</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ms-rugi" value="10.000.000" /></div>
+              </div>
+              <div class="note fiqh">
+                <p><b>Catatan fikih.</b> Kaidah yang berlaku: <i>al-kharaj bi al-dhaman</i> — keuntungan mengikuti kesepakatan, kerugian mengikuti modal. Klausul yang membebankan kerugian tidak sesuai porsi modal (misalnya 50:50 padahal modal 75:25) membuat akad cacat.</p>
+                <div class="fatwa-ref">Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Hasil Perhitungan</h3>
+              <div class="hero-num">
+                <div class="k">Bagian keuntungan bank per bulan</div>
+                <div class="v" id="ms-bh-bank">Rp 0</div>
+                <div class="s" id="ms-bh-sub">nisbah 60% dari proyeksi keuntungan</div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="k">Total modal usaha</div><div class="v" id="ms-total-modal">Rp 0</div></div>
+                <div class="stat"><div class="k">Bagian nasabah / bln</div><div class="v" id="ms-bh-nas">Rp 0</div></div>
+                <div class="stat"><div class="k">Total keuntungan bank</div><div class="v" id="ms-total-bank">Rp 0</div></div>
+              </div>
+              <div class="bar">
+                <div class="track"><div class="a" id="ms-bar-a" style="width:60%"></div><div class="b" id="ms-bar-b" style="width:40%"></div></div>
+                <div class="legend"><span><i style="background:var(--brand)"></i>Bank — nisbah laba</span><span><i style="background:var(--gold)"></i>Nasabah — nisbah laba</span></div>
+              </div>
+              <h3 style="margin-top:18px">Jika Bulan Ini Merugi</h3>
+              <div class="stats" style="grid-template-columns:1fr 1fr">
+                <div class="stat"><div class="k">Rugi ditanggung bank</div><div class="v" id="ms-rugi-bank" style="color:var(--bad)">Rp 0</div></div>
+                <div class="stat"><div class="k">Rugi ditanggung nasabah</div><div class="v" id="ms-rugi-nas" style="color:var(--bad)">Rp 0</div></div>
+              </div>
+              <div class="note info">
+                <p><b>Perhatikan perbedaannya.</b> Keuntungan dibagi menurut <b>nisbah kesepakatan</b> (<span id="ms-cmp-nisbah">60:40</span>), tetapi kerugian dibagi menurut <b>porsi modal</b> (<span id="ms-cmp-modal">75:25</span>). Inilah titik yang paling sering diuji dalam seleksi kerja analis pembiayaan syariah — dan paling sering keliru di klausul akad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IJARAH -->
+        <div class="prod" id="prod-ijarah">
+          <div class="grid">
+            <div class="card">
+              <h2>Ijarah — Sewa Manfaat Aset</h2>
+              <p class="desc">Bank membeli aset (mesin, kendaraan, ruko), lalu menyewakan manfaatnya kepada nasabah dengan ujrah yang disepakati. Kepemilikan aset tetap pada bank selama masa sewa.</p>
+              <div class="field">
+                <label for="ij-harga">Harga perolehan aset oleh bank</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ij-harga" value="240.000.000" /></div>
+              </div>
+              <div class="field">
+                <label>Dasar perhitungan ujrah</label>
+                <div class="seg" role="group" aria-label="Dasar ujrah">
+                  <button type="button" id="ij-mode-pct" aria-pressed="true">% dari harga aset</button>
+                  <button type="button" id="ij-mode-nom" aria-pressed="false">Nominal per bulan</button>
+                </div>
+              </div>
+              <div class="field" id="ij-pct-wrap">
+                <label for="ij-pct">Total ujrah selama tenor</label>
+                <div class="range-row">
+                  <input type="range" id="ij-pct" min="2" max="60" step="1" value="20" />
+                  <span class="range-val" id="ij-pct-val">20%</span>
+                </div>
+                <div class="hint">Dari harga aset, untuk keseluruhan tenor.</div>
+              </div>
+              <div class="field hidden" id="ij-nom-wrap">
+                <label for="ij-nom">Ujrah per bulan</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ij-nom" value="4.000.000" /></div>
+              </div>
+              <div class="field">
+                <label for="ij-tenor">Tenor sewa (bulan)</label>
+                <div class="range-row">
+                  <input type="range" id="ij-tenor" min="3" max="60" step="1" value="24" />
+                  <span class="range-val" id="ij-tenor-val">24 bln</span>
+                </div>
+              </div>
+              <div class="switch-row">
+                <span class="lbl">IMBT — berakhir dengan kepemilikan<small>Ijarah Muntahiya bi al-Tamlik: aset berpindah ke nasabah di akhir masa sewa</small></span>
+                <span class="switch"><input type="checkbox" id="ij-imbt" /><span class="track"></span></span>
+              </div>
+              <div class="field hidden" id="ij-alih-wrap">
+                <label for="ij-alih">Harga pengalihan di akhir masa sewa</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="ij-alih" value="1.000.000" /></div>
+                <div class="hint">Isi 0 bila pengalihan dilakukan dengan hibah.</div>
+              </div>
+              <div class="note fiqh">
+                <p><b>Catatan fikih.</b> Selama akad ijarah, risiko kerusakan besar dan biaya pemeliharaan pokok aset ditanggung bank sebagai pemilik; penyewa hanya menanggung pemeliharaan ringan dan kerusakan akibat kelalaiannya. Janji pemindahan kepemilikan pada IMBT (wa'd) harus terpisah dari akad ijarah itu sendiri.</p>
+                <div class="fatwa-ref">Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Ijarah; No. 27/DSN-MUI/III/2002 tentang IMBT</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Hasil Perhitungan</h3>
+              <div class="hero-num">
+                <div class="k">Ujrah (sewa) per bulan</div>
+                <div class="v" id="ij-ujrah">Rp 0</div>
+                <div class="s" id="ij-ujrah-sub">dibayar nasabah setiap bulan selama masa sewa</div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="k">Total ujrah diterima bank</div><div class="v" id="ij-total-ujrah">Rp 0</div></div>
+                <div class="stat"><div class="k">Total pembayaran nasabah</div><div class="v" id="ij-total-bayar">Rp 0</div></div>
+                <div class="stat"><div class="k">Imbal hasil bank atas aset</div><div class="v" id="ij-eff">0% <small>/ tahun</small></div></div>
+              </div>
+              <div class="sched-tools">
+                <h3>Jadwal Pembayaran Sewa</h3>
+                <button class="btn" id="ij-toggle-sched" type="button">Lihat semua bulan</button>
+              </div>
+              <div class="sched-scroll">
+                <table class="sched">
+                  <thead><tr><th>Bln</th><th>Ujrah</th><th>Akumulasi</th><th>Sisa Bulan</th></tr></thead>
+                  <tbody id="ij-sched"></tbody>
+                </table>
+              </div>
+              <div class="sched-note">Seluruh angka pada jadwal dalam Rupiah (Rp).</div>
+              <div class="note info" id="ij-imbt-note">
+                <p><b>Ijarah murni.</b> Di akhir masa sewa aset kembali kepada bank. Bank dapat menyewakannya lagi, menjualnya di pasar, atau menawarkan pembelian kepada nasabah melalui akad jual beli baru yang terpisah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CEK AKAD ================= -->
+      <section class="panel" id="panel-cek">
+        <div class="card" style="margin-bottom:14px">
+          <h2>Pemeriksa Keabsahan Akad</h2>
+          <p class="desc" style="margin-bottom:12px">Pilih akad, lalu jawab kondisi praktiknya seperti yang tertulis di dokumen akad atau yang terjadi di lapangan. Pertanyaan bertanda <b>Rukun</b> bersifat menentukan: bila tidak terpenuhi, akad tidak sah. Pertanyaan <b>Syarat</b> yang tidak terpenuhi membuat akad cacat (fasid) dan wajib diperbaiki.</p>
+          <div class="chips" style="margin:0" role="group" aria-label="Pilih akad untuk diperiksa">
+            <button class="chip chk-chip" data-chk="murabahah" aria-pressed="true">Murabahah</button>
+            <button class="chip chk-chip" data-chk="mudharabah" aria-pressed="false">Mudharabah</button>
+            <button class="chip chk-chip" data-chk="musyarakah" aria-pressed="false">Musyarakah</button>
+            <button class="chip chk-chip" data-chk="ijarah" aria-pressed="false">Ijarah</button>
+          </div>
+          <div class="progress-line" id="chk-progress">Terjawab 0 dari 6 pertanyaan</div>
+          <div class="verdict" id="chk-verdict"></div>
+          <div id="chk-list"></div>
+          <button class="btn" id="chk-reset" type="button">Ulangi pemeriksaan</button>
+        </div>
+      </section>
+
+      <!-- ================= MATERI ================= -->
+      <section class="panel" id="panel-materi">
+        <div id="materi-list"></div>
+        <h3 style="margin:22px 0 12px;font-size:1.05rem">Perbandingan Empat Akad</h3>
+        <div class="cmp" id="cmp-grid"></div>
+        <div class="note info" style="margin-top:16px">
+          <p><b>Rujukan utama.</b> Fatwa DSN-MUI No. 04 (Murabahah), No. 07 (Mudharabah), No. 08 (Musyarakah), No. 09 (Ijarah), dan No. 27 (IMBT); Kompilasi Hukum Ekonomi Syariah (KHES) Buku II tentang Akad; serta UU No. 21 Tahun 2008 tentang Perbankan Syariah.</p>
+        </div>
+      </section>
+
+      <!-- ================= LATIHAN ================= -->
+      <section class="panel" id="panel-latihan">
+        <div class="card" id="quiz-box">
+          <div class="quiz-meta"><span id="quiz-step">Soal 1 dari 10</span><span id="quiz-score">Skor: 0</span></div>
+          <div class="qbar"><i id="quiz-bar"></i></div>
+          <p class="quiz-q" id="quiz-q"></p>
+          <div class="opts" id="quiz-opts"></div>
+          <div class="quiz-expl" id="quiz-expl"></div>
+          <div class="quiz-nav">
+            <button class="btn solid hidden" id="quiz-next" type="button">Soal berikutnya</button>
+          </div>
+        </div>
+        <div class="card hidden" id="quiz-done" style="text-align:center">
+          <div class="score-big" id="final-score">0/10</div>
+          <p id="final-msg" style="color:var(--ink2);max-width:480px;margin:12px auto 20px"></p>
+          <button class="btn solid" id="quiz-restart" type="button">Ulangi latihan</button>
+        </div>
+      </section>
+
+      <div class="update-banner" id="updateBanner" hidden>
+        <div class="ub-text" id="updateText">Versi baru tersedia.</div>
+        <div class="ub-actions"><a class="ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-produk-lks/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a><button class="ub-close" id="updateClose" aria-label="Tutup">✕</button></div>
+      </div>
+      <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
+        <div class="ver-line"><span>Versi aplikasi 1.0.1</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+      </footer>
+    </div>
+    <script>
+    /* ================= utilities ================= */
+    var $ = function(id){ return document.getElementById(id); };
+    function fmt(n){
+      n = Math.round(n);
+      var s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return (n < 0 ? "-Rp " : "Rp ") + s;
+    }
+    function fmtPlain(n){
+      n = Math.round(n);
+      return Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    function parseMoney(el){
+      var v = (el.value || "").replace(/[^\d]/g, "");
+      return v === "" ? 0 : parseInt(v, 10);
+    }
+    function bindMoney(id, onChange){
+      var el = $(id);
+      el.addEventListener("input", function(){
+        var raw = el.value.replace(/[^\d]/g, "");
+        el.value = raw === "" ? "" : parseInt(raw, 10).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        onChange();
+      });
+    }
+    function bindRange(id, valId, suffix, onChange){
+      var el = $(id);
+      el.addEventListener("input", function(){
+        $(valId).textContent = el.value + suffix;
+        onChange();
+      });
+    }
+    function pct1(x){ return x.toFixed(1).replace(".", ","); }
+
+    /* ================= tabs ================= */
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    tabBtns.forEach(function(b){
+      b.addEventListener("click", function(){
+        tabBtns.forEach(function(x){ x.setAttribute("aria-selected", "false"); });
+        b.setAttribute("aria-selected", "true");
+        document.querySelectorAll("section.panel").forEach(function(p){ p.classList.remove("active"); });
+        $("panel-" + b.getAttribute("data-tab")).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* ================= product chips ================= */
+    var chips = document.querySelectorAll(".chip[data-prod]");
+    chips.forEach(function(c){
+      c.addEventListener("click", function(){
+        chips.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+        c.setAttribute("aria-pressed", "true");
+        document.querySelectorAll(".prod").forEach(function(p){ p.classList.remove("active"); });
+        $("prod-" + c.getAttribute("data-prod")).classList.add("active");
+      });
+    });
+
+    /* ================= MURABAHAH ================= */
+    var mbShowAll = false;
+    function calcMurabahah(){
+      var harga = parseMoney($("mb-harga"));
+      var marginPct = parseFloat($("mb-margin").value);
+      var tenor = parseInt($("mb-tenor").value, 10);
+      var um = Math.min(parseMoney($("mb-um")), harga);
+      var margin = harga * marginPct / 100;
+      var jual = harga + margin;
+      var dibiayai = Math.max(jual - um, 0);
+      var angsuran = tenor > 0 ? dibiayai / tenor : 0;
+      var pokokPorsi = tenor > 0 ? (dibiyakanPokok(jual, margin, um)) / tenor : 0;
+      function dibiyakanPokok(j, m, u){
+        // uang muka mengurangi harga jual; porsi pokok proporsional
+        var total = Math.max(j - u, 0);
+        return j > 0 ? total * ((j - m) / j) : 0;
+      }
+      var pokokBln = tenor > 0 ? pokokPorsi : 0;
+      var marginBln = angsuran - pokokBln;
+      $("mb-angsuran").textContent = fmt(angsuran);
+      $("mb-angsuran-sub").textContent = "selama " + tenor + " bulan" + (um > 0 ? " · setelah uang muka " + fmt(um) : "");
+      $("mb-margin-rp").textContent = fmt(margin);
+      $("mb-jual").textContent = fmt(jual);
+      $("mb-total").textContent = fmt(dibiayai);
+      $("mb-margin-yr").textContent = tenor > 0 ? pct1(marginPct * 12 / tenor) : "0,0";
+      var tot = jual > 0 ? jual : 1;
+      $("mb-bar-a").style.width = ((jual - margin) / tot * 100) + "%";
+      $("mb-bar-b").style.width = (margin / tot * 100) + "%";
+      // schedule
+      var rows = "", sisa = dibiayai, limit = mbShowAll ? tenor : Math.min(tenor, 6);
+      for (var i = 1; i <= limit; i++){
+        sisa = Math.max(dibiayai - angsuran * i, 0);
+        rows += "<tr><td>" + i + "</td><td>" + fmtPlain(angsuran) + "</td><td>" + fmtPlain(pokokBln) + "</td><td>" + fmtPlain(marginBln) + "</td><td>" + fmtPlain(sisa) + "</td></tr>";
+      }
+      if (!mbShowAll && tenor > 6){
+        rows += "<tr><td colspan='5' style='text-align:center;color:var(--ink2)'>… " + (tenor - 6) + " bulan berikutnya pola sama …</td></tr>";
+        rows += "<tr><td>" + tenor + "</td><td>" + fmtPlain(angsuran) + "</td><td>" + fmtPlain(pokokBln) + "</td><td>" + fmtPlain(marginBln) + "</td><td>0</td></tr>";
+      }
+      rows += "<tr class='total'><td></td><td>" + fmtPlain(dibiayai) + "</td><td>" + fmtPlain(pokokBln * tenor) + "</td><td>" + fmtPlain(marginBln * tenor) + "</td><td></td></tr>";
+      $("mb-sched").innerHTML = rows;
+      $("mb-toggle-sched").textContent = mbShowAll ? "Tampilkan ringkas" : "Lihat semua bulan";
+    }
+    bindMoney("mb-harga", calcMurabahah);
+    bindMoney("mb-um", calcMurabahah);
+    bindRange("mb-margin", "mb-margin-val", "%", calcMurabahah);
+    bindRange("mb-tenor", "mb-tenor-val", " bln", calcMurabahah);
+    $("mb-toggle-sched").addEventListener("click", function(){ mbShowAll = !mbShowAll; calcMurabahah(); });
+    calcMurabahah();
+
+    /* ================= MUDHARABAH ================= */
+    function calcMudharabah(){
+      var modal = parseMoney($("md-modal"));
+      var laba = parseMoney($("md-laba"));
+      var nisbah = parseFloat($("md-nisbah").value);
+      var tenor = parseInt($("md-tenor").value, 10);
+      var bhBank = laba * nisbah / 100;
+      var bhNas = laba - bhBank;
+      $("md-bh-bank").textContent = fmt(bhBank);
+      $("md-bh-sub").textContent = "nisbah bank " + nisbah + "% · nasabah " + (100 - nisbah) + "% dari keuntungan usaha";
+      $("md-bh-nas").textContent = fmt(bhNas);
+      $("md-total-bank").textContent = fmt(bhBank * tenor);
+      $("md-eff").innerHTML = (modal > 0 ? pct1(bhBank * tenor / modal * 100 * 12 / Math.max(tenor, 1)) : "0,0") + "% <small>/ tahun</small>";
+      $("md-nisbah-nas").textContent = (100 - nisbah);
+      $("md-bar-a").style.width = nisbah + "%";
+      $("md-bar-b").style.width = (100 - nisbah) + "%";
+      var rugiOn = $("md-rugi-on").checked;
+      $("md-rugi-wrap").classList.toggle("hidden", !rugiOn);
+      $("md-rugi-box").classList.toggle("hidden", !rugiOn);
+      if (rugiOn) $("md-rugi-jml").textContent = fmt(parseMoney($("md-rugi")));
+    }
+    bindMoney("md-modal", calcMudharabah);
+    bindMoney("md-laba", calcMudharabah);
+    bindMoney("md-rugi", calcMudharabah);
+    bindRange("md-nisbah", "md-nisbah-val", "%", calcMudharabah);
+    bindRange("md-tenor", "md-tenor-val", " bln", calcMudharabah);
+    $("md-rugi-on").addEventListener("change", calcMudharabah);
+    calcMudharabah();
+
+    /* ================= MUSYARAKAH ================= */
+    function calcMusyarakah(){
+      var mBank = parseMoney($("ms-bank"));
+      var mNas = parseMoney($("ms-nas"));
+      var total = mBank + mNas;
+      var nisbah = parseFloat($("ms-nisbah").value);
+      var laba = parseMoney($("ms-laba"));
+      var tenor = parseInt($("ms-tenor").value, 10);
+      var rugi = parseMoney($("ms-rugi"));
+      var porsiBank = total > 0 ? mBank / total * 100 : 0;
+      var bhBank = laba * nisbah / 100;
+      $("ms-porsi").textContent = pct1(porsiBank) + "%";
+      $("ms-bh-bank").textContent = fmt(bhBank);
+      $("ms-bh-sub").textContent = "nisbah " + nisbah + "% dari proyeksi keuntungan " + fmt(laba) + "/bulan";
+      $("ms-total-modal").textContent = fmt(total);
+      $("ms-bh-nas").textContent = fmt(laba - bhBank);
+      $("ms-total-bank").textContent = fmt(bhBank * tenor);
+      $("ms-bar-a").style.width = nisbah + "%";
+      $("ms-bar-b").style.width = (100 - nisbah) + "%";
+      $("ms-rugi-bank").textContent = fmt(rugi * porsiBank / 100);
+      $("ms-rugi-nas").textContent = fmt(rugi * (100 - porsiBank) / 100);
+      $("ms-cmp-nisbah").textContent = nisbah + ":" + (100 - nisbah);
+      $("ms-cmp-modal").textContent = pct1(porsiBank) + ":" + pct1(100 - porsiBank);
+    }
+    bindMoney("ms-bank", calcMusyarakah);
+    bindMoney("ms-nas", calcMusyarakah);
+    bindMoney("ms-laba", calcMusyarakah);
+    bindMoney("ms-rugi", calcMusyarakah);
+    bindRange("ms-nisbah", "ms-nisbah-val", "%", calcMusyarakah);
+    bindRange("ms-tenor", "ms-tenor-val", " bln", calcMusyarakah);
+    calcMusyarakah();
+
+    /* ================= IJARAH ================= */
+    var ijMode = "pct";
+    var ijShowAll = false;
+    function setIjMode(m){
+      ijMode = m;
+      $("ij-mode-pct").setAttribute("aria-pressed", m === "pct" ? "true" : "false");
+      $("ij-mode-nom").setAttribute("aria-pressed", m === "nom" ? "true" : "false");
+      $("ij-pct-wrap").classList.toggle("hidden", m !== "pct");
+      $("ij-nom-wrap").classList.toggle("hidden", m !== "nom");
+      calcIjarah();
+    }
+    $("ij-mode-pct").addEventListener("click", function(){ setIjMode("pct"); });
+    $("ij-mode-nom").addEventListener("click", function(){ setIjMode("nom"); });
+    function calcIjarah(){
+      var harga = parseMoney($("ij-harga"));
+      var tenor = parseInt($("ij-tenor").value, 10);
+      var ujrahBln, totalUjrah;
+      if (ijMode === "pct"){
+        var p = parseFloat($("ij-pct").value);
+        totalUjrah = harga * p / 100;
+        ujrahBln = tenor > 0 ? totalUjrah / tenor : 0;
+      } else {
+        ujrahBln = parseMoney($("ij-nom"));
+        totalUjrah = ujrahBln * tenor;
+      }
+      var imbt = $("ij-imbt").checked;
+      var alih = imbt ? parseMoney($("ij-alih")) : 0;
+      $("ij-alih-wrap").classList.toggle("hidden", !imbt);
+      $("ij-ujrah").textContent = fmt(ujrahBln);
+      $("ij-ujrah-sub").textContent = "dibayar nasabah setiap bulan selama " + tenor + " bulan masa sewa";
+      $("ij-total-ujrah").textContent = fmt(totalUjrah);
+      $("ij-total-bayar").textContent = fmt(totalUjrah + alih);
+      $("ij-eff").innerHTML = (harga > 0 && tenor > 0 ? pct1(totalUjrah / harga * 100 * 12 / tenor) : "0,0") + "% <small>/ tahun</small>";
+      $("ij-imbt-note").innerHTML = imbt
+        ? "<p><b>IMBT aktif.</b> Di akhir bulan ke-" + tenor + ", kepemilikan aset berpindah kepada nasabah " + (alih > 0 ? "melalui jual beli sebesar " + fmt(alih) : "melalui hibah") + ". Pemindahan dilakukan dengan akad tersendiri, terpisah dari akad ijarah — janji (wa'd) pengalihan dicantumkan terpisah dan tidak mengikat sebagai satu akad ganda.</p>"
+        : "<p><b>Ijarah murni.</b> Di akhir masa sewa aset kembali kepada bank. Bank dapat menyewakannya lagi, menjualnya di pasar, atau menawarkan pembelian kepada nasabah melalui akad jual beli baru yang terpisah.</p>";
+      var rows = "", limit = ijShowAll ? tenor : Math.min(tenor, 6);
+      for (var i = 1; i <= limit; i++){
+        rows += "<tr><td>" + i + "</td><td>" + fmtPlain(ujrahBln) + "</td><td>" + fmtPlain(ujrahBln * i) + "</td><td>" + (tenor - i) + "</td></tr>";
+      }
+      if (!ijShowAll && tenor > 6){
+        rows += "<tr><td colspan='4' style='text-align:center;color:var(--ink2)'>… " + (tenor - 6) + " bulan berikutnya pola sama …</td></tr>";
+        rows += "<tr><td>" + tenor + "</td><td>" + fmtPlain(ujrahBln) + "</td><td>" + fmtPlain(totalUjrah) + "</td><td>0</td></tr>";
+      }
+      rows += "<tr class='total'><td></td><td>" + fmtPlain(totalUjrah) + "</td><td></td><td></td></tr>";
+      $("ij-sched").innerHTML = rows;
+      $("ij-toggle-sched").textContent = ijShowAll ? "Tampilkan ringkas" : "Lihat semua bulan";
+    }
+    bindMoney("ij-harga", calcIjarah);
+    bindMoney("ij-nom", calcIjarah);
+    bindMoney("ij-alih", calcIjarah);
+    bindRange("ij-pct", "ij-pct-val", "%", calcIjarah);
+    bindRange("ij-tenor", "ij-tenor-val", " bln", calcIjarah);
+    $("ij-imbt").addEventListener("change", calcIjarah);
+    $("ij-toggle-sched").addEventListener("click", function(){ ijShowAll = !ijShowAll; calcIjarah(); });
+    calcIjarah();
+
+    /* ================= CEK KEABSAHAN AKAD ================= */
+    var CHECKS = {
+      murabahah: {
+        fatwa: "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 tentang Murabahah",
+        items: [
+          { t: "Bank telah membeli dan memiliki barang terlebih dahulu (atas nama bank) sebelum menjualnya kepada nasabah.", sev: "rukun",
+            no: "Ini pelanggaran pokok murabahah. Menjual barang yang belum dimiliki (bai' ma laysa 'indahu) dilarang; bank harus membeli barang lebih dahulu, atau mewakilkan pembelian kepada nasabah lewat akad wakalah yang terpisah dan lebih dulu ditandatangani." },
+          { t: "Harga perolehan barang diberitahukan secara jujur kepada nasabah, termasuk biaya-biaya yang menyertainya.", sev: "rukun",
+            no: "Murabahah adalah jual beli amanah (bai' al-amanah). Menyembunyikan harga perolehan menghilangkan karakter amanahnya dan memberi nasabah hak khiyar (membatalkan akad) karena tadlis (penipuan informasi)." },
+          { t: "Margin keuntungan dinyatakan jelas dan disepakati di awal akad, dan harga jual tidak berubah selama akad berjalan.", sev: "rukun",
+            no: "Harga jual murabahah bersifat tetap. Margin yang berubah mengikuti waktu atau sisa utang menyerupai bunga dan mengandung gharar pada harga — akad menjadi cacat." },
+          { t: "Barang yang diperjualbelikan halal, jelas spesifikasinya, dan dapat diserahterimakan kepada nasabah.", sev: "rukun",
+            no: "Objek jual beli harus halal, jelas (ma'lum), dan mampu diserahkan. Barang haram atau tidak jelas spesifikasinya membuat akad tidak sah." },
+          { t: "Bila ada denda keterlambatan, dana denda disalurkan untuk kepentingan sosial — bukan menjadi pendapatan bank.", sev: "syarat",
+            no: "Sesuai Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000, sanksi denda bagi nasabah mampu yang menunda pembayaran wajib disalurkan sebagai dana sosial. Menjadikannya pendapatan bank termasuk riba." },
+          { t: "Nasabah yang beritikad baik tetapi benar-benar tidak mampu tidak dikenai denda, dan diberi penjadwalan ulang tanpa tambahan beban.", sev: "syarat",
+            no: "Denda (ta'zir) hanya berlaku bagi nasabah mampu yang sengaja menunda. Nasabah tidak mampu berhak atas penangguhan (QS Al-Baqarah: 280) dan penjadwalan ulang tanpa tambahan margin atas sisa kewajiban." }
+        ]
+      },
+      mudharabah: {
+        fatwa: "Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 tentang Pembiayaan Mudharabah (Qiradh)",
+        items: [
+          { t: "Modal diserahkan dalam bentuk uang atau aset yang jelas nilainya — bukan berupa piutang.", sev: "rukun",
+            no: "Modal mudharabah harus jelas jumlah/nilainya dan dapat dikelola mudharib. Modal berupa piutang membuat akad tidak sah karena modalnya tidak benar-benar berpindah dan dikelola." },
+          { t: "Nisbah bagi hasil disepakati di awal dalam bentuk persentase dari keuntungan (misalnya 40:60).", sev: "rukun",
+            no: "Nisbah wajib berupa proporsi dari keuntungan. Bila nisbah tidak jelas atau tidak disepakati di awal, akad tidak sah karena objek pembagian hasilnya majhul (tidak diketahui)." },
+          { t: "Pengembalian hasil bagi bank tidak ditetapkan sebagai nominal tetap atau persentase dari modal.", sev: "rukun",
+            no: "Menetapkan hasil tetap bagi shahibul maal (misalnya 'bank menerima Rp2 juta per bulan apa pun hasil usaha') memutuskan kaitan dengan laba riil dan menyerupai bunga pinjaman — akad berubah menjadi qardh ribawi." },
+          { t: "Kerugian finansial usaha ditanggung shahibul maal (bank), bukan dibebankan kepada mudharib.", sev: "rukun",
+            no: "Dalam mudharabah, kerugian finansial adalah risiko pemilik modal; mudharib hanya kehilangan jerih payahnya. Membebankan kerugian kepada mudharib membatalkan akad, kecuali kerugian akibat kelalaian atau pelanggaran mudharib." },
+          { t: "Mudharib tidak dipersyaratkan menjamin pengembalian modal secara mutlak.", sev: "syarat",
+            no: "Jaminan dari mudharib hanya boleh diminta untuk mencegah penyimpangan, dan hanya dapat dicairkan bila terbukti ada kelalaian/pelanggaran. Jaminan pengembalian modal mutlak bertentangan dengan karakter mudharabah (Fatwa DSN-MUI No. 07 dan No. 105/DSN-MUI/X/2016 tentang jaminan dalam mudharabah)." },
+          { t: "Jenis usaha yang dikelola mudharib halal dan ruang lingkupnya (mudharabah muqayyadah/muthlaqah) dinyatakan jelas.", sev: "syarat",
+            no: "Usaha harus halal. Pembatasan jenis usaha, tempat, dan waktu (muqayyadah) harus dinyatakan agar pelanggaran batas oleh mudharib dapat dinilai — tanpa kejelasan ini, sengketa sulit diselesaikan." }
+        ]
+      },
+      musyarakah: {
+        fatwa: "Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 tentang Pembiayaan Musyarakah",
+        items: [
+          { t: "Kedua pihak benar-benar menyertakan modal, dan porsi modal masing-masing jelas jumlahnya.", sev: "rukun",
+            no: "Musyarakah adalah kemitraan modal. Bila satu pihak tidak menyertakan modal sama sekali, akadnya bukan musyarakah melainkan mudharabah — gunakan akad yang sesuai agar hak dan risikonya benar." },
+          { t: "Nisbah pembagian keuntungan disepakati di awal akad oleh kedua pihak.", sev: "rukun",
+            no: "Nisbah laba harus disepakati di awal; tanpanya akad cacat. Nisbah boleh berbeda dari porsi modal karena mempertimbangkan kontribusi kerja masing-masing pihak." },
+          { t: "Kerugian dibagi persis menurut proporsi modal masing-masing pihak.", sev: "rukun",
+            no: "Ini kaidah baku musyarakah: al-khasarah 'ala qadr al-mal. Klausul pembagian rugi yang menyimpang dari porsi modal (misalnya disamakan dengan nisbah laba yang berbeda) tidak sah dan wajib diperbaiki." },
+          { t: "Tidak ada pihak yang menjamin modal mitra lainnya secara mutlak.", sev: "syarat",
+            no: "Jaminan pengembalian modal antarmitra hanya berlaku bila ada kelalaian atau pelanggaran. Jaminan mutlak menghilangkan karakter kemitraan dan menggeser akad menjadi pinjaman." },
+          { t: "Setiap mitra berhak ikut serta dalam pengelolaan usaha, atau secara sadar mewakilkannya kepada mitra lain.", sev: "syarat",
+            no: "Hak pengelolaan adalah konsekuensi kemitraan modal. Menutup hak salah satu mitra tanpa perwakilan yang jelas menyalahi karakter syirkah dan berpotensi menimbulkan sengketa." },
+          { t: "Usaha yang dijalankan halal dan laporan keuangannya dapat diakses kedua pihak.", sev: "syarat",
+            no: "Transparansi laporan adalah syarat praktis kemitraan: tanpa akses laporan, pembagian laba tidak dapat diverifikasi dan kepercayaan (amanah) kemitraan runtuh." }
+        ]
+      },
+      ijarah: {
+        fatwa: "Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 tentang Ijarah dan No. 27/DSN-MUI/III/2002 tentang IMBT",
+        items: [
+          { t: "Manfaat barang atau jasa yang disewakan jelas jenis, ukuran, dan jangka waktunya.", sev: "rukun",
+            no: "Objek ijarah adalah manfaat, dan manfaat harus ma'lum (jelas) agar tidak terjadi gharar. Manfaat yang tidak jelas spesifikasinya membuat akad tidak sah." },
+          { t: "Ujrah (harga sewa) disepakati di awal — jelas jumlah dan cara pembayarannya.", sev: "rukun",
+            no: "Ujrah adalah harga atas manfaat; ia harus diketahui kedua pihak sejak akad. Ujrah yang tidak jelas atau berubah sepihak di tengah jalan membuat akad cacat." },
+          { t: "Barang yang disewakan dimiliki bank dan dalam keadaan layak memberi manfaat.", sev: "rukun",
+            no: "Bank hanya dapat menyewakan manfaat dari barang yang dimiliki/dikuasainya dan benar-benar mampu memberi manfaat yang diperjanjikan." },
+          { t: "Risiko kerusakan besar dan pemeliharaan pokok aset ditanggung bank sebagai pemilik, bukan penyewa.", sev: "syarat",
+            no: "Penyewa hanya menanggung pemeliharaan ringan dan kerusakan akibat kelalaiannya. Membebankan seluruh risiko aset kepada penyewa menggeser ijarah menjadi jual beli terselubung dan bertentangan dengan Fatwa No. 09." },
+          { t: "Pada IMBT, janji pemindahan kepemilikan (wa'd) dibuat terpisah dari akad ijarah.", sev: "syarat",
+            no: "Menggabungkan ijarah dan jual beli dalam satu akad terlarang (dua akad dalam satu transaksi). Wa'd pengalihan harus terpisah, dan pemindahan kepemilikan dilaksanakan dengan akad hibah atau jual beli tersendiri di akhir masa sewa (Fatwa No. 27)." },
+          { t: "Penyewa tidak menyewakan kembali aset kepada pihak lain tanpa izin bank.", sev: "syarat",
+            no: "Penyewaan kembali (sub-lease) memerlukan izin pemilik aset. Tanpa izin, bank kehilangan kendali atas asetnya dan klausul akad dilanggar." }
+        ]
+      }
+    };
+    var chkAkad = "murabahah";
+    var chkAnswers = {};
+    function renderCheck(){
+      var data = CHECKS[chkAkad];
+      var html = "";
+      data.items.forEach(function(it, i){
+        var ans = chkAnswers[chkAkad + "-" + i];
+        html += "<div class='q'><div class='qt'><span class='no'>" + (i + 1) + "</span><span>" + it.t +
+          "<span class='tag " + it.sev + "'>" + (it.sev === "rukun" ? "Rukun" : "Syarat") + "</span></span></div>" +
+          "<div class='yn'><button type='button' data-q='" + i + "' data-v='ya' class='" + (ans === "ya" ? "sel-y" : "") + "'>Ya, terpenuhi</button>" +
+          "<button type='button' data-q='" + i + "' data-v='tidak' class='" + (ans === "tidak" ? "sel-n" : "") + "'>Tidak</button></div>" +
+          "<div class='expl " + (it.sev === "rukun" ? "bad" : "warn") + (ans === "tidak" ? " show" : "") + "'>" + it.no + "</div></div>";
+      });
+      $("chk-list").innerHTML = html;
+      document.querySelectorAll("#chk-list .yn button").forEach(function(b){
+        b.addEventListener("click", function(){
+          chkAnswers[chkAkad + "-" + b.getAttribute("data-q")] = b.getAttribute("data-v");
+          renderCheck();
+        });
+      });
+      var total = data.items.length, done = 0, fatalBad = 0, syaratBad = 0;
+      data.items.forEach(function(it, i){
+        var a = chkAnswers[chkAkad + "-" + i];
+        if (a){ done++; if (a === "tidak"){ if (it.sev === "rukun") fatalBad++; else syaratBad++; } }
+      });
+      $("chk-progress").textContent = "Terjawab " + done + " dari " + total + " pertanyaan · " + data.fatwa;
+      var v = $("chk-verdict");
+      if (done < total){
+        v.className = "verdict"; v.innerHTML = "";
+      } else if (fatalBad > 0){
+        v.className = "verdict show bad";
+        v.innerHTML = "<div class='vt'>✕ Akad Tidak Sah</div><p>Ada <b>" + fatalBad + " rukun</b> yang tidak terpenuhi. Akad dalam kondisi ini tidak boleh dilanjutkan — perbaiki struktur transaksinya terlebih dahulu sesuai penjelasan pada pertanyaan yang ditandai, mengacu pada " + data.fatwa + ".</p>";
+      } else if (syaratBad > 0){
+        v.className = "verdict show warn";
+        v.innerHTML = "<div class='vt'>! Akad Sah Bersyarat — Perlu Perbaikan</div><p>Rukun terpenuhi, tetapi ada <b>" + syaratBad + " syarat/praktik</b> yang menyimpang sehingga akad berstatus fasid (cacat) pada bagian tersebut. Sesuaikan klausul atau praktiknya sebelum akad ditandatangani/dilanjutkan.</p>";
+      } else {
+        v.className = "verdict show ok";
+        v.innerHTML = "<div class='vt'>✓ Akad Sah</div><p>Seluruh rukun dan syarat terpenuhi menurut " + data.fatwa + ". Pastikan kesesuaian ini juga tercermin persis dalam dokumen akad yang ditandatangani para pihak.</p>";
+      }
+    }
+    document.querySelectorAll(".chk-chip").forEach(function(c){
+      c.addEventListener("click", function(){
+        document.querySelectorAll(".chk-chip").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+        c.setAttribute("aria-pressed", "true");
+        chkAkad = c.getAttribute("data-chk");
+        renderCheck();
+      });
+    });
+    $("chk-reset").addEventListener("click", function(){
+      Object.keys(chkAnswers).forEach(function(k){ if (k.indexOf(chkAkad + "-") === 0) delete chkAnswers[k]; });
+      renderCheck();
+    });
+    renderCheck();
+
+    /* ================= MATERI ================= */
+    var MATERI = [
+      { name: "Murabahah", ar: "المرابحة", fatwa: "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000",
+        def: "Akad jual beli barang dengan menegaskan harga perolehan dan margin keuntungan yang disepakati penjual (bank) dan pembeli (nasabah). Pembayaran dapat tunai atau diangsur; harga yang disepakati tidak berubah sampai lunas. Termasuk bai' al-amanah karena penjual wajib jujur menyampaikan harga pokok.",
+        rukun: ["Penjual dan pembeli yang cakap hukum", "Objek: barang halal, jelas, milik penjual, dapat diserahkan", "Harga perolehan + margin dinyatakan jelas", "Ijab dan qabul (sighat)"],
+        skema: ["Nasabah mengajukan kebutuhan barang dan janji membeli (wa'd)", "Bank membeli barang dari pemasok atas nama bank (atau mewakilkan ke nasabah via akad wakalah)", "Bank menjual barang kepada nasabah: harga perolehan + margin, dibayar angsuran", "Barang diserahkan; nasabah mengangsur hingga lunas"],
+        kerja: "Produk dominan pembiayaan konsumtif & modal kerja di bank syariah, BPRS, dan BMT: kendaraan, rumah (KPR syariah), mesin, persediaan dagang." },
+      { name: "Mudharabah", ar: "المضاربة", fatwa: "Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000",
+        def: "Akad kerja sama usaha: satu pihak (shahibul maal) menyediakan seluruh modal, pihak lain (mudharib) mengelola usaha. Keuntungan dibagi menurut nisbah yang disepakati di awal; kerugian finansial ditanggung pemilik modal, kecuali akibat kelalaian atau pelanggaran mudharib.",
+        rukun: ["Shahibul maal dan mudharib", "Modal yang jelas jumlah/nilainya, diserahkan kepada mudharib", "Nisbah bagi hasil dalam persentase, disepakati di awal", "Ijab dan qabul"],
+        skema: ["Bank menilai kelayakan usaha dan menyepakati nisbah dengan nasabah", "Modal diserahkan; nasabah menjalankan usaha", "Keuntungan riil dihitung berkala dan dibagi sesuai nisbah", "Akhir periode: modal kembali ke bank; kerugian (tanpa kelalaian) memotong modal"],
+        kerja: "Dipakai dua arah: penghimpunan dana (deposito & tabungan mudharabah) dan pembiayaan modal kerja bagi UMKM yang sulit dibiayai skema jual beli." },
+      { name: "Musyarakah", ar: "المشاركة", fatwa: "Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000",
+        def: "Akad kemitraan: dua pihak atau lebih sama-sama menyertakan modal untuk usaha bersama. Keuntungan dibagi menurut nisbah kesepakatan (boleh tidak sama dengan porsi modal), kerugian dibagi persis menurut porsi modal. Bentuk lanjutannya: musyarakah mutanaqishah (MMQ) untuk kepemilikan bertahap, misalnya rumah.",
+        rukun: ["Dua mitra atau lebih yang cakap hukum", "Modal dari semua pihak, jelas porsinya", "Nisbah laba disepakati di awal", "Ijab dan qabul"],
+        skema: ["Bank dan nasabah menyetor modal dengan porsi yang dicatat", "Usaha dijalankan bersama atau dikelola salah satu mitra", "Laba dibagi menurut nisbah; rugi dibagi menurut porsi modal", "Kemitraan berakhir: aset dibagi/dijual sesuai kesepakatan"],
+        kerja: "Pembiayaan proyek dan modal kerja usaha yang sudah berjalan; MMQ menjadi basis produk pembiayaan rumah dan aset produktif di bank syariah." },
+      { name: "Ijarah & IMBT", ar: "الإجارة", fatwa: "Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000; No. 27/DSN-MUI/III/2002",
+        def: "Akad pemindahan hak guna (manfaat) atas barang atau jasa dengan pembayaran ujrah (sewa), tanpa pemindahan kepemilikan. Pada Ijarah Muntahiya bi al-Tamlik (IMBT), sewa diakhiri dengan pemindahan kepemilikan melalui hibah atau jual beli terpisah berdasarkan janji (wa'd) pemilik.",
+        rukun: ["Mu'jir (pemberi sewa) dan musta'jir (penyewa)", "Manfaat barang/jasa yang jelas dan dapat dinilai", "Ujrah yang jelas jumlah dan cara bayarnya", "Ijab dan qabul"],
+        skema: ["Bank membeli aset yang dibutuhkan nasabah", "Bank menyewakan manfaat aset; nasabah membayar ujrah berkala", "Bank menanggung pemeliharaan pokok & risiko kerusakan besar aset", "Akhir masa: aset kembali ke bank (ijarah murni) atau beralih ke nasabah (IMBT)"],
+        kerja: "Pembiayaan alat berat, mesin produksi, kendaraan operasional, ruko, dan jasa (pendidikan, kesehatan, umrah) di bank syariah dan perusahaan pembiayaan syariah." }
+    ];
+    $("materi-list").innerHTML = MATERI.map(function(m, i){
+      return "<details class='mat'" + (i === 0 ? " open" : "") + "><summary><span class='ar'>" + m.ar + "</span>" + m.name +
+        "<span class='chev'>▾</span></summary><div class='body'>" +
+        "<p>" + m.def + "</p>" +
+        "<h4>Rukun &amp; syarat pokok</h4><ul>" + m.rukun.map(function(r){ return "<li>" + r + "</li>"; }).join("") + "</ul>" +
+        "<h4>Skema transaksi</h4><ol class='steps'>" + m.skema.map(function(s){ return "<li>" + s + "</li>"; }).join("") + "</ol>" +
+        "<h4>Penerapan di LKS</h4><p>" + m.kerja + "</p>" +
+        "<div class='fatwa-ref'>" + m.fatwa + "</div></div></details>";
+    }).join("");
+
+    var CMP = [
+      { n: "Murabahah", basis: "Jual beli (bai')", untung: "Margin atas harga jual — tetap sejak akad", rugi: "Risiko berpindah ke nasabah setelah barang diserahkan", cocok: "Pengadaan barang: kendaraan, rumah, mesin, stok dagang" },
+      { n: "Mudharabah", basis: "Kemitraan modal–kerja", untung: "Nisbah dari laba riil usaha", rugi: "Finansial ditanggung shahibul maal; mudharib kehilangan jerih payah", cocok: "Modal kerja UMKM tanpa modal pendamping" },
+      { n: "Musyarakah", basis: "Kemitraan modal bersama", untung: "Nisbah kesepakatan (boleh ≠ porsi modal)", rugi: "Wajib menurut porsi modal masing-masing", cocok: "Proyek & usaha berjalan; MMQ untuk rumah/aset" },
+      { n: "Ijarah", basis: "Sewa manfaat (ujrah)", untung: "Ujrah sewa berkala atas manfaat aset", rugi: "Risiko aset pada pemilik (bank) selama masa sewa", cocok: "Mesin, alat berat, kendaraan operasional, ruko, jasa" }
+    ];
+    $("cmp-grid").innerHTML = CMP.map(function(c){
+      return "<div class='cc'><h4>" + c.n + "</h4><dl>" +
+        "<dt>Basis akad</dt><dd>" + c.basis + "</dd>" +
+        "<dt>Sumber keuntungan bank</dt><dd>" + c.untung + "</dd>" +
+        "<dt>Pembagian risiko/rugi</dt><dd>" + c.rugi + "</dd>" +
+        "<dt>Cocok untuk</dt><dd>" + c.cocok + "</dd></dl></div>";
+    }).join("");
+
+    /* ================= LATIHAN ================= */
+    var QUIZ = [
+      { q: "Nasabah mengajukan murabahah sepeda motor. Harga perolehan Rp18.000.000, margin 10%, tenor 12 bulan, tanpa uang muka. Berapa angsuran per bulan?",
+        opts: ["Rp1.500.000", "Rp1.650.000", "Rp1.800.000", "Rp1.980.000"], ans: 1,
+        expl: "Harga jual = 18.000.000 + 10% × 18.000.000 = Rp19.800.000. Angsuran = 19.800.000 ÷ 12 = Rp1.650.000, tetap setiap bulan sampai lunas." },
+      { q: "Sebuah BMT menyalurkan mudharabah Rp50.000.000 dengan nisbah bank:nasabah = 30:70. Bulan ini usaha nasabah untung Rp3.000.000. Berapa bagian bank?",
+        opts: ["Rp900.000", "Rp1.500.000", "Rp2.100.000", "Rp3.000.000"], ans: 0,
+        expl: "Bagi hasil dihitung dari keuntungan, bukan modal: 30% × Rp3.000.000 = Rp900.000. Nasabah menerima 70% = Rp2.100.000." },
+      { q: "Usaha mudharabah di soal sebelumnya bulan ini justru rugi Rp2.000.000 tanpa kelalaian nasabah. Siapa menanggung kerugian itu?",
+        opts: ["Nasabah, karena ia yang mengelola", "Dibagi dua sama besar", "Bank sebagai shahibul maal", "Ditanggung asuransi, bank dan nasabah bebas"], ans: 2,
+        expl: "Dalam mudharabah, kerugian finansial ditanggung pemilik modal (bank). Mudharib hanya kehilangan jerih payahnya — kecuali kerugian akibat kelalaiannya, baru ia wajib mengganti." },
+      { q: "Musyarakah: bank menyetor 80% modal, nasabah 20%. Nisbah laba disepakati 50:50. Bulan ini usaha rugi Rp10.000.000. Berapa kerugian yang ditanggung bank?",
+        opts: ["Rp5.000.000 (mengikuti nisbah laba)", "Rp8.000.000 (mengikuti porsi modal)", "Rp10.000.000 (bank pihak yang lebih kuat)", "Rp2.000.000"], ans: 1,
+        expl: "Kerugian musyarakah selalu dibagi menurut porsi modal: 80% × Rp10.000.000 = Rp8.000.000. Nisbah 50:50 hanya berlaku untuk keuntungan." },
+      { q: "AO sebuah bank syariah langsung menandatangani akad murabahah dengan nasabah, padahal barang belum dibeli bank dan nasabah diminta membeli sendiri tanpa akad wakalah. Penilaian yang tepat:",
+        opts: ["Sah, karena nasabah sudah berjanji membeli", "Sah, murabahah memang tidak mensyaratkan kepemilikan", "Tidak sah — bank menjual barang yang belum dimilikinya", "Sah selama margin disepakati"], ans: 2,
+        expl: "Fatwa DSN-MUI No. 04 mensyaratkan bank memiliki barang terlebih dahulu. Bila nasabah yang membeli, harus ada akad wakalah yang terpisah dan ditandatangani sebelum akad murabahah." },
+      { q: "Klausul akad mudharabah berbunyi: 'Nasabah wajib menyetor Rp1.000.000 per bulan kepada bank sebagai bagi hasil, berapapun hasil usaha.' Klausul ini bermasalah karena…",
+        opts: ["Nominalnya terlalu kecil", "Menetapkan hasil tetap memutus kaitan dengan laba riil dan menyerupai bunga", "Bagi hasil harus dibayar tahunan", "Tidak masalah, yang penting disepakati"], ans: 1,
+        expl: "Bagi hasil wajib berupa persentase (nisbah) dari keuntungan riil. Setoran tetap tanpa memandang hasil usaha adalah ciri pinjaman berbunga, bukan mudharabah." },
+      { q: "Nasabah ijarah menyewa mesin produksi dari bank. Mesin rusak berat karena usia pakai (bukan kelalaian nasabah). Biaya perbaikan besar ditanggung…",
+        opts: ["Nasabah sebagai pemakai", "Bank sebagai pemilik aset", "Dibagi dua", "Dibebankan ke ujrah bulan berikutnya"], ans: 1,
+        expl: "Dalam ijarah, aset tetap milik bank sehingga risiko dan pemeliharaan pokok aset menjadi tanggung jawab bank. Penyewa hanya menanggung kerusakan akibat kelalaiannya dan pemeliharaan ringan." },
+      { q: "Sebuah bank mengenakan denda keterlambatan angsuran murabahah kepada nasabah mampu yang sengaja menunda, lalu mencatat denda itu sebagai pendapatan bank. Menurut Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000, perlakuan yang benar adalah…",
+        opts: ["Sudah benar, denda adalah hak bank", "Denda disalurkan untuk dana sosial, bukan pendapatan bank", "Denda ditambahkan ke margin akad berikutnya", "Denda hanya boleh dikenakan satu kali"], ans: 1,
+        expl: "Sanksi (ta'zir) bagi nasabah mampu yang menunda pembayaran bertujuan mendisiplinkan; dananya wajib disalurkan untuk kepentingan sosial agar tidak menjadi riba bagi bank." },
+      { q: "Pada IMBT, bank dan nasabah sepakat aset beralih ke nasabah di akhir masa sewa. Cara penyusunan akad yang benar adalah…",
+        opts: ["Ijarah dan jual beli digabung dalam satu akad sekaligus", "Cukup kesepakatan lisan karena sudah saling percaya", "Akad ijarah berdiri sendiri; janji (wa'd) pengalihan terpisah, dan pemindahan dilakukan dengan akad hibah/jual beli tersendiri di akhir masa", "Nasabah otomatis menjadi pemilik setelah angsuran sewa terakhir"], ans: 2,
+        expl: "Dua akad tidak boleh digabungkan dalam satu transaksi. Wa'd pengalihan dibuat terpisah dari akad ijarah, dan pemindahan kepemilikan dieksekusi dengan akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27)." },
+      { q: "Nasabah terlambat mengangsur murabahah karena usahanya bangkrut (bukan kesengajaan). Tindakan bank yang sesuai prinsip syariah adalah…",
+        opts: ["Mengenakan denda dan menaikkan margin sisa angsuran", "Menyita seluruh aset nasabah tanpa proses", "Memberi penangguhan/penjadwalan ulang tanpa tambahan beban atas sisa kewajiban", "Membatalkan akad dan menuntut harga jual dua kali lipat"], ans: 2,
+        expl: "QS Al-Baqarah ayat 280 memerintahkan memberi tangguh kepada pihak yang kesulitan. Penjadwalan ulang tidak boleh menambah beban kewajiban nasabah; denda hanya bagi yang mampu tetapi sengaja menunda." }
+    ];
+    var qi = 0, qScore = 0, qAnswered = false;
+    function renderQuiz(){
+      var item = QUIZ[qi];
+      qAnswered = false;
+      $("quiz-step").textContent = "Soal " + (qi + 1) + " dari " + QUIZ.length;
+      $("quiz-score").textContent = "Skor: " + qScore;
+      $("quiz-bar").style.width = (qi / QUIZ.length * 100) + "%";
+      $("quiz-q").textContent = item.q;
+      $("quiz-expl").className = "quiz-expl";
+      $("quiz-expl").innerHTML = "";
+      $("quiz-next").classList.add("hidden");
+      var letters = ["A", "B", "C", "D"];
+      $("quiz-opts").innerHTML = item.opts.map(function(o, i){
+        return "<button type='button' class='opt' data-i='" + i + "'><span class='ol'>" + letters[i] + "</span><span>" + o + "</span></button>";
+      }).join("");
+      document.querySelectorAll("#quiz-opts .opt").forEach(function(b){
+        b.addEventListener("click", function(){
+          if (qAnswered) return;
+          qAnswered = true;
+          var pick = parseInt(b.getAttribute("data-i"), 10);
+          var correct = pick === item.ans;
+          if (correct) qScore++;
+          document.querySelectorAll("#quiz-opts .opt").forEach(function(x){
+            x.disabled = true;
+            var xi = parseInt(x.getAttribute("data-i"), 10);
+            if (xi === item.ans) x.classList.add("correct");
+            else if (xi === pick) x.classList.add("wrong");
+          });
+          $("quiz-expl").innerHTML = "<b>" + (correct ? "Benar. " : "Kurang tepat. ") + "</b>" + item.expl;
+          $("quiz-expl").classList.add("show");
+          $("quiz-score").textContent = "Skor: " + qScore;
+          var nx = $("quiz-next");
+          nx.textContent = qi === QUIZ.length - 1 ? "Lihat hasil akhir" : "Soal berikutnya";
+          nx.classList.remove("hidden");
+        });
+      });
+    }
+    $("quiz-next").addEventListener("click", function(){
+      qi++;
+      if (qi >= QUIZ.length){
+        $("quiz-box").classList.add("hidden");
+        $("quiz-done").classList.remove("hidden");
+        $("final-score").textContent = qScore + "/" + QUIZ.length;
+        $("quiz-bar").style.width = "100%";
+        var msg;
+        if (qScore >= 9) msg = "Sangat baik — penguasaan hitungan dan fikih akadmu sudah setara bekal awal seorang Account Officer. Pertahankan dengan membaca langsung naskah Fatwa DSN-MUI No. 04, 07, 08, dan 09.";
+        else if (qScore >= 7) msg = "Baik. Tinggal poles bagian yang masih keliru — buka kembali tab Materi Akad, terutama pembagian rugi musyarakah dan urutan kepemilikan pada murabahah.";
+        else if (qScore >= 5) msg = "Cukup. Ulangi simulasi tiap produk sambil membaca catatan fikihnya, lalu coba lagi — titik lemah umumnya di nisbah vs porsi modal dan status denda keterlambatan.";
+        else msg = "Jangan menyerah — mulai dari tab Materi Akad, jalankan keempat simulator dengan angka sederhana, lalu kembali ke latihan ini. Konsepnya akan jauh lebih menempel setelah mencoba menghitung sendiri.";
+        $("final-msg").textContent = msg;
+      } else {
+        renderQuiz();
+      }
+    });
+    $("quiz-restart").addEventListener("click", function(){
+      qi = 0; qScore = 0;
+      $("quiz-done").classList.add("hidden");
+      $("quiz-box").classList.remove("hidden");
+      renderQuiz();
+    });
+    renderQuiz();
+    </script>
+
+<script>
+const APP_VERSION = "1.0.1";
+const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
+async function checkUpdate(manual){
+  const status = document.getElementById("updateStatus");
+  try{
+    const r = await fetch("https://api.github.com/repos/elhakim45/mizan-produk-lks/releases/latest");
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    const latest = String(d.tag_name||"").replace(/^v/,"");
+    const apk = (d.assets||[]).find(a=>/\.apk$/i.test(a.name));
+    if(latest && latest !== APP_VERSION){
+      document.getElementById("updateText").textContent = "Versi baru tersedia: "+d.tag_name+" (saat ini "+APP_VERSION+").";
+      document.getElementById("updateLink").href = apk ? apk.browser_download_url : RELEASES_URL;
+      document.getElementById("updateBanner").hidden = false;
+      if(status) status.textContent = "Versi "+d.tag_name+" tersedia.";
+    } else if(manual && status){
+      status.textContent = "Aplikasi sudah versi terbaru ("+APP_VERSION+").";
+    }
+  }catch(e){
+    if(manual && status) status.textContent = "Tidak dapat memeriksa pembaruan (periksa koneksi internet).";
+  }
+}
+document.getElementById("updateClose").addEventListener("click", ()=>{ document.getElementById("updateBanner").hidden = true; });
+document.getElementById("checkUpdateBtn").addEventListener("click", ()=>checkUpdate(true));
+checkUpdate(false);
+</script>
+</body>
+</html>
