@@ -222,6 +222,27 @@
       .quiz-expl.show{display:block}
       .quiz-nav{margin-top:16px;display:flex;justify-content:flex-end}
       .score-big{font-size:2.6rem;font-weight:800;text-align:center;line-height:1}
+      /* ---------- tugas kelas (Firebase) ---------- */
+      .tugas-grid{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:880px){.tugas-grid{grid-template-columns:1fr 1fr}}
+      .status-box{border-radius:10px;padding:12px 14px;font-size:.88rem;margin-top:12px;display:none}
+      .status-box.show{display:block}
+      .status-box.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+      .status-box.err{background:var(--bad-bg);border:1px solid var(--bad)}
+      .status-box.info{background:var(--brand-soft)}
+      .kode-input{text-transform:uppercase;letter-spacing:.06em}
+      .hasil-list{display:grid;gap:10px;margin-top:14px}
+      .hasil-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+      .hasil-item .hi-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+      .hasil-item .hi-name{font-weight:800;font-size:.98rem}
+      .hasil-item .hi-skor{font-weight:800;background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-variant-numeric:tabular-nums}
+      @media (prefers-color-scheme: dark){.hasil-item .hi-skor{color:#08130d}}
+      .hasil-item .hi-meta{font-size:.82rem;color:var(--ink2);margin-top:4px}
+      .hasil-item details{margin-top:8px}
+      .hasil-item summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--brand);min-height:2.25rem;display:flex;align-items:center}
+      .hasil-item .hi-jwb{font-size:.82rem;color:var(--ink2);margin:6px 0 0;padding-left:18px}
+      .hasil-item .hi-jwb li{margin:4px 0}
+      .identitas-card{border:1.5px solid var(--brand);background:var(--brand-soft)}
       .hidden{display:none!important}
       footer{margin-top:36px;font-size:.8rem;color:var(--ink2);text-align:center}
     
@@ -259,6 +280,7 @@
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="cek">Cek Keabsahan Akad</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="materi">Materi Akad</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="latihan">Latihan</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tugas">Tugas Kelas</button>
         </div>
       </nav>
 
@@ -621,6 +643,29 @@
 
       <!-- ================= LATIHAN ================= -->
       <section class="panel" id="panel-latihan">
+        <div class="card identitas-card" id="identitas-box" style="margin-bottom:14px">
+          <h2 style="font-size:1.05rem">Identitas Mahasiswa — untuk Tugas Kelas</h2>
+          <p class="desc" style="margin-bottom:14px">Jika mengerjakan <b>tugas dari dosen</b>, isi dulu nama lengkap, NIM, kelas, dan kode tugas yang diberikan dosen sebelum menjawab soal. Jawaban dan skormu akan terkirim otomatis ke daftar dosen setelah soal terakhir selesai. Jika hanya latihan bebas, kolom ini boleh dikosongkan.</p>
+          <div class="field">
+            <label for="mhs-nama">Nama lengkap</label>
+            <input type="text" id="mhs-nama" autocomplete="name" placeholder="Nama lengkap sesuai presensi" />
+          </div>
+          <div class="field">
+            <label for="mhs-nim">NIM</label>
+            <input type="text" id="mhs-nim" inputmode="text" autocomplete="off" placeholder="Contoh: L200220001" />
+          </div>
+          <div class="field">
+            <label for="mhs-kelas">Kelas</label>
+            <input type="text" id="mhs-kelas" autocomplete="off" placeholder="Contoh: A, B, atau C" />
+          </div>
+          <div class="field" style="margin-bottom:6px">
+            <label for="mhs-kode">Kode tugas dari dosen</label>
+            <input type="text" id="mhs-kode" class="kode-input" autocomplete="off" placeholder="Contoh: HES-A-01" />
+            <div class="hint">Kode yang sama dipakai dosen untuk melihat hasilmu. Huruf akan otomatis menjadi kapital.</div>
+          </div>
+          <div class="status-box" id="mhs-kode-status" role="status"></div>
+          <button class="btn" id="mhs-cek-kode" type="button" style="margin-top:12px">Periksa kode tugas</button>
+        </div>
         <div class="card" id="quiz-box">
           <p class="desc">Setiap sesi menampilkan 10 soal yang dipilih acak dari bank 100 soal, dengan urutan soal dan pilihan jawaban ikut diacak — jadi setiap mahasiswa mengerjakan soal yang berbeda.</p>
           <div class="quiz-meta"><span id="quiz-step">Soal 1 dari 10</span><span id="quiz-score">Skor: 0</span></div>
@@ -635,14 +680,58 @@
         <div class="card hidden" id="quiz-done" style="text-align:center">
           <div class="score-big" id="final-score">0/10</div>
           <p id="final-msg" style="color:var(--ink2);max-width:480px;margin:12px auto 20px"></p>
-          <button class="btn solid" id="quiz-restart" type="button">Ulangi latihan</button>
+          <div class="status-box" id="kirim-status" role="status" style="text-align:left;max-width:520px;margin:0 auto 16px"></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            <button class="btn hidden" id="quiz-kirim" type="button">Kirim jawaban ke dosen</button>
+            <button class="btn solid" id="quiz-restart" type="button">Ulangi latihan</button>
+          </div>
         </div>
       </section>
 
-      <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
-        <div class="ver-line"><span>Versi aplikasi 1.0.5</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+      <!-- ================= TUGAS KELAS (DOSEN) ================= -->
+      <section class="panel" id="panel-tugas">
+        <div class="tugas-grid">
+          <div class="card">
+            <h2>Untuk Dosen — Buat Kode Tugas</h2>
+            <p class="desc">Tentukan satu kode tugas, lalu sampaikan kode itu kepada mahasiswa. Mahasiswa memasukkan kode yang sama di tab Latihan sebelum mengerjakan soal, dan hasilnya hanya muncul bila kode yang dimasukkan di daftar di samping sama persis.</p>
+            <div class="field">
+              <label for="dosen-buat-kode">Kode tugas baru</label>
+              <input type="text" id="dosen-buat-kode" class="kode-input" autocomplete="off" placeholder="Contoh: HES-A-01" />
+              <div class="hint">Gunakan 4–20 karakter: huruf, angka, dan tanda hubung. Contoh: <b>HES-A-01</b> untuk Kelas A tugas ke-1, <b>HES-B-01</b> untuk Kelas B.</div>
+            </div>
+            <button class="btn solid" id="dosen-buat-btn" type="button">Buat kode tugas</button>
+            <div class="status-box" id="dosen-buat-status" role="status"></div>
+            <div class="note info">
+              <p><b>Cara pakai.</b> 1) Buat kode di sini. 2) Umumkan kode ke kelas. 3) Mahasiswa membuka tab <b>Latihan</b>, mengisi nama lengkap, NIM, kelas, dan kode itu, lalu mengerjakan 10 soal. 4) Setelah selesai, jawaban dan skornya terkirim dan dapat dilihat pada daftar di samping dengan kode yang sama.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Daftar Jawaban Mahasiswa</h2>
+            <p class="desc">Masukkan kode tugas untuk menampilkan jawaban mahasiswa. Daftar ini <b>hanya</b> menampilkan jawaban dengan kode tersebut — jawaban dari kode tugas atau dosen lain tidak ikut tercampur.</p>
+            <div class="field">
+              <label for="dosen-lihat-kode">Kode tugas</label>
+              <input type="text" id="dosen-lihat-kode" class="kode-input" autocomplete="off" placeholder="Contoh: HES-A-01" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn solid" id="dosen-lihat-btn" type="button">Muat daftar jawaban</button>
+              <button class="btn" id="dosen-refresh-btn" type="button">Muat ulang</button>
+            </div>
+            <div class="status-box" id="dosen-lihat-status" role="status"></div>
+            <div class="hasil-list" id="hasil-list"></div>
+          </div>
+        </div>
+      </section>
+
+            <div class="update-banner" id="updateBanner" hidden>
+        <div class="ub-text" id="updateText">Versi baru tersedia.</div>
+        <div class="ub-actions"><a class="ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-produk-lks/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a><button class="ub-close" id="updateClose" aria-label="Tutup">✕</button></div>
+      </div>
+<footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
+        <div class="ver-line"><span>Versi aplikasi 1.0.6</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
       </footer>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <script>
     /* ================= utilities ================= */
     var $ = function(id){ return document.getElementById(id); };
@@ -674,6 +763,32 @@
         onChange();
       });
     }
+    /* ================= Firebase / Firestore (Tugas Kelas) ================= */
+    var firebaseConfig = {
+      apiKey: "AIzaSyDzRvSD2fYnEQxvv9Db8rtK8di5sqk9Chg",
+      authDomain: "mizan-produk-lks.firebaseapp.com",
+      projectId: "mizan-produk-lks",
+      storageBucket: "mizan-produk-lks.firebasestorage.app",
+      messagingSenderId: "545471844958",
+      appId: "1:545471844958:web:f287a231fe60b962d9dacf"
+    };
+    var db = null, fbReady = false;
+    try {
+      if (window.firebase && window.firebase.firestore) {
+        if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
+        db = window.firebase.firestore();
+        fbReady = true;
+      }
+    } catch (e) { fbReady = false; db = null; }
+    function normKode(v){ return (v || "").toString().trim().toUpperCase().replace(/\s+/g, "-"); }
+    function escHtml(s){ return (s == null ? "" : String(s)).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    function showStatus(id, kind, msg){
+      var el = $(id); if (!el) return;
+      el.className = "status-box show " + kind;
+      el.innerHTML = msg;
+    }
+    function hideStatus(id){ var el = $(id); if (el){ el.className = "status-box"; el.innerHTML = ""; } }
+
     function pct1(x){ return x.toFixed(1).replace(".", ","); }
     function tenorLabelText(tenor){
       var th = Math.floor(tenor / 12), sisa = tenor % 12;
@@ -1395,6 +1510,8 @@
       });
     }
     var qi = 0, qScore = 0, qAnswered = false;
+    var studentAnswers = [];
+    var jawabanTerkirim = false;
     function renderQuiz(){
       var item = QUIZ[qi];
       qAnswered = false;
@@ -1416,6 +1533,7 @@
           var pick = parseInt(b.getAttribute("data-i"), 10);
           var correct = pick === item.ans;
           if (correct) qScore++;
+          studentAnswers[qi] = { soal: item.q, jawabanDipilih: item.opts[pick], jawabanBenar: item.opts[item.ans], benar: correct };
           document.querySelectorAll("#quiz-opts .opt").forEach(function(x){
             x.disabled = true;
             var xi = parseInt(x.getAttribute("data-i"), 10);
@@ -1444,23 +1562,172 @@
         else if (qScore >= 5) msg = "Cukup. Ulangi simulasi tiap produk sambil membaca catatan fikihnya, lalu coba lagi — titik lemah umumnya di nisbah vs porsi modal dan status denda keterlambatan.";
         else msg = "Jangan menyerah — mulai dari tab Materi Akad, jalankan keempat simulator dengan angka sederhana, lalu kembali ke latihan ini. Konsepnya akan jauh lebih menempel setelah mencoba menghitung sendiri.";
         $("final-msg").textContent = msg;
+        handleSelesaiTugas();
       } else {
         renderQuiz();
       }
     });
     $("quiz-restart").addEventListener("click", function(){
       newSession();
-      qi = 0; qScore = 0;
+      qi = 0; qScore = 0; studentAnswers = []; jawabanTerkirim = false;
+      hideStatus("kirim-status");
+      $("quiz-kirim").classList.add("hidden");
       $("quiz-done").classList.add("hidden");
       $("quiz-box").classList.remove("hidden");
       renderQuiz();
     });
+
+    /* ================= Tugas Kelas: kirim & daftar ================= */
+    function identitasMahasiswa(){
+      return {
+        namaLengkap: ($("mhs-nama").value || "").trim(),
+        nim: ($("mhs-nim").value || "").trim(),
+        kelas: ($("mhs-kelas").value || "").trim(),
+        kodeTugas: normKode($("mhs-kode").value)
+      };
+    }
+    function handleSelesaiTugas(){
+      var idm = identitasMahasiswa();
+      if (!idm.kodeTugas){
+        showStatus("kirim-status", "info", "Ini latihan bebas (tanpa kode tugas), jadi jawaban tidak dikirim ke dosen. Bila ini tugas kelas, isi nama lengkap, NIM, kelas, dan kode tugas di bagian Identitas Mahasiswa di atas, lalu ulangi latihan.");
+        return;
+      }
+      if (!idm.namaLengkap || !idm.nim || !idm.kelas){
+        showStatus("kirim-status", "err", "Kode tugas terisi, tetapi nama lengkap, NIM, atau kelas belum lengkap — jawaban <b>belum terkirim</b>. Lengkapi identitas di bagian atas tab Latihan, lalu tekan tombol di bawah ini.");
+        $("quiz-kirim").classList.remove("hidden");
+        return;
+      }
+      kirimJawaban();
+    }
+    function kirimJawaban(){
+      var idm = identitasMahasiswa();
+      if (jawabanTerkirim) { showStatus("kirim-status", "ok", "Jawaban untuk sesi ini sudah terkirim ke dosen."); return; }
+      if (!idm.namaLengkap || !idm.nim || !idm.kelas || !idm.kodeTugas){
+        showStatus("kirim-status", "err", "Nama lengkap, NIM, kelas, dan kode tugas wajib diisi semua sebelum jawaban dikirim.");
+        $("quiz-kirim").classList.remove("hidden");
+        return;
+      }
+      if (!fbReady || !db){
+        showStatus("kirim-status", "err", "Koneksi ke database tugas belum tersedia di perangkat ini. Periksa koneksi internet, lalu tekan <b>Kirim jawaban ke dosen</b> untuk mencoba lagi.");
+        $("quiz-kirim").classList.remove("hidden");
+        return;
+      }
+      showStatus("kirim-status", "info", "Mengirim jawaban ke dosen…");
+      var payload = {
+        namaLengkap: idm.namaLengkap,
+        nama: idm.namaLengkap,
+        nim: idm.nim,
+        kelas: idm.kelas,
+        kodeTugas: idm.kodeTugas,
+        kode: idm.kodeTugas,
+        skor: qScore,
+        totalSoal: QUIZ.length,
+        jawaban: studentAnswers.map(function(a){ return a ? { soal: a.soal, jawabanDipilih: a.jawabanDipilih, jawabanBenar: a.jawabanBenar, benar: !!a.benar } : null; }).filter(Boolean),
+        waktu: window.firebase.firestore.FieldValue.serverTimestamp(),
+        dibuatPada: new Date().toISOString()
+      };
+      // Pastikan kode tugas terdaftar; bila belum ada, daftarkan otomatis agar tetap tersaring per kode.
+      db.collection("tugas").doc(idm.kodeTugas).get().then(function(snap){
+        var janji = snap.exists ? Promise.resolve() : db.collection("tugas").doc(idm.kodeTugas).set({ kode: idm.kodeTugas, kodeTugas: idm.kodeTugas, dibuatPada: window.firebase.firestore.FieldValue.serverTimestamp(), sumber: "otomatis-dari-mahasiswa" }, { merge: true });
+        return janji;
+      }).then(function(){
+        return db.collection("jawaban").add(payload);
+      }).then(function(){
+        jawabanTerkirim = true;
+        $("quiz-kirim").classList.add("hidden");
+        showStatus("kirim-status", "ok", "✓ Jawaban terkirim. Nama: <b>" + escHtml(idm.namaLengkap) + "</b> · NIM " + escHtml(idm.nim) + " · Kelas " + escHtml(idm.kelas) + " · Kode <b>" + escHtml(idm.kodeTugas) + "</b> · Skor <b>" + qScore + "/" + QUIZ.length + "</b>. Dosen dapat melihatnya di tab Tugas Kelas dengan kode yang sama.");
+      }).catch(function(err){
+        showStatus("kirim-status", "err", "Jawaban belum terkirim (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Periksa internet lalu tekan <b>Kirim jawaban ke dosen</b> untuk mencoba lagi.");
+        $("quiz-kirim").classList.remove("hidden");
+      });
+    }
+    $("quiz-kirim").addEventListener("click", kirimJawaban);
+
+    // Periksa kode tugas (mahasiswa)
+    $("mhs-cek-kode").addEventListener("click", function(){
+      var kode = normKode($("mhs-kode").value);
+      $("mhs-kode").value = kode;
+      if (!kode){ showStatus("mhs-kode-status", "err", "Isi dulu kode tugas dari dosen."); return; }
+      if (!fbReady || !db){ showStatus("mhs-kode-status", "err", "Database belum terhubung. Kamu tetap bisa mengerjakan soal; pengiriman akan dicoba lagi saat selesai."); return; }
+      showStatus("mhs-kode-status", "info", "Memeriksa kode " + escHtml(kode) + "…");
+      db.collection("tugas").doc(kode).get().then(function(snap){
+        if (snap.exists) showStatus("mhs-kode-status", "ok", "✓ Kode <b>" + escHtml(kode) + "</b> ditemukan. Silakan kerjakan soal di bawah — jawabanmu akan terkirim dengan kode ini.");
+        else showStatus("mhs-kode-status", "info", "Kode <b>" + escHtml(kode) + "</b> belum terdaftar oleh dosen. Pastikan penulisannya sama persis dengan yang diumumkan dosen. Kamu tetap bisa mengerjakan; jawaban akan tetap tersimpan dengan kode ini.");
+      }).catch(function(err){
+        showStatus("mhs-kode-status", "err", "Pemeriksaan kode gagal (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Kamu tetap bisa mengerjakan soal.");
+      });
+    });
+    ["mhs-kode","dosen-buat-kode","dosen-lihat-kode"].forEach(function(id){
+      var el = $(id); if (!el) return;
+      el.addEventListener("blur", function(){ el.value = normKode(el.value); });
+    });
+
+    // Dosen: buat kode tugas -> koleksi "tugas"
+    $("dosen-buat-btn").addEventListener("click", function(){
+      var kode = normKode($("dosen-buat-kode").value);
+      $("dosen-buat-kode").value = kode;
+      if (!/^[A-Z0-9][A-Z0-9\-]{3,19}$/.test(kode)){ showStatus("dosen-buat-status", "err", "Kode harus 4–20 karakter: huruf, angka, dan tanda hubung. Contoh: HES-A-01."); return; }
+      if (!fbReady || !db){ showStatus("dosen-buat-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
+      showStatus("dosen-buat-status", "info", "Membuat kode tugas…");
+      db.collection("tugas").doc(kode).set({ kode: kode, kodeTugas: kode, aktif: true, dibuatPada: window.firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(function(){
+        showStatus("dosen-buat-status", "ok", "✓ Kode tugas <b>" + escHtml(kode) + "</b> berhasil dibuat. Sampaikan kode ini kepada mahasiswa, lalu lihat hasilnya pada daftar di samping dengan kode yang sama.");
+        $("dosen-lihat-kode").value = kode;
+      }).catch(function(err){
+        showStatus("dosen-buat-status", "err", "Kode belum berhasil dibuat (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba lagi.");
+      });
+    });
+
+    // Dosen: muat daftar jawaban tersaring per kode -> koleksi "jawaban"
+    var kodeTerakhirDilihat = "";
+    function muatHasil(){
+      var kode = normKode($("dosen-lihat-kode").value);
+      $("dosen-lihat-kode").value = kode;
+      kodeTerakhirDilihat = kode;
+      var list = $("hasil-list");
+      if (!kode){ showStatus("dosen-lihat-status", "err", "Masukkan dulu kode tugas yang ingin dilihat."); list.innerHTML = ""; return; }
+      if (!fbReady || !db){ showStatus("dosen-lihat-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
+      showStatus("dosen-lihat-status", "info", "Memuat jawaban untuk kode <b>" + escHtml(kode) + "</b>…");
+      list.innerHTML = "";
+      db.collection("jawaban").where("kodeTugas", "==", kode).get().then(function(snap){
+        var docs = [];
+        snap.forEach(function(d){ var v = d.data(); v._id = d.id; docs.push(v); });
+        docs.sort(function(a, b){
+          var ta = a.waktu && a.waktu.toMillis ? a.waktu.toMillis() : (a.dibuatPada ? Date.parse(a.dibuatPada) : 0);
+          var tb = b.waktu && b.waktu.toMillis ? b.waktu.toMillis() : (b.dibuatPada ? Date.parse(b.dibuatPada) : 0);
+          return tb - ta;
+        });
+        if (!docs.length){
+          showStatus("dosen-lihat-status", "info", "Belum ada jawaban untuk kode <b>" + escHtml(kode) + "</b>. Jawaban mahasiswa dengan kode lain tidak ditampilkan di sini.");
+          list.innerHTML = "";
+          return;
+        }
+        showStatus("dosen-lihat-status", "ok", "Menampilkan <b>" + docs.length + "</b> jawaban untuk kode <b>" + escHtml(kode) + "</b> saja.");
+        list.innerHTML = docs.map(function(v){
+          var waktuTxt = "";
+          if (v.waktu && v.waktu.toDate) { try { waktuTxt = v.waktu.toDate().toLocaleString("id-ID"); } catch(e){} }
+          else if (v.dibuatPada) { try { waktuTxt = new Date(v.dibuatPada).toLocaleString("id-ID"); } catch(e){} }
+          var detail = "";
+          if (Array.isArray(v.jawaban) && v.jawaban.length){
+            detail = "<details><summary>Lihat jawaban</summary><ol class='hi-jwb'>" + v.jawaban.map(function(j){
+              return "<li>" + escHtml(j.soal || "") + "<br>Jawaban: <b>" + escHtml(j.jawabanDipilih || "-") + "</b> — " + (j.benar ? "Benar" : "Kurang tepat (kunci: " + escHtml(j.jawabanBenar || "-") + ")") + "</li>";
+            }).join("") + "</ol></details>";
+          }
+          return "<div class='hasil-item'><div class='hi-head'><span class='hi-name'>" + escHtml(v.namaLengkap || v.nama || "-") + "</span><span class='hi-skor'>Skor " + escHtml(v.skor != null ? v.skor : "-") + "/" + escHtml(v.totalSoal || 10) + "</span></div>" +
+            "<div class='hi-meta'>NIM " + escHtml(v.nim || "-") + " · Kelas " + escHtml(v.kelas || "-") + " · Kode " + escHtml(v.kodeTugas || kode) + (waktuTxt ? " · " + escHtml(waktuTxt) : "") + "</div>" + detail + "</div>";
+        }).join("");
+      }).catch(function(err){
+        showStatus("dosen-lihat-status", "err", "Daftar belum dapat dimuat (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba muat ulang.");
+      });
+    }
+    $("dosen-lihat-btn").addEventListener("click", muatHasil);
+    $("dosen-refresh-btn").addEventListener("click", muatHasil);
+
     newSession();
     renderQuiz();
     </script>
 
 <script>
-const APP_VERSION = "1.0.5";
+const APP_VERSION = "1.0.6";
 const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
 async function checkUpdate(manual){
   const status = document.getElementById("updateStatus");
