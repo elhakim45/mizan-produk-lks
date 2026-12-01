@@ -85,6 +85,7 @@
       input[type="text"],input[type="number"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
       .money-wrap input{padding-left:38px}
       input:focus,select:focus{border-color:var(--brand)}
+      input:disabled{background:var(--surface2);color:var(--ink2);cursor:not-allowed;border-style:dashed}
       .range-row{display:flex;align-items:center;gap:12px}
       .range-row input[type="range"]{flex:1;accent-color:var(--brand);min-height:2.25rem}
       .range-val{font-weight:800;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
@@ -272,19 +273,33 @@
                 <div class="money-wrap"><input type="text" inputmode="numeric" id="mb-harga" value="120.000.000" /></div>
               </div>
               <div class="field">
+                <label>Dasar perhitungan margin</label>
+                <div class="seg" role="group" aria-label="Dasar margin murabahah">
+                  <button type="button" id="mb-mode-pct" aria-pressed="true">% dari harga perolehan</button>
+                  <button type="button" id="mb-mode-nom" aria-pressed="false">Nominal langsung (Rp)</button>
+                </div>
+                <div class="hint">Pilih persen bila margin dihitung dari harga perolehan, atau tulis nominal langsung bila kesepakatan sudah dalam Rupiah.</div>
+              </div>
+              <div class="field" id="mb-pct-wrap">
                 <label for="mb-margin">Margin keuntungan bank</label>
                 <div class="range-row">
-                  <input type="range" id="mb-margin" min="1" max="40" step="0.5" value="12" />
+                  <input type="range" id="mb-margin" min="0.5" max="150" step="0.5" value="12" />
                   <span class="range-val" id="mb-margin-val">12%</span>
                 </div>
-                <div class="hint">Persentase dari harga perolehan, untuk keseluruhan tenor. Setara ±<span id="mb-margin-yr">12,0</span>% per tahun.</div>
+                <div class="hint">Persentase dari harga perolehan, untuk keseluruhan tenor — kini dapat diatur hingga 150% agar leluasa untuk tenor panjang. Setara ±<span id="mb-margin-yr">12,0</span>% per tahun.</div>
+              </div>
+              <div class="field hidden" id="mb-nom-wrap">
+                <label for="mb-margin-nom">Margin keuntungan bank (total, nominal)</label>
+                <div class="money-wrap"><input type="text" inputmode="numeric" id="mb-margin-nom" value="14.400.000" /></div>
+                <div class="hint">Tulis langsung total margin dalam Rupiah untuk keseluruhan tenor — tanpa batas persentase. Setara <span id="mb-margin-nom-pct">12,0</span>% dari harga perolehan (±<span id="mb-margin-nom-yr">12,0</span>% per tahun).</div>
               </div>
               <div class="field">
                 <label for="mb-tenor">Tenor (bulan)</label>
                 <div class="range-row">
-                  <input type="range" id="mb-tenor" min="3" max="60" step="1" value="24" />
+                  <input type="range" id="mb-tenor" min="3" max="240" step="1" value="24" />
                   <span class="range-val" id="mb-tenor-val">24 bln</span>
                 </div>
+                <div class="hint" id="mb-tenor-hint">Setara 2 tahun. Tenor murabahah di perbankan syariah dapat mencapai 15–20 tahun (180–240 bulan), terutama untuk KPR syariah, kendaraan, dan aset produktif.</div>
               </div>
               <div class="field">
                 <label for="mb-um">Uang muka / urbun (opsional)</label>
@@ -356,9 +371,10 @@
               <div class="field">
                 <label for="md-tenor">Jangka waktu kerja sama (bulan)</label>
                 <div class="range-row">
-                  <input type="range" id="md-tenor" min="3" max="60" step="1" value="12" />
+                  <input type="range" id="md-tenor" min="3" max="240" step="1" value="12" />
                   <span class="range-val" id="md-tenor-val">12 bln</span>
                 </div>
+                <div class="hint" id="md-tenor-hint">Setara 1 tahun. Jangka waktu kini dapat diatur hingga 20 tahun (240 bulan) mengikuti kebutuhan kerja sama.</div>
               </div>
               <div class="switch-row">
                 <span class="lbl">Simulasikan bulan merugi<small>Lihat siapa menanggung kerugian usaha</small></span>
@@ -428,9 +444,10 @@
               <div class="field">
                 <label for="ms-tenor">Jangka waktu kemitraan (bulan)</label>
                 <div class="range-row">
-                  <input type="range" id="ms-tenor" min="3" max="60" step="1" value="12" />
+                  <input type="range" id="ms-tenor" min="3" max="240" step="1" value="12" />
                   <span class="range-val" id="ms-tenor-val">12 bln</span>
                 </div>
+                <div class="hint" id="ms-tenor-hint">Setara 1 tahun. Jangka waktu kini dapat diatur hingga 20 tahun (240 bulan), misalnya untuk musyarakah mutanaqishah (MMQ) kepemilikan rumah/aset bertahap.</div>
               </div>
               <div class="field">
                 <label for="ms-rugi">Simulasi kerugian satu bulan (untuk melihat pembagian rugi)</label>
@@ -501,18 +518,29 @@
               <div class="field">
                 <label for="ij-tenor">Tenor sewa (bulan)</label>
                 <div class="range-row">
-                  <input type="range" id="ij-tenor" min="3" max="60" step="1" value="24" />
+                  <input type="range" id="ij-tenor" min="3" max="240" step="1" value="24" />
                   <span class="range-val" id="ij-tenor-val">24 bln</span>
                 </div>
+                <div class="hint" id="ij-tenor-hint">Setara 2 tahun. Tenor ijarah/IMBT di perbankan syariah dapat mencapai 15–20 tahun (180–240 bulan), terutama untuk properti, kendaraan, dan alat berat.</div>
               </div>
               <div class="switch-row">
                 <span class="lbl">IMBT — berakhir dengan kepemilikan<small>Ijarah Muntahiya bi al-Tamlik: aset berpindah ke nasabah di akhir masa sewa</small></span>
                 <span class="switch"><input type="checkbox" id="ij-imbt" /><span class="track"></span></span>
               </div>
-              <div class="field hidden" id="ij-alih-wrap">
-                <label for="ij-alih">Harga pengalihan di akhir masa sewa</label>
-                <div class="money-wrap"><input type="text" inputmode="numeric" id="ij-alih" value="1.000.000" /></div>
-                <div class="hint">Isi 0 bila pengalihan dilakukan dengan hibah.</div>
+              <div class="hidden" id="ij-alih-wrap">
+                <div class="field">
+                  <label>Cara pengalihan kepemilikan di akhir masa sewa</label>
+                  <div class="seg" role="group" aria-label="Cara pengalihan IMBT">
+                    <button type="button" id="ij-alih-mode-beli" aria-pressed="true">Pembelian (jual beli)</button>
+                    <button type="button" id="ij-alih-mode-hibah" aria-pressed="false">Hibah</button>
+                  </div>
+                  <div class="hint">Pilih salah satu sesuai janji (wa'd) pengalihan yang disepakati di awal — akad pengalihannya sendiri tetap dibuat terpisah di akhir masa sewa.</div>
+                </div>
+                <div class="field">
+                  <label for="ij-alih" id="ij-alih-label">Nominal pembelian di akhir masa sewa</label>
+                  <div class="money-wrap"><input type="text" inputmode="numeric" id="ij-alih" value="1.000.000" /></div>
+                  <div class="hint" id="ij-alih-hint">Aktif pada mode pembelian: isi berapa harga beli aset saat masa sewa berakhir. Nominal ini dibayar sekali di akhir masa, di luar ujrah bulanan.</div>
+                </div>
               </div>
               <div class="note fiqh">
                 <p><b>Catatan fikih.</b> Selama akad ijarah, risiko kerusakan besar dan biaya pemeliharaan pokok aset ditanggung bank sebagai pemilik; penyewa hanya menanggung pemeliharaan ringan dan kerusakan akibat kelalaiannya. Janji pemindahan kepemilikan pada IMBT (wa'd) harus terpisah dari akad ijarah itu sendiri.</p>
@@ -530,6 +558,10 @@
                 <div class="stat"><div class="k">Total ujrah diterima bank</div><div class="v" id="ij-total-ujrah">Rp 0</div></div>
                 <div class="stat"><div class="k">Total pembayaran nasabah</div><div class="v" id="ij-total-bayar">Rp 0</div></div>
                 <div class="stat"><div class="k">Imbal hasil bank atas aset</div><div class="v" id="ij-eff">0% <small>/ tahun</small></div></div>
+              </div>
+              <div class="stat" id="ij-alih-stat-wrap" style="margin-bottom:14px">
+                <div class="k">Pengalihan kepemilikan di akhir masa sewa</div>
+                <div class="v" id="ij-alih-stat">Tidak ada — aset kembali ke bank (ijarah murni)</div>
               </div>
               <div class="sched-tools">
                 <h3>Jadwal Pembayaran Sewa</h3>
@@ -597,12 +629,8 @@
         </div>
       </section>
 
-      <div class="update-banner" id="updateBanner" hidden>
-        <div class="ub-text" id="updateText">Versi baru tersedia.</div>
-        <div class="ub-actions"><a class="ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-produk-lks/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a><button class="ub-close" id="updateClose" aria-label="Tutup">✕</button></div>
-      </div>
       <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
-        <div class="ver-line"><span>Versi aplikasi 1.0.1</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+        <div class="ver-line"><span>Versi aplikasi 1.0.2</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
       </footer>
     </div>
     <script>
@@ -637,6 +665,10 @@
       });
     }
     function pct1(x){ return x.toFixed(1).replace(".", ","); }
+    function tenorLabelText(tenor){
+      var th = Math.floor(tenor / 12), sisa = tenor % 12;
+      return th > 0 ? th + " tahun" + (sisa > 0 ? " " + sisa + " bulan" : "") : tenor + " bulan";
+    }
 
     /* ================= tabs ================= */
     var tabBtns = document.querySelectorAll(".tab-btn");
@@ -663,12 +695,41 @@
 
     /* ================= MURABAHAH ================= */
     var mbShowAll = false;
+    var mbMode = "pct";
+    function setMbMode(m){
+      if (m !== mbMode){
+        var harga0 = parseMoney($("mb-harga"));
+        var curMargin = mbMode === "pct" ? harga0 * parseFloat($("mb-margin").value) / 100 : parseMoney($("mb-margin-nom"));
+        mbMode = m;
+        if (m === "nom"){
+          $("mb-margin-nom").value = fmtPlain(curMargin);
+        } else {
+          var pct0 = harga0 > 0 ? curMargin / harga0 * 100 : 0;
+          var clamped = Math.min(150, Math.max(0.5, Math.round(pct0 * 2) / 2));
+          $("mb-margin").value = clamped;
+          $("mb-margin-val").textContent = clamped + "%";
+        }
+      }
+      $("mb-mode-pct").setAttribute("aria-pressed", mbMode === "pct" ? "true" : "false");
+      $("mb-mode-nom").setAttribute("aria-pressed", mbMode === "nom" ? "true" : "false");
+      $("mb-pct-wrap").classList.toggle("hidden", mbMode !== "pct");
+      $("mb-nom-wrap").classList.toggle("hidden", mbMode !== "nom");
+      calcMurabahah();
+    }
+    $("mb-mode-pct").addEventListener("click", function(){ setMbMode("pct"); });
+    $("mb-mode-nom").addEventListener("click", function(){ setMbMode("nom"); });
     function calcMurabahah(){
       var harga = parseMoney($("mb-harga"));
-      var marginPct = parseFloat($("mb-margin").value);
       var tenor = parseInt($("mb-tenor").value, 10);
       var um = Math.min(parseMoney($("mb-um")), harga);
-      var margin = harga * marginPct / 100;
+      var margin, marginPct;
+      if (mbMode === "pct"){
+        marginPct = parseFloat($("mb-margin").value);
+        margin = harga * marginPct / 100;
+      } else {
+        margin = parseMoney($("mb-margin-nom"));
+        marginPct = harga > 0 ? margin / harga * 100 : 0;
+      }
       var jual = harga + margin;
       var dibiayai = Math.max(jual - um, 0);
       var angsuran = tenor > 0 ? dibiayai / tenor : 0;
@@ -686,6 +747,9 @@
       $("mb-jual").textContent = fmt(jual);
       $("mb-total").textContent = fmt(dibiayai);
       $("mb-margin-yr").textContent = tenor > 0 ? pct1(marginPct * 12 / tenor) : "0,0";
+      $("mb-margin-nom-pct").textContent = pct1(marginPct);
+      $("mb-margin-nom-yr").textContent = tenor > 0 ? pct1(marginPct * 12 / tenor) : "0,0";
+      $("mb-tenor-hint").textContent = "Setara " + tenorLabelText(tenor) + ". Tenor murabahah di perbankan syariah dapat mencapai 15–20 tahun (180–240 bulan), terutama untuk KPR syariah, kendaraan, dan aset produktif.";
       var tot = jual > 0 ? jual : 1;
       $("mb-bar-a").style.width = ((jual - margin) / tot * 100) + "%";
       $("mb-bar-b").style.width = (margin / tot * 100) + "%";
@@ -705,6 +769,7 @@
     }
     bindMoney("mb-harga", calcMurabahah);
     bindMoney("mb-um", calcMurabahah);
+    bindMoney("mb-margin-nom", calcMurabahah);
     bindRange("mb-margin", "mb-margin-val", "%", calcMurabahah);
     bindRange("mb-tenor", "mb-tenor-val", " bln", calcMurabahah);
     $("mb-toggle-sched").addEventListener("click", function(){ mbShowAll = !mbShowAll; calcMurabahah(); });
@@ -723,6 +788,7 @@
       $("md-bh-nas").textContent = fmt(bhNas);
       $("md-total-bank").textContent = fmt(bhBank * tenor);
       $("md-eff").innerHTML = (modal > 0 ? pct1(bhBank * tenor / modal * 100 * 12 / Math.max(tenor, 1)) : "0,0") + "% <small>/ tahun</small>";
+      $("md-tenor-hint").textContent = "Setara " + tenorLabelText(tenor) + ". Jangka waktu kini dapat diatur hingga 20 tahun (240 bulan) mengikuti kebutuhan kerja sama.";
       $("md-nisbah-nas").textContent = (100 - nisbah);
       $("md-bar-a").style.width = nisbah + "%";
       $("md-bar-b").style.width = (100 - nisbah) + "%";
@@ -762,6 +828,7 @@
       $("ms-rugi-nas").textContent = fmt(rugi * (100 - porsiBank) / 100);
       $("ms-cmp-nisbah").textContent = nisbah + ":" + (100 - nisbah);
       $("ms-cmp-modal").textContent = pct1(porsiBank) + ":" + pct1(100 - porsiBank);
+      $("ms-tenor-hint").textContent = "Setara " + tenorLabelText(tenor) + ". Jangka waktu kini dapat diatur hingga 20 tahun (240 bulan), misalnya untuk musyarakah mutanaqishah (MMQ) kepemilikan rumah/aset bertahap.";
     }
     bindMoney("ms-bank", calcMusyarakah);
     bindMoney("ms-nas", calcMusyarakah);
@@ -773,7 +840,31 @@
 
     /* ================= IJARAH ================= */
     var ijMode = "pct";
+    var ijAlihMode = "beli";
+    var ijBeliNominal = "1.000.000";
     var ijShowAll = false;
+    function setIjAlihMode(m){
+      if (ijAlihMode === "beli"){
+        ijBeliNominal = $("ij-alih").value;
+      }
+      ijAlihMode = m;
+      $("ij-alih-mode-beli").setAttribute("aria-pressed", m === "beli" ? "true" : "false");
+      $("ij-alih-mode-hibah").setAttribute("aria-pressed", m === "hibah" ? "true" : "false");
+      var inp = $("ij-alih");
+      if (m === "hibah"){
+        inp.disabled = true;
+        $("ij-alih-label").textContent = "Nominal pengalihan (hibah) — otomatis mengikuti ujrah per bulan";
+        $("ij-alih-hint").textContent = "Mode hibah: kolom ini tidak dapat diisi manual. Nominalnya otomatis mengikuti ujrah per bulan dan berubah setiap ujrah berubah — nilai ini adalah nilai acuan pengalihan dengan hibah, bukan harga beli tambahan di luar ujrah yang sudah dibayar selama masa sewa.";
+      } else {
+        inp.disabled = false;
+        inp.value = ijBeliNominal;
+        $("ij-alih-label").textContent = "Nominal pembelian di akhir masa sewa";
+        $("ij-alih-hint").textContent = "Aktif pada mode pembelian: isi berapa harga beli aset saat masa sewa berakhir. Nominal ini dibayar sekali di akhir masa, di luar ujrah bulanan.";
+      }
+      calcIjarah();
+    }
+    $("ij-alih-mode-beli").addEventListener("click", function(){ setIjAlihMode("beli"); });
+    $("ij-alih-mode-hibah").addEventListener("click", function(){ setIjAlihMode("hibah"); });
     function setIjMode(m){
       ijMode = m;
       $("ij-mode-pct").setAttribute("aria-pressed", m === "pct" ? "true" : "false");
@@ -797,15 +888,36 @@
         totalUjrah = ujrahBln * tenor;
       }
       var imbt = $("ij-imbt").checked;
-      var alih = imbt ? parseMoney($("ij-alih")) : 0;
+      var tenorTahun = Math.floor(tenor / 12), tenorSisaBln = tenor % 12;
+      var tenorLabel = tenor + " bulan" + (tenorTahun > 0 ? " (" + tenorTahun + " tahun" + (tenorSisaBln > 0 ? " " + tenorSisaBln + " bulan" : "") + ")" : "");
+      $("ij-tenor-hint").textContent = "Setara " + (tenorTahun > 0 ? tenorTahun + " tahun" + (tenorSisaBln > 0 ? " " + tenorSisaBln + " bulan" : "") : tenor + " bulan") + ". Tenor ijarah/IMBT di perbankan syariah dapat mencapai 15–20 tahun (180–240 bulan), terutama untuk properti, kendaraan, dan alat berat.";
+      // Pengalihan IMBT: pembelian = nominal aktif & dibayar di akhir; hibah = nominal otomatis mengikuti ujrah per bulan
+      var alihBayar = 0, alihAcuan = 0;
+      if (imbt && ijAlihMode === "beli"){
+        ijBeliNominal = $("ij-alih").value;
+        alihBayar = parseMoney($("ij-alih"));
+        alihAcuan = alihBayar;
+      } else if (imbt && ijAlihMode === "hibah"){
+        alihAcuan = ujrahBln;
+        $("ij-alih").value = fmtPlain(ujrahBln);
+      }
       $("ij-alih-wrap").classList.toggle("hidden", !imbt);
       $("ij-ujrah").textContent = fmt(ujrahBln);
-      $("ij-ujrah-sub").textContent = "dibayar nasabah setiap bulan selama " + tenor + " bulan masa sewa";
+      $("ij-ujrah-sub").textContent = "dibayar nasabah setiap bulan selama " + tenorLabel + " masa sewa";
       $("ij-total-ujrah").textContent = fmt(totalUjrah);
-      $("ij-total-bayar").textContent = fmt(totalUjrah + alih);
+      $("ij-total-bayar").textContent = fmt(totalUjrah + alihBayar);
       $("ij-eff").innerHTML = (harga > 0 && tenor > 0 ? pct1(totalUjrah / harga * 100 * 12 / tenor) : "0,0") + "% <small>/ tahun</small>";
+      if (!imbt){
+        $("ij-alih-stat").textContent = "Tidak ada — aset kembali ke bank (ijarah murni)";
+      } else if (ijAlihMode === "beli"){
+        $("ij-alih-stat").innerHTML = "Pembelian sebesar " + fmt(alihBayar) + " <small style='font-size:.78rem;font-weight:600;color:var(--ink2)'>dibayar sekali di bulan ke-" + tenor + ", di luar ujrah</small>";
+      } else {
+        $("ij-alih-stat").innerHTML = "Hibah — tanpa harga beli <small style='font-size:.78rem;font-weight:600;color:var(--ink2)'>nilai acuan otomatis mengikuti ujrah per bulan: " + fmt(alihAcuan) + "/bulan</small>";
+      }
       $("ij-imbt-note").innerHTML = imbt
-        ? "<p><b>IMBT aktif.</b> Di akhir bulan ke-" + tenor + ", kepemilikan aset berpindah kepada nasabah " + (alih > 0 ? "melalui jual beli sebesar " + fmt(alih) : "melalui hibah") + ". Pemindahan dilakukan dengan akad tersendiri, terpisah dari akad ijarah — janji (wa'd) pengalihan dicantumkan terpisah dan tidak mengikat sebagai satu akad ganda.</p>"
+        ? (ijAlihMode === "beli"
+          ? "<p><b>IMBT aktif — pengalihan dengan pembelian.</b> Di akhir bulan ke-" + tenor + " (" + tenorLabel + "), kepemilikan aset berpindah kepada nasabah melalui akad jual beli tersendiri sebesar <b>" + fmt(alihBayar) + "</b>, dibayar sekali di luar ujrah bulanan. Total pembayaran nasabah = total ujrah " + fmt(totalUjrah) + " + harga beli " + fmt(alihBayar) + " = <b>" + fmt(totalUjrah + alihBayar) + "</b>. Janji (wa'd) pengalihan dicantumkan terpisah dari akad ijarah dan pemindahannya dieksekusi dengan akad jual beli baru di akhir masa sewa.</p>"
+          : "<p><b>IMBT aktif — pengalihan dengan hibah.</b> Di akhir bulan ke-" + tenor + " (" + tenorLabel + "), kepemilikan aset berpindah kepada nasabah melalui akad hibah tersendiri, <b>tanpa harga beli tambahan</b>. Karena itu kolom nominal pengalihan tidak diisi manual: nilainya otomatis mengikuti ujrah per bulan, saat ini <b>" + fmt(alihAcuan) + "/bulan</b>, sebagai nilai acuan pengalihan — dan akan ikut berubah bila ujrah per bulan berubah. Total pembayaran nasabah tetap sebesar total ujrah selama masa sewa, yaitu <b>" + fmt(totalUjrah) + "</b>. Janji (wa'd) hibah dicantumkan terpisah dari akad ijarah.</p>")
         : "<p><b>Ijarah murni.</b> Di akhir masa sewa aset kembali kepada bank. Bank dapat menyewakannya lagi, menjualnya di pasar, atau menawarkan pembelian kepada nasabah melalui akad jual beli baru yang terpisah.</p>";
       var rows = "", limit = ijShowAll ? tenor : Math.min(tenor, 6);
       for (var i = 1; i <= limit; i++){
@@ -1097,7 +1209,7 @@
     </script>
 
 <script>
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.0.2";
 const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
 async function checkUpdate(manual){
   const status = document.getElementById("updateStatus");
