@@ -87,7 +87,7 @@
       .field .hint{font-weight:500;color:var(--ink2);font-size:.76rem;margin-top:4px}
       .money-wrap{position:relative}
       .money-wrap::before{content:"Rp";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink2);font-size:.9rem}
-      input[type="text"],input[type="number"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+      input[type="text"],input[type="number"],input[type="password"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
       .money-wrap input{padding-left:38px}
       input:focus,select:focus{border-color:var(--brand)}
       input:disabled{background:var(--surface2);color:var(--ink2);cursor:not-allowed;border-style:dashed}
@@ -243,6 +243,18 @@
       .hasil-item .hi-jwb{font-size:.82rem;color:var(--ink2);margin:6px 0 0;padding-left:18px}
       .hasil-item .hi-jwb li{margin:4px 0}
       .identitas-card{border:1.5px solid var(--brand);background:var(--brand-soft)}
+      /* ---------- gerbang PIN dosen ---------- */
+      .gate-card{max-width:520px;margin:0 auto;text-align:center}
+      .gate-card .lock-ic{width:56px;height:56px;margin:4px auto 12px;border-radius:50%;background:var(--brand-soft);display:flex;align-items:center;justify-content:center}
+      .gate-card .lock-ic svg{width:28px;height:28px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .gate-card h2{margin:0 0 6px}
+      .gate-card .desc{margin-bottom:18px}
+      .gate-card .field{text-align:left}
+      .pin-input{text-align:center;font-size:1.35rem;font-weight:800;letter-spacing:.45em;padding-left:calc(12px + .45em)}
+      .dosen-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+      .dosen-toolbar .dt-note{font-size:.85rem;font-weight:700;color:var(--ink2)}
+      .dosen-toolbar .dt-btns{display:flex;gap:8px;flex-wrap:wrap}
+      .ganti-pin-card{max-width:520px;margin:0 auto 16px}
       .hidden{display:none!important}
       footer{margin-top:36px;font-size:.8rem;color:var(--ink2);text-align:center}
     
@@ -690,6 +702,66 @@
 
       <!-- ================= TUGAS KELAS (DOSEN) ================= -->
       <section class="panel" id="panel-tugas">
+        <!-- Gerbang PIN: tampil selama area dosen terkunci -->
+        <div class="card gate-card" id="tugas-gate">
+          <div class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+          <h2 id="gate-title">Area Khusus Dosen</h2>
+          <p class="desc" id="gate-desc">Bagian ini berisi pembuatan kode tugas dan rekapitulasi jawaban mahasiswa. Isinya hanya untuk dosen dan dilindungi PIN.</p>
+
+          <div id="gate-buat" class="hidden">
+            <p class="desc" style="margin-bottom:14px">Belum ada PIN dosen. Buat PIN Anda sendiri (4–6 digit angka). PIN ini <b>tidak ditampilkan di mana pun</b> dan tersimpan dalam bentuk hash (SHA-256) — hafalkan baik-baik, karena tanpa PIN ini daftar jawaban tidak dapat dibuka.</p>
+            <div class="field">
+              <label for="pin-baru">PIN baru (4–6 digit)</label>
+              <input type="password" id="pin-baru" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
+            </div>
+            <div class="field">
+              <label for="pin-baru2">Ulangi PIN baru</label>
+              <input type="password" id="pin-baru2" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
+            </div>
+            <button class="btn solid" id="pin-buat-btn" type="button" style="width:100%">Buat PIN &amp; Buka Tugas Kelas</button>
+          </div>
+
+          <div id="gate-masuk" class="hidden">
+            <div class="field">
+              <label for="pin-masuk">PIN dosen</label>
+              <input type="password" id="pin-masuk" class="pin-input" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" />
+            </div>
+            <button class="btn solid" id="pin-masuk-btn" type="button" style="width:100%">Buka Tugas Kelas</button>
+          </div>
+
+          <div id="gate-muat" class="desc" style="margin:0">Memeriksa status PIN dosen…</div>
+          <div class="status-box" id="gate-status" role="status"></div>
+        </div>
+
+        <!-- Isi area dosen: hanya tampil setelah PIN benar -->
+        <div id="tugas-content" class="hidden">
+          <div class="dosen-toolbar">
+            <span class="dt-note">Area dosen terbuka di perangkat ini.</span>
+            <span class="dt-btns">
+              <button class="btn" id="dosen-ganti-pin-btn" type="button">Ganti PIN</button>
+              <button class="btn" id="dosen-kunci-btn" type="button">Kunci</button>
+            </span>
+          </div>
+          <div class="card ganti-pin-card hidden" id="ganti-pin-box">
+            <h3>Ganti PIN Dosen</h3>
+            <div class="field">
+              <label for="pin-lama">PIN lama</label>
+              <input type="password" id="pin-lama" class="pin-input" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" />
+            </div>
+            <div class="field">
+              <label for="pin-ganti-baru">PIN baru (4–6 digit)</label>
+              <input type="password" id="pin-ganti-baru" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
+            </div>
+            <div class="field">
+              <label for="pin-ganti-baru2">Ulangi PIN baru</label>
+              <input type="password" id="pin-ganti-baru2" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn solid" id="pin-ganti-btn" type="button">Simpan PIN baru</button>
+              <button class="btn" id="pin-ganti-batal" type="button">Batal</button>
+            </div>
+            <div class="status-box" id="ganti-pin-status" role="status"></div>
+          </div>
         <div class="tugas-grid">
           <div class="card">
             <h2>Untuk Dosen — Buat Kode Tugas</h2>
@@ -720,6 +792,7 @@
             <div class="hasil-list" id="hasil-list"></div>
           </div>
         </div>
+        </div>
       </section>
 
             <div class="update-banner" id="updateBanner" hidden>
@@ -727,7 +800,7 @@
         <div class="ub-actions"><a class="ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-produk-lks/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a><button class="ub-close" id="updateClose" aria-label="Tutup">✕</button></div>
       </div>
 <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
-        <div class="ver-line"><span>Versi aplikasi 1.0.6</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+        <div class="ver-line"><span>Versi aplikasi 1.0.7</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
       </footer>
     </div>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -803,6 +876,7 @@
         b.setAttribute("aria-selected", "true");
         document.querySelectorAll("section.panel").forEach(function(p){ p.classList.remove("active"); });
         $("panel-" + b.getAttribute("data-tab")).classList.add("active");
+        if (b.getAttribute("data-tab") === "tugas" && typeof refreshPinGate === "function") refreshPinGate();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
@@ -1662,6 +1736,218 @@
       el.addEventListener("blur", function(){ el.value = normKode(el.value); });
     });
 
+    /* ================= Gerbang PIN Dosen =================
+       PIN dosen tidak pernah disimpan sebagai teks biasa dan tidak
+       ditampilkan di mana pun: yang tersimpan di Firestore (dokumen
+       pengaturan/pin-dosen) hanya hash SHA-256-nya. Tanpa PIN yang benar,
+       daftar jawaban tidak dimuat sama sekali. Sesi yang sudah terbuka
+       hanya diingat di perangkat ini (sessionStorage) sampai dosen
+       menekan tombol Kunci. */
+    function sha256Sync(ascii){
+      function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+      var maxWord = Math.pow(2, 32), result = "";
+      var words = [], asciiBitLength = ascii.length * 8;
+      var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
+      var primeCounter = k.length, isComposite = {};
+      for (var candidate = 2; primeCounter < 64; candidate++){
+        if (!isComposite[candidate]){
+          for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) ascii += "\x00";
+      for (var i = 0; i < ascii.length; i++){
+        words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (var j = 0; j < words.length;){
+        var w = words.slice(j, j += 16), oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (var i2 = 0; i2 < 64; i2++){
+          var w15 = w[i2 - 15], w2 = w[i2 - 2];
+          var a = hash[0], e = hash[4];
+          var temp1 = hash[7]
+            + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i2]
+            + (w[i2] = (i2 < 16) ? w[i2] : (
+                w[i2 - 16]
+                + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                + w[i2 - 7]
+                + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+          var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (var i3 = 0; i3 < 8; i3++) hash[i3] = (hash[i3] + oldHash[i3]) | 0;
+      }
+      for (var i4 = 0; i4 < 8; i4++){
+        for (var j2 = 3; j2 + 1; j2--){
+          var b = (hash[i4] >> (j2 * 8)) & 255;
+          result += (b < 16 ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+    function sha256Hex(str){
+      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+        return window.crypto.subtle.digest("SHA-256", new window.TextEncoder().encode(str)).then(function(buf){
+          var bytes = new Uint8Array(buf), hex = "";
+          for (var i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+          return hex;
+        }).catch(function(){ return sha256Sync(str); });
+      }
+      return Promise.resolve(sha256Sync(str));
+    }
+
+    var DOSEN_SESI_KEY = "mizanDosenTerbuka";
+    var pinHashTersimpan = null;
+    var pinGateBusy = false;
+    function sesiDosenTerbuka(){
+      try { return window.sessionStorage.getItem(DOSEN_SESI_KEY) === "1"; } catch (e) { return false; }
+    }
+    function setSesiDosen(buka){
+      try {
+        if (buka) window.sessionStorage.setItem(DOSEN_SESI_KEY, "1");
+        else window.sessionStorage.removeItem(DOSEN_SESI_KEY);
+      } catch (e) {}
+    }
+    function pinDocRef(){ return db.collection("pengaturan").doc("pin-dosen"); }
+    function tampilIsiDosen(){
+      $("tugas-gate").classList.add("hidden");
+      $("tugas-content").classList.remove("hidden");
+    }
+    function tampilGerbang(mode){
+      $("tugas-content").classList.add("hidden");
+      $("tugas-gate").classList.remove("hidden");
+      $("gate-buat").classList.toggle("hidden", mode !== "buat");
+      $("gate-masuk").classList.toggle("hidden", mode !== "masuk");
+      $("gate-muat").classList.toggle("hidden", mode !== "muat");
+      if (mode === "muat") $("gate-muat").textContent = "Memeriksa status PIN dosen…";
+      $("gate-title").textContent = mode === "buat" ? "Buat PIN Dosen" : "Area Khusus Dosen";
+    }
+    function refreshPinGate(){
+      if (sesiDosenTerbuka()){ tampilIsiDosen(); return; }
+      if (pinGateBusy) return;
+      if (!fbReady || !db){
+        tampilGerbang("muat");
+        $("gate-muat").textContent = "";
+        showStatus("gate-status", "err", "Database belum terhubung, jadi status PIN dosen belum dapat diperiksa. Periksa koneksi internet, lalu buka kembali tab ini.");
+        return;
+      }
+      pinGateBusy = true;
+      tampilGerbang("muat");
+      hideStatus("gate-status");
+      pinDocRef().get().then(function(snap){
+        pinGateBusy = false;
+        var data = snap.exists ? snap.data() : null;
+        pinHashTersimpan = data && data.pinHash ? String(data.pinHash) : null;
+        if (sesiDosenTerbuka()){ tampilIsiDosen(); return; }
+        tampilGerbang(pinHashTersimpan ? "masuk" : "buat");
+      }).catch(function(err){
+        pinGateBusy = false;
+        tampilGerbang("muat");
+        $("gate-muat").textContent = "";
+        showStatus("gate-status", "err", "Status PIN belum dapat diperiksa (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Periksa koneksi internet, lalu buka kembali tab ini.");
+      });
+    }
+    function pinValid(pin){ return /^\d{4,6}$/.test(pin || ""); }
+    ["pin-baru","pin-baru2","pin-masuk","pin-lama","pin-ganti-baru","pin-ganti-baru2"].forEach(function(id){
+      var el = $(id); if (!el) return;
+      el.addEventListener("input", function(){ el.value = (el.value || "").replace(/\D/g, "").slice(0, 6); });
+    });
+    $("pin-masuk").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); $("pin-masuk-btn").click(); } });
+    $("pin-baru2").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); $("pin-buat-btn").click(); } });
+
+    // Buat PIN pertama kali
+    $("pin-buat-btn").addEventListener("click", function(){
+      var p1 = $("pin-baru").value, p2 = $("pin-baru2").value;
+      if (!pinValid(p1)){ showStatus("gate-status", "err", "PIN harus 4–6 digit angka."); return; }
+      if (p1 !== p2){ showStatus("gate-status", "err", "Pengulangan PIN tidak sama. Periksa kembali PIN yang Anda buat."); return; }
+      if (!fbReady || !db){ showStatus("gate-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
+      showStatus("gate-status", "info", "Menyimpan PIN dosen…");
+      sha256Hex(p1).then(function(hash){
+        return pinDocRef().set({ pinHash: hash, dibuatPada: window.firebase.firestore.FieldValue.serverTimestamp() }).then(function(){ return hash; });
+      }).then(function(hash){
+        pinHashTersimpan = hash;
+        setSesiDosen(true);
+        $("pin-baru").value = ""; $("pin-baru2").value = "";
+        hideStatus("gate-status");
+        tampilIsiDosen();
+      }).catch(function(err){
+        showStatus("gate-status", "err", "PIN belum berhasil disimpan (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba lagi.");
+      });
+    });
+
+    // Masuk dengan PIN
+    $("pin-masuk-btn").addEventListener("click", function(){
+      var pin = $("pin-masuk").value;
+      if (!pinValid(pin)){ showStatus("gate-status", "err", "Masukkan PIN dosen (4–6 digit angka)."); return; }
+      if (!pinHashTersimpan){ refreshPinGate(); return; }
+      showStatus("gate-status", "info", "Memeriksa PIN…");
+      sha256Hex(pin).then(function(hash){
+        if (hash === pinHashTersimpan){
+          setSesiDosen(true);
+          $("pin-masuk").value = "";
+          hideStatus("gate-status");
+          tampilIsiDosen();
+        } else {
+          showStatus("gate-status", "err", "PIN salah. Pembuatan kode tugas dan daftar jawaban hanya dapat dibuka dengan PIN dosen yang benar.");
+        }
+      });
+    });
+
+    // Kunci lagi & ganti PIN
+    $("dosen-kunci-btn").addEventListener("click", function(){
+      setSesiDosen(false);
+      $("pin-masuk").value = "";
+      $("ganti-pin-box").classList.add("hidden");
+      $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
+      hideStatus("ganti-pin-status");
+      tampilGerbang(pinHashTersimpan ? "masuk" : "muat");
+      if (!pinHashTersimpan) refreshPinGate();
+    });
+    $("dosen-ganti-pin-btn").addEventListener("click", function(){
+      $("ganti-pin-box").classList.toggle("hidden");
+    });
+    $("pin-ganti-batal").addEventListener("click", function(){
+      $("ganti-pin-box").classList.add("hidden");
+      $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
+      hideStatus("ganti-pin-status");
+    });
+    $("pin-ganti-btn").addEventListener("click", function(){
+      var lama = $("pin-lama").value, b1 = $("pin-ganti-baru").value, b2 = $("pin-ganti-baru2").value;
+      if (!pinValid(lama)){ showStatus("ganti-pin-status", "err", "Isi dulu PIN lama Anda (4–6 digit angka)."); return; }
+      if (!pinValid(b1)){ showStatus("ganti-pin-status", "err", "PIN baru harus 4–6 digit angka."); return; }
+      if (b1 !== b2){ showStatus("ganti-pin-status", "err", "Pengulangan PIN baru tidak sama."); return; }
+      if (!fbReady || !db){ showStatus("ganti-pin-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
+      showStatus("ganti-pin-status", "info", "Memeriksa PIN lama…");
+      pinDocRef().get().then(function(snap){
+        var data = snap.exists ? snap.data() : null;
+        var hashTersimpan = data && data.pinHash ? String(data.pinHash) : null;
+        return sha256Hex(lama).then(function(hashLama){
+          if (!hashTersimpan || hashLama !== hashTersimpan){
+            showStatus("ganti-pin-status", "err", "PIN lama salah — PIN tidak diganti.");
+            return null;
+          }
+          return sha256Hex(b1).then(function(hashBaru){
+            return pinDocRef().set({ pinHash: hashBaru, diubahPada: window.firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(function(){
+              pinHashTersimpan = hashBaru;
+              $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
+              showStatus("ganti-pin-status", "ok", "✓ PIN dosen berhasil diganti. PIN baru ini yang berlaku mulai sekarang di semua perangkat.");
+            });
+          });
+        });
+      }).catch(function(err){
+        showStatus("ganti-pin-status", "err", "PIN belum berhasil diganti (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba lagi.");
+      });
+    });
+
     // Dosen: buat kode tugas -> koleksi "tugas"
     $("dosen-buat-btn").addEventListener("click", function(){
       var kode = normKode($("dosen-buat-kode").value);
@@ -1727,7 +2013,7 @@
     </script>
 
 <script>
-const APP_VERSION = "1.0.6";
+const APP_VERSION = "1.0.7";
 const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
 async function checkUpdate(manual){
   const status = document.getElementById("updateStatus");
