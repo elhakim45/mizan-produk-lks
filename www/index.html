@@ -1410,21 +1410,21 @@
     });
 
     /* --- Musyarakah: keuntungan menurut nisbah kesepakatan, bukan porsi modal --- */
-    [[150000000,50000000,60,6000000],[100000000,100000000,40,5000000,"usaha dikelola nasabah"],
+    [[150000000,50000000,60,6000000],[100000000,100000000,60,5000000],
      [200000000,50000000,70,4000000],[90000000,60000000,55,2000000],
      [120000000,80000000,45,6000000],[140000000,60000000,65,3000000],
-     [120000000,80000000,55,7500000],[300000000,100000000,60,2400000]
+     [80000000,120000000,55,7500000],[300000000,100000000,60,2400000]
     ].forEach(function(s){
       var mb = s[0], mn = s[1], nb = s[2], laba = s[3];
       var porsi = Math.round(mb / (mb + mn) * 100), B = nb * laba / 100;
-      addNum("Musyarakah: modal bank " + rpNum(mb) + " dan modal nasabah " + rpNum(mn) + ", tetapi nisbah keuntungan disepakati bank:nasabah = " + nb + ":" + (100 - nb) + (s[4] ? " (" + s[4] + ")" : "") + ". Keuntungan bulan ini " + rpNum(laba) + ". Berapa bagian bank?",
+      addNum("Musyarakah: modal bank " + rpNum(mb) + " dan modal nasabah " + rpNum(mn) + ", tetapi nisbah keuntungan disepakati bank:nasabah = " + nb + ":" + (100 - nb) + ". Keuntungan bulan ini " + rpNum(laba) + ". Berapa bagian bank?",
         B, [porsi * laba / 100, (100 - nb) * laba / 100, laba],
         "Bagian bank = " + nb + "% × " + rpNum(laba) + " = " + rpNum(B) + ". Keuntungan dibagi menurut nisbah kesepakatan (" + nb + ":" + (100 - nb) + "), yang boleh berbeda dari porsi modal (" + porsi + ":" + (100 - porsi) + ").");
     });
 
     /* --- Musyarakah: kerugian selalu menurut porsi modal (bagian bank) --- */
     [[80,50,10000000],[75,60,8000000],[60,50,5000000],[70,40,6000000],
-     [90,75,20000000],[65,50,4000000],[55,40,10000000],[85,60,12000000]
+     [90,75,20000000],[65,50,4000000],[55,70,10000000],[85,60,12000000]
     ].forEach(function(s){
       var p = s[0], nb = s[1], rugi = s[2], B = p * rugi / 100;
       addNum("Musyarakah: bank menyetor " + p + "% modal dan nasabah " + (100 - p) + "%. Nisbah laba disepakati " + nb + ":" + (100 - nb) + ". Bulan ini usaha rugi " + rpNum(rugi) + ". Berapa kerugian yang ditanggung bank?",
@@ -1517,7 +1517,7 @@
     addConcept("Dalam musyarakah, modal bank 75% dan nasabah 25%, usaha dikelola nasabah, dan nisbah keuntungan disepakati bank:nasabah = 60:40. Menurut Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000, kesepakatan ini…",
       "Sah — nisbah laba boleh berbeda dari porsi modal asalkan disepakati",
       ["Sah hanya bila porsi laba bank lebih besar daripada porsi modalnya", "Tidak sah — nisbah laba harus selalu sama dengan porsi modal mitra", "Tidak sah — nisbah laba harus selalu dibagi rata 50:50 antar mitra"],
-      "Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 mensyaratkan keuntungan dikuantifikasi jelas dalam bentuk bagian proporsional (bukan jumlah tetap) yang tertuang dalam akad, dan menyatakan mitra yang bekerja lebih banyak boleh menuntut bagian keuntungan tambahan. Fatwa tidak mewajibkan nisbah laba sama dengan porsi modal, sehingga nisbah 60:40 sah (nasabah pengelola menerima 40% dari modal 25%). Hanya kerugian yang wajib dibagi proporsional menurut porsi modal. B keliru karena sahnya nisbah tidak bergantung pada bank menerima lebih besar. C mencerminkan pandangan yang lebih ketat dari sebagian fuqaha, bukan syarat dalam fatwa. D tidak memiliki dasar.");
+      "Fatwa DSN-MUI No. 114/DSN-MUI/IX/2017 membolehkan nisbah-kesepakatan, yaitu nisbah yang tidak didasarkan pada porsi modal. Syaratnya, nisbah dinyatakan sebagai persentase dari keuntungan (bukan nominal atau persentase dari modal) dan tidak mengakibatkan keuntungan hanya diterima satu mitra (Keenam butir 3–4). Fatwa No. 08/DSN-MUI/IV/2000 sejalan: keuntungan harus dikuantifikasi jelas dan tertuang dalam akad, serta mitra yang bekerja lebih banyak boleh menuntut bagian keuntungan tambahan. Karena itu nisbah 60:40 sah (nasabah pengelola menerima 40% dari modal 25%). Hanya kerugian yang wajib dibagi proporsional menurut porsi modal (Fatwa No. 114, Kedelapan butir 5). B keliru karena sahnya nisbah tidak bergantung pada bank menerima bagian lebih besar. C keliru karena mensyaratkan nisbah-proporsional saja, padahal fatwa membolehkan nisbah-kesepakatan; itu pandangan yang lebih ketat dari sebagian fuqaha. D tidak memiliki dasar.");
     addConcept("Klausul musyarakah berbunyi: 'Pihak kedua menjamin modal bank kembali utuh apapun hasil usaha.' Penilaian yang tepat:",
       "Tidak sah — modal mitra tidak boleh dijamin utuh apa pun hasil usahanya",
       ["Tidak sah, tetapi hanya jika modal yang dijamin bernilai besar", "Sah, asalkan dituangkan secara tertulis dalam akad", "Sah, karena melindungi modal bank dari risiko kerugian usaha"],
@@ -1529,7 +1529,7 @@
     addConcept("Akad ijarah ditandatangani dengan ujrah ditulis 'sebesar keikhlasan penyewa setiap bulan'. Status akad ini:",
       "Cacat — ujrah dan jangka waktu sewa harus jelas agar bebas gharar",
       ["Otomatis berubah menjadi hibah karena penyewa menentukan sendiri nilainya", "Sah, karena ujrah boleh ditentukan belakangan setelah manfaat dinikmati", "Sah, karena kedua pihak sudah saling rela atas besaran yang akan dibayar"],
-      "Ujrah adalah imbalan atas manfaat aset. Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 mensyaratkan manfaat dikenali spesifik untuk menghilangkan jahalah dan dinyatakan jelas termasuk jangka waktunya (Ketentuan Obyek Ijarah butir 5–6), serta menetapkan sewa/upah sebagai sesuatu yang dijanjikan dan dibayar penyewa (butir 7). Hadis yang dikutip fatwa juga memerintahkan agar upah diberitahukan. Ujrah 'sebesar keikhlasan penyewa' tidak pasti dan tanpa batas yang jelas, sehingga mengandung gharar. B keliru karena akad tidak berubah jenis hanya karena imbalannya kabur. C keliru karena ujrah harus dijanjikan sejak akad. D keliru karena kerelaan tidak menghapus ketidakjelasan imbalan.");
+      "Ujrah adalah imbalan atas manfaat aset. Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 mensyaratkan manfaat dikenali spesifik untuk menghilangkan jahalah dan dinyatakan jelas termasuk jangka waktunya (Ketentuan Obyek Ijarah butir 5–6), serta menetapkan sewa/upah sebagai sesuatu yang dijanjikan dan dibayar penyewa (butir 7). Fatwa DSN-MUI No. 112/DSN-MUI/IX/2017 tentang Akad Ijarah menegaskannya lebih eksplisit: kuantitas dan/atau kualitas ujrah harus jelas, baik berupa angka nominal, persentase tertentu, atau rumus yang disepakati dan diketahui para pihak (bagian 'Ketentuan terkait Ujrah' butir 2), dan tata cara penggunaan barang sewa serta jangka waktu sewa harus disepakati (bagian 'Ketentuan terkait Manfaat dan Waktu Sewa' butir 3). Ujrah 'sebesar keikhlasan penyewa' tidak memiliki nominal, persentase, atau rumus yang pasti dan tidak jelas batas waktunya, sehingga mengandung gharar (A benar). B keliru karena akad tidak berubah jenis hanya karena imbalannya kabur. C keliru karena ujrah harus dijanjikan sejak akad. D keliru karena kerelaan tidak menghapus ketidakjelasan imbalan.");
     addConcept("IMBT dengan pengalihan melalui hibah di akhir masa sewa dilaksanakan dengan cara…",
       "Akad hibah tersendiri di akhir masa sewa, bukan di awal",
       ["Cukup dengan janji di awal, tanpa akad apa pun di akhir sewa", "Hibah digabung ke dalam akad ijarah sejak awal", "Kepemilikan berpindah otomatis sejak akad ijarah ditandatangani"],
