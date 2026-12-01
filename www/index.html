@@ -87,7 +87,7 @@
       .field .hint{font-weight:500;color:var(--ink2);font-size:.76rem;margin-top:4px}
       .money-wrap{position:relative}
       .money-wrap::before{content:"Rp";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink2);font-size:.9rem}
-      input[type="text"],input[type="number"],input[type="password"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+      input[type="text"],input[type="number"],select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
       .money-wrap input{padding-left:38px}
       input:focus,select:focus{border-color:var(--brand)}
       input:disabled{background:var(--surface2);color:var(--ink2);cursor:not-allowed;border-style:dashed}
@@ -243,18 +243,6 @@
       .hasil-item .hi-jwb{font-size:.82rem;color:var(--ink2);margin:6px 0 0;padding-left:18px}
       .hasil-item .hi-jwb li{margin:4px 0}
       .identitas-card{border:1.5px solid var(--brand);background:var(--brand-soft)}
-      /* ---------- gerbang PIN dosen ---------- */
-      .gate-card{max-width:520px;margin:0 auto;text-align:center}
-      .gate-card .lock-ic{width:56px;height:56px;margin:4px auto 12px;border-radius:50%;background:var(--brand-soft);display:flex;align-items:center;justify-content:center}
-      .gate-card .lock-ic svg{width:28px;height:28px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      .gate-card h2{margin:0 0 6px}
-      .gate-card .desc{margin-bottom:18px}
-      .gate-card .field{text-align:left}
-      .pin-input{text-align:center;font-size:1.35rem;font-weight:800;letter-spacing:.45em;padding-left:calc(12px + .45em)}
-      .dosen-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
-      .dosen-toolbar .dt-note{font-size:.85rem;font-weight:700;color:var(--ink2)}
-      .dosen-toolbar .dt-btns{display:flex;gap:8px;flex-wrap:wrap}
-      .ganti-pin-card{max-width:520px;margin:0 auto 16px}
       .hidden{display:none!important}
       footer{margin-top:36px;font-size:.8rem;color:var(--ink2);text-align:center}
     
@@ -382,7 +370,7 @@
               </div>
               <div class="sched-note">Seluruh angka pada jadwal dalam Rupiah (Rp).</div>
               <div class="note info">
-                <p><b>Cara membaca jadwal.</b> Angsuran murabahah bersifat flat: porsi pokok dan margin sama setiap bulan karena harga jual sudah tetap sejak akad. Berbeda dengan bunga bank konvensional yang dihitung dari sisa pinjaman, margin murabahah tidak berubah meski nasabah melunasi lebih awal — bank boleh memberi potongan (muqasah) tetapi tidak boleh diperjanjikan di awal.</p>
+                <p><b>Cara membaca jadwal.</b> Angsuran murabahah bersifat flat: porsi pokok dan margin sama setiap bulan karena harga jual sudah tetap sejak akad. Berbeda dengan bunga bank konvensional yang dihitung dari sisa pinjaman, harga jual murabahah sudah tetap sejak akad. Bila nasabah melunasi lebih awal, Fatwa DSN-MUI No. 153/DSN-MUI/VI/2022 mewajibkan bank memberi potongan atas bagian harga untuk waktu yang belum terlewati — mengubah ketentuan Fatwa No. 23/DSN-MUI/III/2002 yang menjadikan potongan sekadar kebijakan sukarela bank — dan bank hanya boleh membebankan biaya riil, bukan denda.</p>
               </div>
             </div>
           </div>
@@ -702,66 +690,6 @@
 
       <!-- ================= TUGAS KELAS (DOSEN) ================= -->
       <section class="panel" id="panel-tugas">
-        <!-- Gerbang PIN: tampil selama area dosen terkunci -->
-        <div class="card gate-card" id="tugas-gate">
-          <div class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
-          <h2 id="gate-title">Area Khusus Dosen</h2>
-          <p class="desc" id="gate-desc">Bagian ini berisi pembuatan kode tugas dan rekapitulasi jawaban mahasiswa. Isinya hanya untuk dosen dan dilindungi PIN.</p>
-
-          <div id="gate-buat" class="hidden">
-            <p class="desc" style="margin-bottom:14px">Belum ada PIN dosen. Buat PIN Anda sendiri (4–6 digit angka). PIN ini <b>tidak ditampilkan di mana pun</b> dan tersimpan dalam bentuk hash (SHA-256) — hafalkan baik-baik, karena tanpa PIN ini daftar jawaban tidak dapat dibuka.</p>
-            <div class="field">
-              <label for="pin-baru">PIN baru (4–6 digit)</label>
-              <input type="password" id="pin-baru" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
-            </div>
-            <div class="field">
-              <label for="pin-baru2">Ulangi PIN baru</label>
-              <input type="password" id="pin-baru2" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
-            </div>
-            <button class="btn solid" id="pin-buat-btn" type="button" style="width:100%">Buat PIN &amp; Buka Tugas Kelas</button>
-          </div>
-
-          <div id="gate-masuk" class="hidden">
-            <div class="field">
-              <label for="pin-masuk">PIN dosen</label>
-              <input type="password" id="pin-masuk" class="pin-input" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" />
-            </div>
-            <button class="btn solid" id="pin-masuk-btn" type="button" style="width:100%">Buka Tugas Kelas</button>
-          </div>
-
-          <div id="gate-muat" class="desc" style="margin:0">Memeriksa status PIN dosen…</div>
-          <div class="status-box" id="gate-status" role="status"></div>
-        </div>
-
-        <!-- Isi area dosen: hanya tampil setelah PIN benar -->
-        <div id="tugas-content" class="hidden">
-          <div class="dosen-toolbar">
-            <span class="dt-note">Area dosen terbuka di perangkat ini.</span>
-            <span class="dt-btns">
-              <button class="btn" id="dosen-ganti-pin-btn" type="button">Ganti PIN</button>
-              <button class="btn" id="dosen-kunci-btn" type="button">Kunci</button>
-            </span>
-          </div>
-          <div class="card ganti-pin-card hidden" id="ganti-pin-box">
-            <h3>Ganti PIN Dosen</h3>
-            <div class="field">
-              <label for="pin-lama">PIN lama</label>
-              <input type="password" id="pin-lama" class="pin-input" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••" />
-            </div>
-            <div class="field">
-              <label for="pin-ganti-baru">PIN baru (4–6 digit)</label>
-              <input type="password" id="pin-ganti-baru" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
-            </div>
-            <div class="field">
-              <label for="pin-ganti-baru2">Ulangi PIN baru</label>
-              <input type="password" id="pin-ganti-baru2" class="pin-input" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" />
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn solid" id="pin-ganti-btn" type="button">Simpan PIN baru</button>
-              <button class="btn" id="pin-ganti-batal" type="button">Batal</button>
-            </div>
-            <div class="status-box" id="ganti-pin-status" role="status"></div>
-          </div>
         <div class="tugas-grid">
           <div class="card">
             <h2>Untuk Dosen — Buat Kode Tugas</h2>
@@ -792,7 +720,6 @@
             <div class="hasil-list" id="hasil-list"></div>
           </div>
         </div>
-        </div>
       </section>
 
             <div class="update-banner" id="updateBanner" hidden>
@@ -800,7 +727,7 @@
         <div class="ub-actions"><a class="ub-btn" id="updateLink" href="https://github.com/elhakim45/mizan-produk-lks/releases/latest" target="_blank" rel="noopener">Unduh Pembaruan</a><button class="ub-close" id="updateClose" aria-label="Tutup">✕</button></div>
       </div>
 <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
-        <div class="ver-line"><span>Versi aplikasi 1.0.7</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+        <div class="ver-line"><span>Versi aplikasi 1.0.6</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
       </footer>
     </div>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -876,7 +803,6 @@
         b.setAttribute("aria-selected", "true");
         document.querySelectorAll("section.panel").forEach(function(p){ p.classList.remove("active"); });
         $("panel-" + b.getAttribute("data-tab")).classList.add("active");
-        if (b.getAttribute("data-tab") === "tugas" && typeof refreshPinGate === "function") refreshPinGate();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
@@ -1266,8 +1192,8 @@
 
     /* ================= MATERI ================= */
     var MATERI = [
-      { name: "Murabahah", ar: "المرابحة", fatwa: "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000",
-        def: "Akad jual beli barang dengan menegaskan harga perolehan dan margin keuntungan yang disepakati penjual (bank) dan pembeli (nasabah). Pembayaran dapat tunai atau diangsur; harga yang disepakati tidak berubah sampai lunas. Termasuk bai' al-amanah karena penjual wajib jujur menyampaikan harga pokok.",
+      { name: "Murabahah", ar: "المرابحة", fatwa: "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000; No. 153/DSN-MUI/VI/2022",
+        def: "Akad jual beli barang dengan menegaskan harga perolehan dan margin keuntungan yang disepakati penjual (bank) dan pembeli (nasabah). Pembayaran dapat tunai atau diangsur; harga yang disepakati tidak berubah sampai lunas. Termasuk bai' al-amanah karena penjual wajib jujur menyampaikan harga pokok. Pelunasan sebelum jatuh tempo diatur Fatwa DSN-MUI No. 153/DSN-MUI/VI/2022: bank wajib memberi potongan atas bagian harga tangguh yang waktunya belum terlewati, sehingga sisa yang dibayar nasabah adalah qimah haliyyah (harga tunai ditambah tambahan harga untuk waktu yang sudah dilewati) dikurangi angsuran yang telah dibayar; bank hanya boleh membebankan biaya riil dan biaya administrasi, bukan denda. Ketentuan ini mengubah Fatwa No. 23/DSN-MUI/III/2002, yang sebelumnya menjadikan potongan pelunasan dipercepat sekadar kebijakan sukarela bank yang tidak diperjanjikan di awal.",
         rukun: ["Penjual dan pembeli yang cakap hukum", "Objek: barang halal, jelas, milik penjual, dapat diserahkan", "Harga perolehan + margin dinyatakan jelas", "Ijab dan qabul (sighat)"],
         skema: ["Nasabah mengajukan kebutuhan barang dan janji membeli (wa'd)", "Bank membeli barang dari pemasok atas nama bank (atau mewakilkan ke nasabah via akad wakalah)", "Bank menjual barang kepada nasabah: harga perolehan + margin, dibayar angsuran", "Barang diserahkan; nasabah mengangsur hingga lunas"],
         kerja: "Produk dominan pembiayaan konsumtif & modal kerja di bank syariah, BPRS, dan BMT: kendaraan, rumah (KPR syariah), mesin, persediaan dagang." },
@@ -1350,7 +1276,7 @@
      ["sepeda motor matik",9000000,20,12],["peralatan usaha kuliner",50000000,8,25]
     ].forEach(function(s){
       var H = s[1], m = s[2], t = s[3], M = H * m / 100, J = H + M, A = J / t;
-      addNum("Nasabah mengajukan murabahah " + s[0] + ". Harga perolehan " + rpNum(H) + ", margin " + m + "%, tenor " + t + " bulan, tanpa uang muka. Berapa angsuran per bulan?",
+      addNum("Nasabah mengajukan murabahah " + s[0] + ". Harga perolehan " + rpNum(H) + ", total margin " + m + "% dari harga perolehan (flat selama tenor), tenor " + t + " bulan, tanpa uang muka. Berapa angsuran per bulan?",
         A, [H / t, J, H / t + M],
         "Harga Jual = " + fmtPlain(H) + " + (" + m + "% × " + fmtPlain(H) + ") = " + rpNum(J) + ". Angsuran = " + fmtPlain(J) + " ÷ " + t + " = " + rpNum(A) + ", tetap setiap bulan sampai lunas.");
     });
@@ -1373,7 +1299,7 @@
      ["mesin usaha",45000000,20,9000000,15],["alat berat",80000000,15,12000000,16]
     ].forEach(function(s){
       var H = s[1], m = s[2], UM = s[3], t = s[4], M = H * m / 100, J = H + M, S = J - UM, A = S / t;
-      addNum("Murabahah " + s[0] + ": harga perolehan " + rpNum(H) + ", margin " + m + "%, uang muka " + rpNum(UM) + ", tenor " + t + " bulan. Berapa angsuran per bulan?",
+      addNum("Murabahah " + s[0] + ": harga perolehan " + rpNum(H) + ", total margin " + m + "% dari harga perolehan (flat), uang muka " + rpNum(UM) + " (dibayar nasabah di awal sebagai bagian dari harga jual), tenor " + t + " bulan. Berapa angsuran per bulan?",
         A, [J / t, (H - UM) / t, S],
         "Harga Jual = " + fmtPlain(H) + " + (" + m + "% × " + fmtPlain(H) + ") = " + rpNum(J) + ". Uang muka mengurangi jumlah yang diangsur: Sisa = " + fmtPlain(J) + " − " + fmtPlain(UM) + " = " + rpNum(S) + ". Angsuran = " + fmtPlain(S) + " ÷ " + t + " = " + rpNum(A) + ".");
     });
@@ -1410,21 +1336,21 @@
     });
 
     /* --- Musyarakah: keuntungan menurut nisbah kesepakatan, bukan porsi modal --- */
-    [[150000000,50000000,60,6000000],[100000000,100000000,60,5000000],
+    [[150000000,50000000,60,6000000],[100000000,100000000,40,5000000,"usaha dikelola nasabah"],
      [200000000,50000000,70,4000000],[90000000,60000000,55,2000000],
      [120000000,80000000,45,6000000],[140000000,60000000,65,3000000],
-     [80000000,120000000,55,7500000],[300000000,100000000,60,2400000]
+     [120000000,80000000,55,7500000],[300000000,100000000,60,2400000]
     ].forEach(function(s){
       var mb = s[0], mn = s[1], nb = s[2], laba = s[3];
       var porsi = Math.round(mb / (mb + mn) * 100), B = nb * laba / 100;
-      addNum("Musyarakah: modal bank " + rpNum(mb) + " dan modal nasabah " + rpNum(mn) + ", tetapi nisbah keuntungan disepakati bank:nasabah = " + nb + ":" + (100 - nb) + ". Keuntungan bulan ini " + rpNum(laba) + ". Berapa bagian bank?",
+      addNum("Musyarakah: modal bank " + rpNum(mb) + " dan modal nasabah " + rpNum(mn) + ", tetapi nisbah keuntungan disepakati bank:nasabah = " + nb + ":" + (100 - nb) + (s[4] ? " (" + s[4] + ")" : "") + ". Keuntungan bulan ini " + rpNum(laba) + ". Berapa bagian bank?",
         B, [porsi * laba / 100, (100 - nb) * laba / 100, laba],
         "Bagian bank = " + nb + "% × " + rpNum(laba) + " = " + rpNum(B) + ". Keuntungan dibagi menurut nisbah kesepakatan (" + nb + ":" + (100 - nb) + "), yang boleh berbeda dari porsi modal (" + porsi + ":" + (100 - porsi) + ").");
     });
 
     /* --- Musyarakah: kerugian selalu menurut porsi modal (bagian bank) --- */
     [[80,50,10000000],[75,60,8000000],[60,50,5000000],[70,40,6000000],
-     [90,75,20000000],[65,50,4000000],[55,70,10000000],[85,60,12000000]
+     [90,75,20000000],[65,50,4000000],[55,40,10000000],[85,60,12000000]
     ].forEach(function(s){
       var p = s[0], nb = s[1], rugi = s[2], B = p * rugi / 100;
       addNum("Musyarakah: bank menyetor " + p + "% modal dan nasabah " + (100 - p) + "%. Nisbah laba disepakati " + nb + ":" + (100 - nb) + ". Bulan ini usaha rugi " + rpNum(rugi) + ". Berapa kerugian yang ditanggung bank?",
@@ -1480,92 +1406,92 @@
     /* --- Soal konsep & fikih akad (22 soal) --- */
     addConcept("Sebuah usaha mudharabah bulan ini rugi Rp2.000.000 tanpa kelalaian nasabah (mudharib). Siapa yang menanggung kerugian finansial itu?",
       "Bank sebagai shahibul maal",
-      ["Nasabah, karena ia yang mengelola", "Dibagi dua sama besar", "Ditanggung asuransi, bank dan nasabah bebas"],
+      ["Nasabah, karena ia yang mengelola", "Ditanggung asuransi, bank dan nasabah bebas", "Dibagi dua sama besar"],
       "Dalam mudharabah, kerugian finansial ditanggung pemilik modal (bank). Mudharib hanya kehilangan jerih payahnya — kecuali kerugian akibat kelalaiannya, baru ia wajib mengganti.");
     addConcept("AO sebuah bank syariah langsung menandatangani akad murabahah dengan nasabah, padahal barang belum dibeli bank dan nasabah diminta membeli sendiri tanpa akad wakalah. Penilaian yang tepat:",
       "Tidak sah — bank menjual barang yang belum dimilikinya",
-      ["Sah, karena nasabah sudah berjanji membeli", "Sah, murabahah memang tidak mensyaratkan kepemilikan", "Sah selama margin disepakati"],
-      "Fatwa DSN-MUI No. 04 mensyaratkan bank memiliki barang terlebih dahulu. Bila nasabah yang membeli, harus ada akad wakalah yang terpisah dan ditandatangani sebelum akad murabahah.");
+      ["Sah selama margin disepakati", "Sah, murabahah memang tidak mensyaratkan kepemilikan", "Sah, karena nasabah sudah berjanji membeli"],
+      "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 mewajibkan bank membeli barang lebih dulu secara sah; akad murabahah baru boleh dibuat setelah barang, secara prinsip, menjadi milik bank. Dasarnya larangan menjual barang yang belum dimiliki (hadis Hakim bin Hizam). Bila pembelian diwakilkan kepada nasabah, harus ada akad wakalah terlebih dahulu dan pembelian dilakukan atas nama bank. Margin yang disepakati atau janji nasabah untuk membeli tidak menggantikan syarat kepemilikan, sehingga pilihan B, C, dan D keliru.");
     addConcept("Klausul akad mudharabah berbunyi: 'Nasabah wajib menyetor Rp1.000.000 per bulan kepada bank sebagai bagi hasil, berapapun hasil usaha.' Klausul ini bermasalah karena…",
-      "Menetapkan hasil tetap memutus kaitan dengan laba riil dan menyerupai bunga",
-      ["Nominalnya terlalu kecil", "Bagi hasil harus dibayar tahunan", "Tidak masalah, yang penting disepakati"],
-      "Bagi hasil wajib berupa persentase (nisbah) dari keuntungan riil. Setoran tetap tanpa memandang hasil usaha adalah ciri pinjaman berbunga, bukan mudharabah.");
+      "Setoran tetap memutus kaitan dengan laba riil dan menyerupai bunga",
+      ["Tidak masalah, karena kedua pihak sudah menyepakati nominalnya", "Bagi hasil mudharabah wajib dibayarkan tahunan, bukan bulanan", "Nominalnya terlalu kecil dibanding modal yang diberikan bank"],
+      "Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 mewajibkan bagian keuntungan tiap pihak dinyatakan dalam bentuk persentase (nisbah) dari keuntungan, dan penyedia dana menanggung kerugian usaha kecuali ada kesalahan disengaja, kelalaian, atau pelanggaran kesepakatan. Setoran Rp1.000.000 per bulan 'berapa pun hasil usaha' membuat bank pasti menerima tambahan tanpa menanggung risiko usaha, sehingga menyerupai pinjaman berbunga, bukan mudharabah. A keliru karena kesepakatan tidak menghalalkan syarat yang bertentangan dengan hakikat akad. C keliru karena jangka waktu dan tata cara pembagian memang ditentukan kesepakatan (Pertama butir 3), dan bukan sumber masalahnya. D keliru karena masalahnya bukan besar nominal, melainkan sifatnya yang tetap.");
     addConcept("Nasabah ijarah menyewa mesin produksi dari bank. Mesin rusak berat karena usia pakai (bukan kelalaian nasabah). Biaya perbaikan besar ditanggung…",
       "Bank sebagai pemilik aset",
-      ["Nasabah sebagai pemakai", "Dibagi dua", "Dibebankan ke ujrah bulan berikutnya"],
+      ["Dibebankan ke ujrah bulan berikutnya", "Dibagi dua", "Nasabah sebagai pemakai"],
       "Dalam ijarah, aset tetap milik bank sehingga risiko dan pemeliharaan pokok aset menjadi tanggung jawab bank. Penyewa hanya menanggung kerusakan akibat kelalaiannya dan pemeliharaan ringan.");
     addConcept("Sebuah bank mengenakan denda keterlambatan angsuran murabahah kepada nasabah mampu yang sengaja menunda, lalu mencatat denda itu sebagai pendapatan bank. Menurut Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000, perlakuan yang benar adalah…",
       "Denda disalurkan untuk dana sosial, bukan pendapatan bank",
-      ["Sudah benar, denda adalah hak bank", "Denda ditambahkan ke margin akad berikutnya", "Denda hanya boleh dikenakan satu kali"],
-      "Sanksi (ta'zir) bagi nasabah mampu yang menunda pembayaran bertujuan mendisiplinkan; dananya wajib disalurkan untuk kepentingan sosial agar tidak menjadi riba bagi bank.");
+      ["Denda ditambahkan ke margin pada akad pembiayaan berikutnya", "Sudah benar, karena denda adalah kompensasi yang menjadi hak bank", "Denda hanya boleh dikenakan satu kali selama masa pembiayaan"],
+      "Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000 membolehkan sanksi (ta'zir) berupa denda hanya kepada nasabah mampu yang sengaja menunda pembayaran, dengan tujuan mendisiplinkan. Besar denda disepakati saat akad, dan dananya diperuntukkan sebagai dana sosial, sehingga bank tidak boleh mencatatnya sebagai pendapatan (A benar). B keliru karena denda bukan tambahan harga atau margin. C keliru karena denda bukan hak atau keuntungan bank. D keliru karena dasar pengenaan denda adalah kondisi nasabah (mampu dan sengaja menunda), bukan jumlah kejadiannya.");
     addConcept("Pada IMBT, bank dan nasabah sepakat aset beralih ke nasabah di akhir masa sewa. Cara penyusunan akad yang benar adalah…",
-      "Akad ijarah berdiri sendiri; janji (wa'd) pengalihan terpisah, dan pemindahan dilakukan dengan akad hibah/jual beli tersendiri di akhir masa",
-      ["Ijarah dan jual beli digabung dalam satu akad sekaligus", "Cukup kesepakatan lisan karena sudah saling percaya", "Nasabah otomatis menjadi pemilik setelah angsuran sewa terakhir"],
-      "Dua akad tidak boleh digabungkan dalam satu transaksi. Wa'd pengalihan dibuat terpisah dari akad ijarah, dan pemindahan kepemilikan dieksekusi dengan akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27).");
+      "Ijarah dulu; pengalihan lewat akad terpisah di akhir masa sewa",
+      ["Nasabah otomatis menjadi pemilik setelah angsuran sewa terakhir", "Cukup kesepakatan lisan karena sudah saling percaya", "Ijarah dan jual beli digabung dalam satu akad sekaligus"],
+      "Menurut Fatwa DSN-MUI No. 27/DSN-MUI/III/2002, IMBT dimulai dengan akad ijarah; pemindahan kepemilikan (hibah atau jual beli) hanya dilakukan dengan akad tersendiri setelah masa ijarah selesai. Janji pengalihan di awal berstatus wa'd, bukan akad pemindahan itu sendiri. Pilihan A keliru karena kepemilikan tidak berpindah otomatis. Pilihan B keliru karena kesepakatan lisan tidak cukup sebagai dasar eksekusi. Pilihan C keliru karena menggabungkan ijarah dan jual beli yang saling bergantung dalam satu akad masuk larangan dua akad dalam satu transaksi (bai'atain fi bai'ah).");
     addConcept("Nasabah terlambat mengangsur murabahah karena usahanya bangkrut (bukan kesengajaan). Tindakan bank yang sesuai prinsip syariah adalah…",
-      "Memberi penangguhan/penjadwalan ulang tanpa tambahan beban atas sisa kewajiban",
-      ["Mengenakan denda dan menaikkan margin sisa angsuran", "Menyita seluruh aset nasabah tanpa proses", "Membatalkan akad dan menuntut harga jual dua kali lipat"],
-      "QS Al-Baqarah ayat 280 memerintahkan memberi tangguh kepada pihak yang kesulitan. Penjadwalan ulang tidak boleh menambah beban kewajiban nasabah; denda hanya bagi yang mampu tetapi sengaja menunda.");
+      "Menjadwalkan ulang/menangguhkan tanpa menambah sisa tagihan",
+      ["Mengenakan denda keterlambatan dan menaikkan margin sisa angsuran", "Membatalkan akad lalu menuntut harga jual dua kali lipat", "Menyita seluruh aset nasabah tanpa melalui proses penyelesaian"],
+      "QS Al-Baqarah: 280 memerintahkan memberi tangguh kepada orang yang berkesulitan. Fatwa DSN-MUI No. 04/2000 (Keenam) mewajibkan bank menunda tagihan nasabah yang pailit sampai ia sanggup kembali. Fatwa No. 48/DSN-MUI/II/2005 membolehkan penjadwalan ulang tagihan murabahah dengan tiga syarat: tidak menambah jumlah tagihan yang tersisa, biaya yang dibebankan hanya biaya riil, dan perpanjangan masa bayar atas kesepakatan kedua pihak. Maka A benar. B keliru karena denda hanya untuk nasabah mampu yang sengaja menunda (Fatwa No. 17/2000) dan menaikkan margin menambah tagihan. C keliru karena harga jual yang sudah disepakati tidak boleh digandakan. D keliru karena perselisihan diselesaikan lewat musyawarah lalu lembaga penyelesaian sengketa syariah, bukan penyitaan sepihak.");
     addConcept("Murabahah disebut jual beli amanah. Konsekuensi yang benar bagi bank adalah…",
-      "Bank wajib menyampaikan harga perolehan dan margin secara jujur kepada nasabah",
-      ["Bank boleh menyembunyikan harga perolehan agar margin lebih besar", "Bank cukup menyampaikan harga jual akhir saja", "Kejujuran harga hanya berlaku bila nasabah bertanya"],
-      "Dalam murabahah, harga perolehan dan margin adalah amanah yang wajib dibuka sejak akad (Fatwa DSN-MUI No. 04). Menyembunyikannya termasuk tadlis dan merusak keabsahan jual beli amanah.");
-    addConcept("Nasabah melunasi murabahah lebih cepat dari jadwal. Perlakuan yang sesuai Fatwa DSN-MUI No. 04 adalah…",
-      "Bank boleh memberi potongan (muqasah) dari sisa kewajiban, tetapi potongan itu tidak boleh diperjanjikan di awal akad",
-      ["Bank wajib memberi potongan sebesar margin yang belum berjalan, dan dicantumkan di akad", "Nasabah dikenai denda karena melunasi lebih awal", "Sisa margin tetap wajib dibayar penuh tanpa boleh ada potongan apa pun"],
-      "Muqasah adalah kebijakan sukarela bank saat pelunasan dipercepat; bila diperjanjikan di awal, ia berubah menjadi syarat yang menyerupai bunga. Denda pelunasan awal tidak dikenal dalam murabahah.");
-    addConcept("Dalam musyarakah, modal bank 75% dan nasabah 25%, tetapi nisbah keuntungan disepakati 60:40. Menurut Fatwa DSN-MUI No. 08, kesepakatan ini…",
-      "Sah — nisbah keuntungan boleh berbeda dari porsi modal selama disepakati",
-      ["Tidak sah — nisbah laba harus selalu sama dengan porsi modal", "Sah hanya bila nisbah mengikuti pihak yang bekerja", "Tidak sah — nisbah harus selalu 50:50"],
-      "Keuntungan dibagi menurut nisbah kesepakatan dan boleh menyimpang dari porsi modal; yang wajib mengikuti porsi modal hanyalah pembagian kerugian.");
+      "Bank wajib menyampaikan harga perolehan dan margin secara jujur",
+      ["Bank cukup menyampaikan harga jual akhir tanpa merinci komponennya", "Bank boleh menyembunyikan harga perolehan agar margin lebih besar", "Kejujuran harga hanya berlaku bila nasabah menanyakannya langsung"],
+      "Murabahah adalah jual beli amanah. Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 (Pertama butir 6) mewajibkan bank memberitahu secara jujur harga pokok barang beserta biaya yang diperlukan, lalu menjual dengan harga beli ditambah keuntungan yang disepakati. Fatwa No. 153/2022 menambah bahwa harga perolehan, harga tunai, dan harga tidak tunai harus disepakati sejak akad. Maka A benar. B keliru karena harga jual akhir saja menutup informasi harga pokok yang menjadi dasar kepercayaan akad. C keliru karena menyembunyikan harga perolehan adalah tadlis atau khianat harga, yang menurut fikih jual beli amanah memberi nasabah hak menuntut koreksi atau membatalkan. D keliru karena kewajiban jujur berlaku tanpa menunggu pertanyaan.");
+    addConcept("Nasabah melunasi seluruh utang pembiayaan murabahah lebih cepat dari jadwal atas kehendak sendiri. Perlakuan yang sesuai Fatwa DSN-MUI No. 153/DSN-MUI/VI/2022 tentang Pelunasan Utang Pembiayaan Murabahah Sebelum Jatuh Tempo adalah…",
+      "Bank wajib memberi potongan atas bagian harga tangguh yang waktunya belum terlewati",
+      ["Seluruh sisa harga jual tetap wajib dibayar penuh karena sudah disepakati dalam akad", "Nasabah dikenai denda ta'zir karena mengakhiri akad sebelum waktunya", "Bank boleh memberi potongan sesuai kebijakannya, asal tidak diperjanjikan di awal"],
+      "Fatwa DSN-MUI No. 153/DSN-MUI/VI/2022 mengatur bahwa pada akad harus disepakati harga perolehan, harga jual tunai (tsaman naqdy), dan harga jual tidak tunai (qimah ismiyyah). Bila terjadi pelunasan dipercepat, LKS wajib memberi potongan dari qimah ismiyyah, sehingga sisa yang dibayar nasabah adalah qimah haliyyah (harga tunai ditambah tambahan harga untuk waktu yang sudah dilewati) dikurangi angsuran yang telah dibayar. Dasarnya kaidah bahwa waktu memiliki porsi harga, sehingga bagian harga untuk waktu yang tidak terlewati gugur. Bila pelunasan atas kehendak nasabah, LKS boleh membebankan biaya riil dan biaya administrasi pengakhiran akad, bukan denda. Maka C benar. A keliru karena fatwa mewajibkan potongan. B keliru karena yang boleh dibebankan hanya biaya riil, sedangkan ta'zir hanya untuk nasabah mampu yang menunda (Fatwa No. 17/2000). D keliru karena mencerminkan Fatwa No. 23/DSN-MUI/III/2002 (potongan boleh sesuai kebijakan LKS dan tidak diperjanjikan), yang bagian itu telah diubah oleh Fatwa No. 153 menjadi kewajiban.");
+    addConcept("Dalam musyarakah, modal bank 75% dan nasabah 25%, usaha dikelola nasabah, dan nisbah keuntungan disepakati bank:nasabah = 60:40. Menurut Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000, kesepakatan ini…",
+      "Sah — nisbah laba boleh berbeda dari porsi modal asalkan disepakati",
+      ["Sah hanya bila porsi laba bank lebih besar daripada porsi modalnya", "Tidak sah — nisbah laba harus selalu sama dengan porsi modal mitra", "Tidak sah — nisbah laba harus selalu dibagi rata 50:50 antar mitra"],
+      "Fatwa DSN-MUI No. 08/DSN-MUI/IV/2000 mensyaratkan keuntungan dikuantifikasi jelas dalam bentuk bagian proporsional (bukan jumlah tetap) yang tertuang dalam akad, dan menyatakan mitra yang bekerja lebih banyak boleh menuntut bagian keuntungan tambahan. Fatwa tidak mewajibkan nisbah laba sama dengan porsi modal, sehingga nisbah 60:40 sah (nasabah pengelola menerima 40% dari modal 25%). Hanya kerugian yang wajib dibagi proporsional menurut porsi modal. B keliru karena sahnya nisbah tidak bergantung pada bank menerima lebih besar. C mencerminkan pandangan yang lebih ketat dari sebagian fuqaha, bukan syarat dalam fatwa. D tidak memiliki dasar.");
     addConcept("Klausul musyarakah berbunyi: 'Pihak kedua menjamin modal bank kembali utuh apapun hasil usaha.' Penilaian yang tepat:",
-      "Klausul tidak sah — mitra tidak boleh menjamin modal mitra lain, kecuali kerugian akibat kelalaiannya sendiri",
-      ["Sah, karena melindungi bank", "Sah bila dibuat secara tertulis", "Tidak sah hanya bila modalnya besar"],
-      "Jaminan pengembalian modal menghapus unsur risiko (dhaman) yang menjadi dasar kehalalan keuntungan. Jaminan hanya berlaku atas kerugian akibat ta'addi, taqshir, atau pelanggaran syarat oleh pihak yang bersangkutan.");
+      "Tidak sah — modal mitra tidak boleh dijamin utuh apa pun hasil usahanya",
+      ["Tidak sah, tetapi hanya jika modal yang dijamin bernilai besar", "Sah, asalkan dituangkan secara tertulis dalam akad", "Sah, karena melindungi modal bank dari risiko kerugian usaha"],
+      "Dalam musyarakah setiap mitra menanggung risiko usaha: kerugian dibagi proporsional menurut porsi modal (Fatwa DSN-MUI No. 08/2000). Klausul 'modal kembali utuh apa pun hasil usaha' menghapus pembagian risiko itu dan mengubah musyarakah menjadi pinjaman berbunga terselubung (prinsip al-ghunm bi al-ghurm). Yang boleh adalah tanggung jawab mitra atas kerugian akibat ta'addi, taqshir, atau mukhalafah, dan LKS boleh meminta jaminan/agunan untuk mencegah penyimpangan yang hanya dapat dicairkan bila pelanggaran terbukti. Pilihan A dan D keliru karena besar modal atau tujuan melindungi bank tidak mengubah hukum. Pilihan C keliru karena tertulis tidak menghalalkan syarat yang bertentangan dengan hakikat akad.");
     addConcept("Pada mudharabah muqayyadah, shahibul maal menetapkan modal hanya boleh dipakai untuk usaha kuliner halal di kota tertentu. Ketentuan ini…",
-      "Diperbolehkan — pembatasan jenis usaha, tempat, atau waktu adalah ciri muqayyadah",
-      ["Dilarang — mudharib harus bebas sepenuhnya", "Mengubah akad menjadi ijarah", "Hanya boleh bila nisbah ikut diubah"],
-      "Mudharabah muqayyadah memang memberi batasan yang mengikat mudharib; pelanggaran atas batasan itu membuat mudharib bertanggung jawab atas kerugian. Kebebasan penuh adalah ciri mudharabah muthlaqah.");
+      "Boleh — pembatasan jenis usaha atau tempat adalah ciri muqayyadah",
+      ["Mengubah akad mudharabah menjadi akad ijarah karena ada pembatasan", "Dilarang — mudharib harus bebas sepenuhnya menentukan usaha dan lokasi", "Hanya boleh bila nisbah bagi hasil ikut diubah oleh kedua pihak"],
+      "Pembatasan yang ditetapkan shahibul maal dalam mudharabah (muqayyadah) sah dan mengikat mudharib. Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 mengutip praktik Abbas bin Abdul Muthallib yang mensyaratkan batasan usaha kepada mudharib dan dibenarkan Nabi SAW, dengan akibat mudharib menanggung risiko bila melanggar. Fatwa juga membolehkan mudharabah dibatasi periode tertentu (Ketiga butir 1). Batasnya: penyedia dana tidak boleh mempersempit gerak pengelola sampai menghalangi tujuan memperoleh keuntungan (Kedua butir 5b), dan usaha kuliner halal di satu kota masih wajar. A keliru karena pembatasan tidak mengubah jenis akad. B keliru karena kebebasan penuh hanya ciri mudharabah muthlaqah, bukan syarat sah. D keliru karena batasan usaha tidak mengubah nisbah.");
     addConcept("Akad ijarah ditandatangani dengan ujrah ditulis 'sebesar keikhlasan penyewa setiap bulan'. Status akad ini:",
-      "Cacat — ujrah harus jelas nominal dan jangka waktunya agar tidak mengandung gharar",
-      ["Sah, karena kedua pihak sama-sama rela", "Sah, ujrah boleh ditentukan belakangan", "Otomatis berubah menjadi akad hibah"],
-      "Ujrah adalah harga atas manfaat aset; ketidakjelasannya menimbulkan gharar dan perselisihan. Fatwa DSN-MUI No. 09 mensyaratkan ujrah yang jelas dan disepakati di awal.");
+      "Cacat — ujrah dan jangka waktu sewa harus jelas agar bebas gharar",
+      ["Otomatis berubah menjadi hibah karena penyewa menentukan sendiri nilainya", "Sah, karena ujrah boleh ditentukan belakangan setelah manfaat dinikmati", "Sah, karena kedua pihak sudah saling rela atas besaran yang akan dibayar"],
+      "Ujrah adalah imbalan atas manfaat aset. Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 mensyaratkan manfaat dikenali spesifik untuk menghilangkan jahalah dan dinyatakan jelas termasuk jangka waktunya (Ketentuan Obyek Ijarah butir 5–6), serta menetapkan sewa/upah sebagai sesuatu yang dijanjikan dan dibayar penyewa (butir 7). Hadis yang dikutip fatwa juga memerintahkan agar upah diberitahukan. Ujrah 'sebesar keikhlasan penyewa' tidak pasti dan tanpa batas yang jelas, sehingga mengandung gharar. B keliru karena akad tidak berubah jenis hanya karena imbalannya kabur. C keliru karena ujrah harus dijanjikan sejak akad. D keliru karena kerelaan tidak menghapus ketidakjelasan imbalan.");
     addConcept("IMBT dengan pengalihan melalui hibah di akhir masa sewa dilaksanakan dengan cara…",
-      "Akad hibah tersendiri dibuat di akhir masa sewa; selama sewa berjalan, akad yang berlaku hanya ijarah",
-      ["Kepemilikan berpindah otomatis sejak akad ijarah ditandatangani", "Hibah digabung ke dalam akad ijarah sejak awal", "Cukup dengan janji lisan tanpa akad apa pun"],
-      "Wa'd pengalihan dibuat terpisah dari akad ijarah, dan eksekusi hibahnya memakai akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27). Menggabungkan dua akad dalam satu transaksi dilarang.");
+      "Akad hibah tersendiri di akhir masa sewa, bukan di awal",
+      ["Cukup dengan janji lisan tanpa akad apa pun", "Hibah digabung ke dalam akad ijarah sejak awal", "Kepemilikan berpindah otomatis sejak akad ijarah ditandatangani"],
+      "Menurut Fatwa DSN-MUI No. 27/DSN-MUI/III/2002, pemindahan kepemilikan (hibah atau jual beli) hanya dapat dilakukan setelah masa ijarah selesai, dengan akad tersendiri. Janji hibah di awal hanya wa'd. Selama sewa berjalan, yang berlaku hanya ijarah. Pilihan B keliru karena janji lisan tanpa akad tidak cukup untuk memindahkan kepemilikan. Pilihan C dan D keliru karena menjadikan hibah syarat atau bagian dari ijarah sejak awal, sehingga dua akad saling bergantung dalam satu transaksi.");
     addConcept("Nasabah membutuhkan barang yang tidak tersedia di bank. Urutan akad yang benar agar murabahah sah adalah…",
-      "Akad wakalah ditandatangani dulu (bank mewakilkan pembelian kepada nasabah atas nama bank), baru kemudian akad murabahah",
-      ["Murabahah dulu, wakalah menyusul belakangan", "Cukup murabahah saja, kepemilikan dianggap ada", "Nasabah membeli atas nama sendiri lalu bank mengganti biayanya"],
-      "Bank harus lebih dulu memiliki barang. Wakalah menjembatani pembelian oleh nasabah atas nama bank, dan harus mendahului akad murabahah (Fatwa DSN-MUI No. 04).");
+      "Wakalah dulu (nasabah membeli atas nama bank), baru akad murabahah",
+      ["Cukup murabahah saja, kepemilikan dianggap ada", "Murabahah dulu, wakalah menyusul belakangan", "Nasabah membeli atas nama sendiri lalu bank mengganti biayanya"],
+      "Fatwa DSN-MUI No. 04/2000 menetapkan akad murabahah baru boleh dilakukan setelah barang, secara prinsip, menjadi milik bank. Bila pembelian diwakilkan kepada nasabah, urutannya: akad wakalah, nasabah membeli atas nama bank, barulah akad murabahah (lihat juga Fatwa No. 10/2000 tentang Wakalah). Pilihan A keliru karena kepemilikan tidak bisa 'dianggap ada'. Pilihan B keliru karena murabahah mendahului kepemilikan. Pilihan D keliru karena bila nasabah membeli atas nama sendiri, barang tidak pernah menjadi milik bank.");
     addConcept("Barang murabahah yang sudah dibeli bank rusak di gudang sebelum diserahkan kepada nasabah. Risiko kerugian ditanggung…",
-      "Bank — barang masih milik dan dalam penguasaan bank sebelum serah terima",
-      ["Nasabah, karena ia yang memesan barang", "Dibagi dua antara bank dan nasabah", "Supplier dalam segala keadaan"],
-      "Risiko mengikuti kepemilikan (al-kharaj bi al-dhaman). Sebelum serah terima (qabd), barang dan risikonya ada pada bank sebagai penjual.");
+      "Bank — barang masih milik bank dan belum diserahkan ke nasabah",
+      ["Nasabah, karena ia yang memesan dan berjanji membeli barang", "Dibagi dua antara bank dan nasabah sesuai kesepakatan akad", "Supplier dalam segala keadaan, walau barang sudah dibeli bank"],
+      "Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000 menempatkan bank sebagai pembeli pertama atas nama sendiri (Pertama butir 4; Kedua butir 2), dan baru kemudian menjual kepada nasabah lewat kontrak jual beli (Kedua butir 3). Fatwa tidak mengatur risiko kerusakan secara eksplisit, tetapi struktur itu sejalan dengan kaidah fikih bahwa tanggungan risiko (dhaman) mengikuti kepemilikan dan penguasaan: selama barang belum diserahkan, ia menjadi tanggungan penjual, yaitu bank. Maka C benar. A keliru karena janji memesan belum memindahkan kepemilikan. B keliru karena risiko tidak dibagi tanpa dasar akad. D keliru karena barang sudah dibeli dan berada di gudang bank.");
     addConcept("Sanksi denda (ta'zir) dalam pembiayaan syariah hanya boleh dikenakan kepada nasabah yang…",
       "Mampu membayar tetapi sengaja menunda-nunda pembayaran",
-      ["Terlambat karena usahanya sedang merugi", "Baru pertama kali terlambat membayar", "Mengajukan permohonan penjadwalan ulang"],
-      "Fatwa DSN-MUI No. 17 membatasi ta'zir pada nasabah mampu yang beritikad tidak baik. Nasabah yang benar-benar kesulitan justru wajib diberi kelonggaran (QS Al-Baqarah: 280).");
+      ["Mengajukan permohonan penjadwalan ulang kepada bank", "Baru pertama kali terlambat membayar angsuran bulanan", "Terlambat karena usahanya sedang merugi dan sepi pembeli"],
+      "Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000 membolehkan sanksi (ta'zir) hanya kepada nasabah yang mampu membayar tetapi menunda-nunda dengan sengaja dan/atau tidak beritikad baik; nasabah yang belum mampu karena force majeure tidak boleh dikenai sanksi. Fatwa No. 04/2000 (Kelima butir 1) juga menyatakan nasabah mampu tidak dibenarkan menunda. Maka B benar. A keliru karena meminta penjadwalan ulang menunjukkan itikad baik dan dibolehkan Fatwa No. 48/2005. C keliru karena kriterianya bukan seberapa sering terlambat, melainkan mampu dan sengaja menunda. D keliru karena nasabah yang benar-benar tidak mampu wajib diberi tangguh (QS Al-Baqarah: 280).");
     addConcept("Kerugian mudharabah terbukti terjadi karena mudharib memakai dana di luar kesepakatan (mukhalafah). Akibatnya…",
-      "Mudharib wajib mengganti kerugian tersebut",
-      ["Tetap ditanggung bank seluruhnya", "Akad otomatis berubah menjadi musyarakah", "Kerugian dibagi menurut nisbah"],
-      "Pengecualian tanggung jawab mudharib gugur bila ada ta'addi (melampaui batas), taqshir (lalai), atau mukhalafah (melanggar syarat) — dalam kondisi itu mudharib menanggung kerugian yang timbul.");
+      "Mudharib wajib mengganti kerugian akibat pelanggarannya",
+      ["Kerugian dibagi antara bank dan nasabah menurut nisbah", "Kerugian tetap ditanggung bank seluruhnya sebagai pemodal", "Akad otomatis berubah menjadi akad musyarakah biasa"],
+      "Fatwa DSN-MUI No. 07/DSN-MUI/IV/2000 menetapkan LKS sebagai penyedia dana menanggung semua kerugian mudharabah, dan mudharib tidak menanggung kerugian apa pun kecuali akibat kesalahan disengaja, kelalaian, atau pelanggaran kesepakatan (Pertama butir 6; Kedua butir 4c; Ketiga butir 3). Dalam istilah fikih: ta'addi, taqshir, atau mukhalafah. Memakai dana di luar kesepakatan adalah pelanggaran kesepakatan, sehingga mudharib wajib mengganti kerugiannya, dan jaminan dari mudharib boleh dicairkan (Pertama butir 7). Maka A benar. B keliru karena nisbah hanya membagi keuntungan, bukan kerugian. C keliru karena kerugian akibat pelanggaran bukan risiko usaha yang menjadi tanggungan pemodal. D keliru karena fatwa tidak mengenal perubahan jenis akad otomatis; akibatnya hanya tanggung jawab mengganti.");
     addConcept("Ciri khas musyarakah mutanaqishah (MMQ) yang dipakai pada pembiayaan kepemilikan rumah adalah…",
-      "Porsi kepemilikan nasabah atas aset bertambah bertahap seiring pembelian bagian bank, sementara porsi bank menyusut",
-      ["Modal bank dan nasabah selalu tetap sampai akhir masa", "Nasabah menyewa selamanya tanpa pernah memiliki aset", "Keuntungan dibagi menurut porsi modal yang berubah-ubah"],
-      "Pada MMQ, nasabah secara berkala membeli unit kepemilikan bank hingga aset menjadi miliknya penuh; selama masa itu ia juga membayar ujrah atas porsi aset bank yang ia manfaatkan.");
+      "Porsi nasabah bertambah bertahap, porsi bank menyusut",
+      ["Harga dan margin tetap sejak akad, dibayar dengan angsuran", "Modal bank dan nasabah selalu tetap sampai akhir masa", "Nasabah menyewa selamanya tanpa pernah memiliki aset"],
+      "Menurut Fatwa DSN-MUI No. 73/DSN-MUI/XI/2008, pada MMQ aset dimiliki bersama; nasabah membeli bagian kepemilikan bank secara bertahap hingga memiliki aset sepenuhnya, dan selama itu membayar ujrah atas porsi bank yang ia manfaatkan, sehingga bagian pendapatan bank ikut menurun seiring menyusutnya porsinya. Pilihan A menggambarkan murabahah (harga tetap), bukan MMQ. Pilihan B keliru karena porsi justru berubah. Pilihan C keliru karena MMQ berujung pada kepemilikan penuh nasabah.");
     addConcept("Selama masa ijarah, biaya pemeliharaan ringan harian aset (misalnya oli dan pembersihan rutin kendaraan operasional) ditanggung…",
-      "Penyewa — pemeliharaan ringan akibat pemakaian menjadi bebannya",
-      ["Bank dalam segala hal", "Dibagi dua sama besar", "Ditangguhkan sampai akhir masa sewa"],
-      "Pemilik (bank) menanggung pemeliharaan pokok dan risiko aset; penyewa menanggung pemeliharaan ringan yang timbul dari pemakaiannya serta kerusakan akibat kelalaiannya.");
+      "Penyewa, karena pemeliharaan ringan akibat pemakaian",
+      ["Dibagi dua sama besar antara bank dan penyewa", "Bank dalam segala hal, termasuk pemeliharaan ringan", "Ditangguhkan sampai akhir masa sewa lalu diperhitungkan"],
+      "Fatwa DSN-MUI No. 09/DSN-MUI/IV/2000 (Ketiga) membagi beban pemeliharaan: LKS sebagai pemberi sewa menanggung biaya pemeliharaan barang dan menjamin cacatnya, sedangkan nasabah sebagai penyewa menanggung biaya pemeliharaan yang sifatnya ringan (tidak materiil) serta menjaga keutuhan barang dan memakainya sesuai kontrak. Oli dan pembersihan rutin termasuk pemeliharaan ringan, maka B benar. A keliru karena beban tidak dibagi rata, melainkan menurut sifat pemeliharaan. C keliru karena bank hanya menanggung pemeliharaan yang bersifat materiil atau pokok. D keliru karena biaya rutin timbul selama pemakaian dan tidak ditunda.");
     addConcept("Setelah akad murabahah berjalan, harga pasar barang naik tajam dan bank ingin menaikkan margin di tengah jalan. Sikap yang benar:",
-      "Tidak boleh — harga jual murabahah tetap sebagaimana disepakati sejak akad sampai lunas",
-      ["Boleh bila nasabah menyetujui secara lisan", "Boleh satu kali selama tenor berjalan", "Boleh dengan menambah tenor angsuran"],
-      "Harga jual adalah utang tetap nasabah sejak akad. Mengubahnya di tengah jalan menambah beban tanpa akad jual beli baru dan menyerupai praktik riba.");
-    addConcept("Nasabah membatalkan pembelian setelah bank membeli barang murabahah dan membayar urbun (uang muka). Perlakuan urbun menurut Fatwa DSN-MUI No. 04:",
-      "Bank hanya boleh mengambil sebesar kerugian riil yang dialaminya; kelebihan urbun dikembalikan kepada nasabah",
-      ["Seluruh urbun otomatis hangus menjadi milik bank", "Urbun dikembalikan penuh apapun yang terjadi", "Urbun dicatat sebagai pendapatan denda bank"],
-      "Urbun berfungsi sebagai jaminan keseriusan, bukan alat menghukum. Bank hanya berhak atas ganti kerugian riil akibat pembatalan; bila urbun kurang dari kerugian, bank dapat menuntut sisanya, dan bila lebih, sisanya tetap hak nasabah.");
+      "Tidak boleh — harga jual tetap seperti yang disepakati saat akad",
+      ["Boleh, asalkan sekaligus menambah tenor angsuran nasabah", "Boleh satu kali saja selama masa tenor masih berjalan", "Boleh bila nasabah menyetujuinya secara lisan di tengah tenor"],
+      "Dalam murabahah, harga jual adalah harga beli ditambah keuntungan yang disepakati, dan nasabah membayar harga itu pada jangka waktu yang disepakati (Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000, Pertama butir 6–7). Harga perolehan, harga tunai, dan harga tidak tunai ditetapkan saat akad (Fatwa No. 153/2022, Ketiga butir 1), sehingga setelah akad harga menjadi utang tetap nasabah. Bahkan pada penjadwalan ulang karena nasabah kesulitan, jumlah tagihan yang tersisa tidak boleh bertambah (Fatwa No. 48/2005). Kenaikan harga pasar setelah akad adalah risiko bank sebagai penjual. Maka B benar. A keliru karena memperpanjang tenor tidak membenarkan tambahan tagihan. C keliru karena tidak ada dasar menaikkan margin 'satu kali'. D keliru karena persetujuan lisan tidak menghalalkan tambahan atas utang yang sudah pasti, yang menyerupai riba.");
+    addConcept("Nasabah membatalkan pembelian setelah bank membeli barang murabahah sesuai pesanan, padahal nasabah telah membayar urbun (uang muka) kepada bank. Perlakuan urbun menurut Fatwa DSN-MUI No. 04/DSN-MUI/IV/2000:",
+      "Bank hanya mengambil sebesar kerugian riil; kelebihannya dikembalikan",
+      ["Urbun dikembalikan penuh apapun yang terjadi", "Urbun dicatat sebagai pendapatan denda bank", "Seluruh urbun otomatis hangus menjadi milik bank"],
+      "Urbun adalah tanda keseriusan, bukan alat menghukum. Menurut Fatwa DSN-MUI No. 04/2000, bila nasabah batal, urbun menjadi milik bank maksimal sebesar kerugian riil bank; bila kurang, nasabah wajib menutup kekurangannya, dan bila berlebih, kelebihannya dikembalikan kepada nasabah. Pilihan A keliru karena bank berhak atas ganti rugi riil. Pilihan B dan D keliru karena menjadikan urbun denda atau hangus penuh, melebihi kerugian riil.");
 
     function shuffleArr(a){
       for (var i = a.length - 1; i > 0; i--){
@@ -1736,218 +1662,6 @@
       el.addEventListener("blur", function(){ el.value = normKode(el.value); });
     });
 
-    /* ================= Gerbang PIN Dosen =================
-       PIN dosen tidak pernah disimpan sebagai teks biasa dan tidak
-       ditampilkan di mana pun: yang tersimpan di Firestore (dokumen
-       pengaturan/pin-dosen) hanya hash SHA-256-nya. Tanpa PIN yang benar,
-       daftar jawaban tidak dimuat sama sekali. Sesi yang sudah terbuka
-       hanya diingat di perangkat ini (sessionStorage) sampai dosen
-       menekan tombol Kunci. */
-    function sha256Sync(ascii){
-      function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
-      var maxWord = Math.pow(2, 32), result = "";
-      var words = [], asciiBitLength = ascii.length * 8;
-      var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
-      var primeCounter = k.length, isComposite = {};
-      for (var candidate = 2; primeCounter < 64; candidate++){
-        if (!isComposite[candidate]){
-          for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-        }
-      }
-      ascii += "\x80";
-      while (ascii.length % 64 - 56) ascii += "\x00";
-      for (var i = 0; i < ascii.length; i++){
-        words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
-      }
-      words[words.length] = (asciiBitLength / maxWord) | 0;
-      words[words.length] = asciiBitLength;
-      for (var j = 0; j < words.length;){
-        var w = words.slice(j, j += 16), oldHash = hash;
-        hash = hash.slice(0, 8);
-        for (var i2 = 0; i2 < 64; i2++){
-          var w15 = w[i2 - 15], w2 = w[i2 - 2];
-          var a = hash[0], e = hash[4];
-          var temp1 = hash[7]
-            + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
-            + ((e & hash[5]) ^ ((~e) & hash[6]))
-            + k[i2]
-            + (w[i2] = (i2 < 16) ? w[i2] : (
-                w[i2 - 16]
-                + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
-                + w[i2 - 7]
-                + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
-              ) | 0);
-          var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
-            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-          hash = [(temp1 + temp2) | 0].concat(hash);
-          hash[4] = (hash[4] + temp1) | 0;
-        }
-        for (var i3 = 0; i3 < 8; i3++) hash[i3] = (hash[i3] + oldHash[i3]) | 0;
-      }
-      for (var i4 = 0; i4 < 8; i4++){
-        for (var j2 = 3; j2 + 1; j2--){
-          var b = (hash[i4] >> (j2 * 8)) & 255;
-          result += (b < 16 ? "0" : "") + b.toString(16);
-        }
-      }
-      return result;
-    }
-    function sha256Hex(str){
-      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
-        return window.crypto.subtle.digest("SHA-256", new window.TextEncoder().encode(str)).then(function(buf){
-          var bytes = new Uint8Array(buf), hex = "";
-          for (var i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
-          return hex;
-        }).catch(function(){ return sha256Sync(str); });
-      }
-      return Promise.resolve(sha256Sync(str));
-    }
-
-    var DOSEN_SESI_KEY = "mizanDosenTerbuka";
-    var pinHashTersimpan = null;
-    var pinGateBusy = false;
-    function sesiDosenTerbuka(){
-      try { return window.sessionStorage.getItem(DOSEN_SESI_KEY) === "1"; } catch (e) { return false; }
-    }
-    function setSesiDosen(buka){
-      try {
-        if (buka) window.sessionStorage.setItem(DOSEN_SESI_KEY, "1");
-        else window.sessionStorage.removeItem(DOSEN_SESI_KEY);
-      } catch (e) {}
-    }
-    function pinDocRef(){ return db.collection("pengaturan").doc("pin-dosen"); }
-    function tampilIsiDosen(){
-      $("tugas-gate").classList.add("hidden");
-      $("tugas-content").classList.remove("hidden");
-    }
-    function tampilGerbang(mode){
-      $("tugas-content").classList.add("hidden");
-      $("tugas-gate").classList.remove("hidden");
-      $("gate-buat").classList.toggle("hidden", mode !== "buat");
-      $("gate-masuk").classList.toggle("hidden", mode !== "masuk");
-      $("gate-muat").classList.toggle("hidden", mode !== "muat");
-      if (mode === "muat") $("gate-muat").textContent = "Memeriksa status PIN dosen…";
-      $("gate-title").textContent = mode === "buat" ? "Buat PIN Dosen" : "Area Khusus Dosen";
-    }
-    function refreshPinGate(){
-      if (sesiDosenTerbuka()){ tampilIsiDosen(); return; }
-      if (pinGateBusy) return;
-      if (!fbReady || !db){
-        tampilGerbang("muat");
-        $("gate-muat").textContent = "";
-        showStatus("gate-status", "err", "Database belum terhubung, jadi status PIN dosen belum dapat diperiksa. Periksa koneksi internet, lalu buka kembali tab ini.");
-        return;
-      }
-      pinGateBusy = true;
-      tampilGerbang("muat");
-      hideStatus("gate-status");
-      pinDocRef().get().then(function(snap){
-        pinGateBusy = false;
-        var data = snap.exists ? snap.data() : null;
-        pinHashTersimpan = data && data.pinHash ? String(data.pinHash) : null;
-        if (sesiDosenTerbuka()){ tampilIsiDosen(); return; }
-        tampilGerbang(pinHashTersimpan ? "masuk" : "buat");
-      }).catch(function(err){
-        pinGateBusy = false;
-        tampilGerbang("muat");
-        $("gate-muat").textContent = "";
-        showStatus("gate-status", "err", "Status PIN belum dapat diperiksa (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Periksa koneksi internet, lalu buka kembali tab ini.");
-      });
-    }
-    function pinValid(pin){ return /^\d{4,6}$/.test(pin || ""); }
-    ["pin-baru","pin-baru2","pin-masuk","pin-lama","pin-ganti-baru","pin-ganti-baru2"].forEach(function(id){
-      var el = $(id); if (!el) return;
-      el.addEventListener("input", function(){ el.value = (el.value || "").replace(/\D/g, "").slice(0, 6); });
-    });
-    $("pin-masuk").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); $("pin-masuk-btn").click(); } });
-    $("pin-baru2").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); $("pin-buat-btn").click(); } });
-
-    // Buat PIN pertama kali
-    $("pin-buat-btn").addEventListener("click", function(){
-      var p1 = $("pin-baru").value, p2 = $("pin-baru2").value;
-      if (!pinValid(p1)){ showStatus("gate-status", "err", "PIN harus 4–6 digit angka."); return; }
-      if (p1 !== p2){ showStatus("gate-status", "err", "Pengulangan PIN tidak sama. Periksa kembali PIN yang Anda buat."); return; }
-      if (!fbReady || !db){ showStatus("gate-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
-      showStatus("gate-status", "info", "Menyimpan PIN dosen…");
-      sha256Hex(p1).then(function(hash){
-        return pinDocRef().set({ pinHash: hash, dibuatPada: window.firebase.firestore.FieldValue.serverTimestamp() }).then(function(){ return hash; });
-      }).then(function(hash){
-        pinHashTersimpan = hash;
-        setSesiDosen(true);
-        $("pin-baru").value = ""; $("pin-baru2").value = "";
-        hideStatus("gate-status");
-        tampilIsiDosen();
-      }).catch(function(err){
-        showStatus("gate-status", "err", "PIN belum berhasil disimpan (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba lagi.");
-      });
-    });
-
-    // Masuk dengan PIN
-    $("pin-masuk-btn").addEventListener("click", function(){
-      var pin = $("pin-masuk").value;
-      if (!pinValid(pin)){ showStatus("gate-status", "err", "Masukkan PIN dosen (4–6 digit angka)."); return; }
-      if (!pinHashTersimpan){ refreshPinGate(); return; }
-      showStatus("gate-status", "info", "Memeriksa PIN…");
-      sha256Hex(pin).then(function(hash){
-        if (hash === pinHashTersimpan){
-          setSesiDosen(true);
-          $("pin-masuk").value = "";
-          hideStatus("gate-status");
-          tampilIsiDosen();
-        } else {
-          showStatus("gate-status", "err", "PIN salah. Pembuatan kode tugas dan daftar jawaban hanya dapat dibuka dengan PIN dosen yang benar.");
-        }
-      });
-    });
-
-    // Kunci lagi & ganti PIN
-    $("dosen-kunci-btn").addEventListener("click", function(){
-      setSesiDosen(false);
-      $("pin-masuk").value = "";
-      $("ganti-pin-box").classList.add("hidden");
-      $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
-      hideStatus("ganti-pin-status");
-      tampilGerbang(pinHashTersimpan ? "masuk" : "muat");
-      if (!pinHashTersimpan) refreshPinGate();
-    });
-    $("dosen-ganti-pin-btn").addEventListener("click", function(){
-      $("ganti-pin-box").classList.toggle("hidden");
-    });
-    $("pin-ganti-batal").addEventListener("click", function(){
-      $("ganti-pin-box").classList.add("hidden");
-      $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
-      hideStatus("ganti-pin-status");
-    });
-    $("pin-ganti-btn").addEventListener("click", function(){
-      var lama = $("pin-lama").value, b1 = $("pin-ganti-baru").value, b2 = $("pin-ganti-baru2").value;
-      if (!pinValid(lama)){ showStatus("ganti-pin-status", "err", "Isi dulu PIN lama Anda (4–6 digit angka)."); return; }
-      if (!pinValid(b1)){ showStatus("ganti-pin-status", "err", "PIN baru harus 4–6 digit angka."); return; }
-      if (b1 !== b2){ showStatus("ganti-pin-status", "err", "Pengulangan PIN baru tidak sama."); return; }
-      if (!fbReady || !db){ showStatus("ganti-pin-status", "err", "Database belum terhubung. Periksa koneksi internet lalu coba lagi."); return; }
-      showStatus("ganti-pin-status", "info", "Memeriksa PIN lama…");
-      pinDocRef().get().then(function(snap){
-        var data = snap.exists ? snap.data() : null;
-        var hashTersimpan = data && data.pinHash ? String(data.pinHash) : null;
-        return sha256Hex(lama).then(function(hashLama){
-          if (!hashTersimpan || hashLama !== hashTersimpan){
-            showStatus("ganti-pin-status", "err", "PIN lama salah — PIN tidak diganti.");
-            return null;
-          }
-          return sha256Hex(b1).then(function(hashBaru){
-            return pinDocRef().set({ pinHash: hashBaru, diubahPada: window.firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).then(function(){
-              pinHashTersimpan = hashBaru;
-              $("pin-lama").value = ""; $("pin-ganti-baru").value = ""; $("pin-ganti-baru2").value = "";
-              showStatus("ganti-pin-status", "ok", "✓ PIN dosen berhasil diganti. PIN baru ini yang berlaku mulai sekarang di semua perangkat.");
-            });
-          });
-        });
-      }).catch(function(err){
-        showStatus("ganti-pin-status", "err", "PIN belum berhasil diganti (" + escHtml(err && err.message ? err.message : "koneksi bermasalah") + "). Coba lagi.");
-      });
-    });
-
     // Dosen: buat kode tugas -> koleksi "tugas"
     $("dosen-buat-btn").addEventListener("click", function(){
       var kode = normKode($("dosen-buat-kode").value);
@@ -2013,7 +1727,7 @@
     </script>
 
 <script>
-const APP_VERSION = "1.0.7";
+const APP_VERSION = "1.0.6";
 const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
 async function checkUpdate(manual){
   const status = document.getElementById("updateStatus");
