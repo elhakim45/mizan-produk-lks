@@ -247,7 +247,7 @@
         <p>Latihan menghitung angsuran murabahah, bagi hasil mudharabah dan musyarakah, serta cicilan ijarah — lengkap dengan pemeriksa keabsahan akad berdasarkan Fatwa DSN-MUI. Bekal praktik untuk Account Officer, front/back office bank syariah, BPRS, dan BMT.</p>
         <p class="lab-note"><strong>Simulator Lab.</strong> Aplikasi ini adalah Simulator Lab yang digunakan untuk mata kuliah terkait di Program Studi Hukum Ekonomi Syariah, Universitas Muhammadiyah Surakarta (UMS).</p>
         <div class="top-stats">
-          <span>4 akad pembiayaan &amp; jasa</span><span>Pemeriksa rukun &amp; syarat akad</span><span>10 soal latihan kasus</span>
+          <span>4 akad pembiayaan &amp; jasa</span><span>Pemeriksa rukun &amp; syarat akad</span><span>Bank 100 soal latihan — acak di setiap sesi</span>
         </div>
       </div>
     </header>
@@ -622,6 +622,7 @@
       <!-- ================= LATIHAN ================= -->
       <section class="panel" id="panel-latihan">
         <div class="card" id="quiz-box">
+          <p class="desc">Setiap sesi menampilkan 10 soal yang dipilih acak dari bank 100 soal, dengan urutan soal dan pilihan jawaban ikut diacak — jadi setiap mahasiswa mengerjakan soal yang berbeda.</p>
           <div class="quiz-meta"><span id="quiz-step">Soal 1 dari 10</span><span id="quiz-score">Skor: 0</span></div>
           <div class="qbar"><i id="quiz-bar"></i></div>
           <p class="quiz-q" id="quiz-q"></p>
@@ -639,7 +640,7 @@
       </section>
 
       <footer>Simulator pembelajaran Fikih Produk Lembaga Keuangan Syariah — angka bersifat ilustratif untuk latihan; keputusan pembiayaan riil mengikuti kebijakan dan penilaian kelayakan masing-masing LKS.
-        <div class="ver-line"><span>Versi aplikasi 1.0.3</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
+        <div class="ver-line"><span>Versi aplikasi 1.0.4</span><span>·</span><button class="link-btn" id="checkUpdateBtn" type="button">Periksa Pembaruan</button><span id="updateStatus" aria-live="polite"></span></div>
       </footer>
     </div>
     <script>
@@ -1122,38 +1123,277 @@
     }).join("");
 
     /* ================= LATIHAN ================= */
-    var QUIZ = [
-      { q: "Nasabah mengajukan murabahah sepeda motor. Harga perolehan Rp18.000.000, margin 10%, tenor 12 bulan, tanpa uang muka. Berapa angsuran per bulan?",
-        opts: ["Rp1.500.000", "Rp1.650.000", "Rp1.800.000", "Rp1.980.000"], ans: 1,
-        expl: "Harga jual = 18.000.000 + 10% × 18.000.000 = Rp19.800.000. Angsuran = 19.800.000 ÷ 12 = Rp1.650.000, tetap setiap bulan sampai lunas." },
-      { q: "Sebuah BMT menyalurkan mudharabah Rp50.000.000 dengan nisbah bank:nasabah = 30:70. Bulan ini usaha nasabah untung Rp3.000.000. Berapa bagian bank?",
-        opts: ["Rp900.000", "Rp1.500.000", "Rp2.100.000", "Rp3.000.000"], ans: 0,
-        expl: "Bagi hasil dihitung dari keuntungan, bukan modal: 30% × Rp3.000.000 = Rp900.000. Nasabah menerima 70% = Rp2.100.000." },
-      { q: "Usaha mudharabah di soal sebelumnya bulan ini justru rugi Rp2.000.000 tanpa kelalaian nasabah. Siapa menanggung kerugian itu?",
-        opts: ["Nasabah, karena ia yang mengelola", "Dibagi dua sama besar", "Bank sebagai shahibul maal", "Ditanggung asuransi, bank dan nasabah bebas"], ans: 2,
-        expl: "Dalam mudharabah, kerugian finansial ditanggung pemilik modal (bank). Mudharib hanya kehilangan jerih payahnya — kecuali kerugian akibat kelalaiannya, baru ia wajib mengganti." },
-      { q: "Musyarakah: bank menyetor 80% modal, nasabah 20%. Nisbah laba disepakati 50:50. Bulan ini usaha rugi Rp10.000.000. Berapa kerugian yang ditanggung bank?",
-        opts: ["Rp5.000.000 (mengikuti nisbah laba)", "Rp8.000.000 (mengikuti porsi modal)", "Rp10.000.000 (bank pihak yang lebih kuat)", "Rp2.000.000"], ans: 1,
-        expl: "Kerugian musyarakah selalu dibagi menurut porsi modal: 80% × Rp10.000.000 = Rp8.000.000. Nisbah 50:50 hanya berlaku untuk keuntungan." },
-      { q: "AO sebuah bank syariah langsung menandatangani akad murabahah dengan nasabah, padahal barang belum dibeli bank dan nasabah diminta membeli sendiri tanpa akad wakalah. Penilaian yang tepat:",
-        opts: ["Sah, karena nasabah sudah berjanji membeli", "Sah, murabahah memang tidak mensyaratkan kepemilikan", "Tidak sah — bank menjual barang yang belum dimilikinya", "Sah selama margin disepakati"], ans: 2,
-        expl: "Fatwa DSN-MUI No. 04 mensyaratkan bank memiliki barang terlebih dahulu. Bila nasabah yang membeli, harus ada akad wakalah yang terpisah dan ditandatangani sebelum akad murabahah." },
-      { q: "Klausul akad mudharabah berbunyi: 'Nasabah wajib menyetor Rp1.000.000 per bulan kepada bank sebagai bagi hasil, berapapun hasil usaha.' Klausul ini bermasalah karena…",
-        opts: ["Nominalnya terlalu kecil", "Menetapkan hasil tetap memutus kaitan dengan laba riil dan menyerupai bunga", "Bagi hasil harus dibayar tahunan", "Tidak masalah, yang penting disepakati"], ans: 1,
-        expl: "Bagi hasil wajib berupa persentase (nisbah) dari keuntungan riil. Setoran tetap tanpa memandang hasil usaha adalah ciri pinjaman berbunga, bukan mudharabah." },
-      { q: "Nasabah ijarah menyewa mesin produksi dari bank. Mesin rusak berat karena usia pakai (bukan kelalaian nasabah). Biaya perbaikan besar ditanggung…",
-        opts: ["Nasabah sebagai pemakai", "Bank sebagai pemilik aset", "Dibagi dua", "Dibebankan ke ujrah bulan berikutnya"], ans: 1,
-        expl: "Dalam ijarah, aset tetap milik bank sehingga risiko dan pemeliharaan pokok aset menjadi tanggung jawab bank. Penyewa hanya menanggung kerusakan akibat kelalaiannya dan pemeliharaan ringan." },
-      { q: "Sebuah bank mengenakan denda keterlambatan angsuran murabahah kepada nasabah mampu yang sengaja menunda, lalu mencatat denda itu sebagai pendapatan bank. Menurut Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000, perlakuan yang benar adalah…",
-        opts: ["Sudah benar, denda adalah hak bank", "Denda disalurkan untuk dana sosial, bukan pendapatan bank", "Denda ditambahkan ke margin akad berikutnya", "Denda hanya boleh dikenakan satu kali"], ans: 1,
-        expl: "Sanksi (ta'zir) bagi nasabah mampu yang menunda pembayaran bertujuan mendisiplinkan; dananya wajib disalurkan untuk kepentingan sosial agar tidak menjadi riba bagi bank." },
-      { q: "Pada IMBT, bank dan nasabah sepakat aset beralih ke nasabah di akhir masa sewa. Cara penyusunan akad yang benar adalah…",
-        opts: ["Ijarah dan jual beli digabung dalam satu akad sekaligus", "Cukup kesepakatan lisan karena sudah saling percaya", "Akad ijarah berdiri sendiri; janji (wa'd) pengalihan terpisah, dan pemindahan dilakukan dengan akad hibah/jual beli tersendiri di akhir masa", "Nasabah otomatis menjadi pemilik setelah angsuran sewa terakhir"], ans: 2,
-        expl: "Dua akad tidak boleh digabungkan dalam satu transaksi. Wa'd pengalihan dibuat terpisah dari akad ijarah, dan pemindahan kepemilikan dieksekusi dengan akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27)." },
-      { q: "Nasabah terlambat mengangsur murabahah karena usahanya bangkrut (bukan kesengajaan). Tindakan bank yang sesuai prinsip syariah adalah…",
-        opts: ["Mengenakan denda dan menaikkan margin sisa angsuran", "Menyita seluruh aset nasabah tanpa proses", "Memberi penangguhan/penjadwalan ulang tanpa tambahan beban atas sisa kewajiban", "Membatalkan akad dan menuntut harga jual dua kali lipat"], ans: 2,
-        expl: "QS Al-Baqarah ayat 280 memerintahkan memberi tangguh kepada pihak yang kesulitan. Penjadwalan ulang tidak boleh menambah beban kewajiban nasabah; denda hanya bagi yang mampu tetapi sengaja menunda." }
-    ];
+    /* Bank soal: 100 soal = 78 soal hitungan berparameter + 22 soal konsep.
+       Kunci jawaban soal hitungan dihitung langsung dari rumusnya di bawah
+       ini (bukan ditulis manual), sehingga selalu sesuai rumus yang benar,
+       dan setiap penjelasan menampilkan rumus lengkap dengan tanda kurung.
+       Setiap sesi latihan mengambil 10 soal secara acak dari bank ini dan
+       mengacak urutan pilihan jawabannya — tiap mahasiswa mendapat soal
+       yang berbeda. */
+    var BANK = [];
+    function rpNum(n){ return "Rp" + fmtPlain(n); }
+    function moneyOpts(correct, wrongs){
+      var seen = {}, out = [correct];
+      seen[correct] = 1;
+      wrongs.forEach(function(w){
+        if (!seen[w]){ seen[w] = 1; out.push(w); }
+      });
+      var k = 1;
+      while (out.length < 4){
+        var c = correct + k * 50000;
+        if (!seen[c]){ seen[c] = 1; out.push(c); }
+        k++;
+      }
+      return out.slice(0, 4).map(function(v){ return rpNum(v); });
+    }
+    function addNum(q, correct, wrongs, expl){
+      BANK.push({ q: q, opts: moneyOpts(correct, wrongs), ans: 0, expl: expl });
+    }
+    function addConcept(q, correct, wrongs, expl){
+      BANK.push({ q: q, opts: [correct].concat(wrongs), ans: 0, expl: expl });
+    }
+
+    /* --- Murabahah: angsuran tanpa uang muka. Harga Jual = H + (m% × H); Angsuran = Harga Jual ÷ tenor --- */
+    [["sepeda motor",18000000,10,12],["paket komputer dan laptop",24000000,10,12],
+     ["mesin fotokopi",15000000,20,10],["kendaraan niaga bekas",30000000,10,20],
+     ["peralatan toko",12000000,25,12],["mesin produksi",20000000,15,10],
+     ["mobil operasional bekas",25000000,12,20],["alat berat mini",40000000,10,16],
+     ["sepeda motor matik",9000000,20,12],["peralatan usaha kuliner",50000000,8,25]
+    ].forEach(function(s){
+      var H = s[1], m = s[2], t = s[3], M = H * m / 100, J = H + M, A = J / t;
+      addNum("Nasabah mengajukan murabahah " + s[0] + ". Harga perolehan " + rpNum(H) + ", margin " + m + "%, tenor " + t + " bulan, tanpa uang muka. Berapa angsuran per bulan?",
+        A, [H / t, J, H / t + M],
+        "Harga Jual = " + fmtPlain(H) + " + (" + m + "% × " + fmtPlain(H) + ") = " + rpNum(J) + ". Angsuran = " + fmtPlain(J) + " ÷ " + t + " = " + rpNum(A) + ", tetap setiap bulan sampai lunas.");
+    });
+
+    /* --- Murabahah: harga jual --- */
+    [["stok barang dagangan",10000000,15],["peralatan dapur usaha",8000000,25],
+     ["kendaraan operasional",60000000,10],["laptop",5000000,20],
+     ["mobil",120000000,12],["mesin percetakan",35000000,20]
+    ].forEach(function(s){
+      var H = s[1], m = s[2], M = H * m / 100, J = H + M;
+      addNum("Bank membeli " + s[0] + " seharga " + rpNum(H) + " untuk nasabah dengan akad murabahah dan margin " + m + "% dari harga perolehan. Berapa harga jual yang harus dinyatakan dalam akad?",
+        J, [H, H + 2 * M, H - M],
+        "Harga Jual = " + fmtPlain(H) + " + (" + m + "% × " + fmtPlain(H) + ") = " + rpNum(J) + ". Margin dihitung dari harga perolehan dan wajib disampaikan terbuka kepada nasabah.");
+    });
+
+    /* --- Murabahah dengan uang muka: Angsuran = (Harga Jual − UM) ÷ tenor --- */
+    [["sepeda motor",20000000,10,2000000,10],["mobil bekas",30000000,10,3000000,12],
+     ["mesin produksi",50000000,12,6000000,20],["peralatan kantor",24000000,25,6000000,12],
+     ["sepeda motor",16000000,25,2000000,10],["mobil",100000000,10,10000000,20],
+     ["mesin usaha",45000000,20,9000000,15],["alat berat",80000000,15,12000000,16]
+    ].forEach(function(s){
+      var H = s[1], m = s[2], UM = s[3], t = s[4], M = H * m / 100, J = H + M, S = J - UM, A = S / t;
+      addNum("Murabahah " + s[0] + ": harga perolehan " + rpNum(H) + ", margin " + m + "%, uang muka " + rpNum(UM) + ", tenor " + t + " bulan. Berapa angsuran per bulan?",
+        A, [J / t, (H - UM) / t, S],
+        "Harga Jual = " + fmtPlain(H) + " + (" + m + "% × " + fmtPlain(H) + ") = " + rpNum(J) + ". Uang muka mengurangi jumlah yang diangsur: Sisa = " + fmtPlain(J) + " − " + fmtPlain(UM) + " = " + rpNum(S) + ". Angsuran = " + fmtPlain(S) + " ÷ " + t + " = " + rpNum(A) + ".");
+    });
+
+    /* --- Murabahah margin nominal langsung: Harga Jual = H + margin (Rp) --- */
+    [["kendaraan operasional",40000000,6000000,10],["peralatan usaha",25000000,5000000,10],
+     ["mesin industri",60000000,9000000,20],["sepeda motor",18000000,1800000,12]
+    ].forEach(function(s){
+      var H = s[1], M = s[2], t = s[3], J = H + M, A = J / t;
+      addNum("Murabahah " + s[0] + ": harga perolehan " + rpNum(H) + " dan margin disepakati dalam nominal langsung sebesar " + rpNum(M) + ", tenor " + t + " bulan tanpa uang muka. Berapa angsuran per bulan?",
+        A, [H / t, (H + 2 * M) / t, J],
+        "Harga Jual = " + fmtPlain(H) + " + " + fmtPlain(M) + " = " + rpNum(J) + ". Angsuran = " + fmtPlain(J) + " ÷ " + t + " = " + rpNum(A) + ", tetap setiap bulan sampai lunas.");
+    });
+
+    /* --- Mudharabah: bagian bank = nisbah bank × keuntungan riil --- */
+    [[50000000,30,3000000],[100000000,40,4000000],[75000000,35,2000000],
+     [200000000,25,6000000],[60000000,45,2000000],[80000000,30,5000000],
+     [150000000,55,4000000],[90000000,20,4500000],[120000000,60,2500000],
+     [250000000,40,7500000]
+    ].forEach(function(s){
+      var modal = s[0], nb = s[1], laba = s[2], B = nb * laba / 100;
+      addNum("Sebuah LKS menyalurkan mudharabah " + rpNum(modal) + " dengan nisbah bank:nasabah = " + nb + ":" + (100 - nb) + ". Bulan ini usaha nasabah untung " + rpNum(laba) + ". Berapa bagian bank?",
+        B, [(100 - nb) * laba / 100, nb * modal / 100, laba],
+        "Bagian bank = " + nb + "% × " + rpNum(laba) + " = " + rpNum(B) + ". Bagi hasil dihitung dari keuntungan riil usaha, bukan dari besar modal — nasabah menerima " + (100 - nb) + "% = " + rpNum((100 - nb) * laba / 100) + ".");
+    });
+
+    /* --- Mudharabah: bagian nasabah (mudharib) --- */
+    [[50000000,30,4000000],[100000000,40,5000000],[40000000,25,2000000],[150000000,35,6000000]
+    ].forEach(function(s){
+      var modal = s[0], nb = s[1], laba = s[2], N = (100 - nb) * laba / 100;
+      addNum("Mudharabah " + rpNum(modal) + " dengan nisbah bank:nasabah = " + nb + ":" + (100 - nb) + ". Keuntungan usaha bulan ini " + rpNum(laba) + ". Berapa bagian yang diterima nasabah sebagai mudharib?",
+        N, [nb * laba / 100, (100 - nb) * modal / 100, laba],
+        "Bagian nasabah = " + (100 - nb) + "% × " + rpNum(laba) + " = " + rpNum(N) + ". Nisbah selalu diterapkan pada keuntungan riil, bukan pada modal.");
+    });
+
+    /* --- Musyarakah: keuntungan menurut nisbah kesepakatan, bukan porsi modal --- */
+    [[150000000,50000000,60,6000000],[100000000,100000000,60,5000000],
+     [200000000,50000000,70,4000000],[90000000,60000000,55,2000000],
+     [120000000,80000000,45,6000000],[140000000,60000000,65,3000000],
+     [80000000,120000000,55,7500000],[300000000,100000000,60,2400000]
+    ].forEach(function(s){
+      var mb = s[0], mn = s[1], nb = s[2], laba = s[3];
+      var porsi = Math.round(mb / (mb + mn) * 100), B = nb * laba / 100;
+      addNum("Musyarakah: modal bank " + rpNum(mb) + " dan modal nasabah " + rpNum(mn) + ", tetapi nisbah keuntungan disepakati bank:nasabah = " + nb + ":" + (100 - nb) + ". Keuntungan bulan ini " + rpNum(laba) + ". Berapa bagian bank?",
+        B, [porsi * laba / 100, (100 - nb) * laba / 100, laba],
+        "Bagian bank = " + nb + "% × " + rpNum(laba) + " = " + rpNum(B) + ". Keuntungan dibagi menurut nisbah kesepakatan (" + nb + ":" + (100 - nb) + "), yang boleh berbeda dari porsi modal (" + porsi + ":" + (100 - porsi) + ").");
+    });
+
+    /* --- Musyarakah: kerugian selalu menurut porsi modal (bagian bank) --- */
+    [[80,50,10000000],[75,60,8000000],[60,50,5000000],[70,40,6000000],
+     [90,75,20000000],[65,50,4000000],[55,70,10000000],[85,60,12000000]
+    ].forEach(function(s){
+      var p = s[0], nb = s[1], rugi = s[2], B = p * rugi / 100;
+      addNum("Musyarakah: bank menyetor " + p + "% modal dan nasabah " + (100 - p) + "%. Nisbah laba disepakati " + nb + ":" + (100 - nb) + ". Bulan ini usaha rugi " + rpNum(rugi) + ". Berapa kerugian yang ditanggung bank?",
+        B, [nb * rugi / 100, (100 - p) * rugi / 100, rugi],
+        "Kerugian musyarakah selalu dibagi menurut porsi modal, bukan nisbah laba: " + p + "% × " + rpNum(rugi) + " = " + rpNum(B) + ". Nisbah " + nb + ":" + (100 - nb) + " hanya berlaku untuk keuntungan.");
+    });
+
+    /* --- Musyarakah: kerugian menurut porsi modal (bagian nasabah) --- */
+    [[80,50,10000000],[75,60,8000000],[60,45,15000000],[70,55,9000000]
+    ].forEach(function(s){
+      var p = s[0], nb = s[1], rugi = s[2], N = (100 - p) * rugi / 100;
+      addNum("Musyarakah dengan porsi modal bank " + p + "% dan nasabah " + (100 - p) + "% (nisbah laba " + nb + ":" + (100 - nb) + "). Usaha rugi " + rpNum(rugi) + " bulan ini. Berapa kerugian yang ditanggung nasabah?",
+        N, [p * rugi / 100, (100 - nb) * rugi / 100, rugi],
+        "Bagian rugi nasabah = " + (100 - p) + "% × " + rpNum(rugi) + " = " + rpNum(N) + ", mengikuti porsi modalnya — bukan nisbah laba dan bukan dibagi rata.");
+    });
+
+    /* --- Ijarah: ujrah per bulan = (persen ujrah × harga aset) ÷ tenor --- */
+    [["mesin produksi",240000000,20,24],["kendaraan operasional",120000000,25,20],
+     ["peralatan kantor",60000000,20,12],["ruko",300000000,30,30],
+     ["mobil",90000000,20,18],["alat berat",150000000,24,25],
+     ["mesin pabrik",200000000,18,20],["kendaraan niaga",48000000,25,16]
+    ].forEach(function(s){
+      var H = s[1], p = s[2], t = s[3], TU = H * p / 100, U = TU / t;
+      addNum("Bank membeli " + s[0] + " seharga " + rpNum(H) + " lalu menyewakannya kepada nasabah (ijarah). Total ujrah disepakati " + p + "% dari harga aset selama tenor " + t + " bulan. Berapa ujrah per bulan?",
+        U, [H / t, TU, (H + TU) / t],
+        "Total ujrah = " + p + "% × " + rpNum(H) + " = " + rpNum(TU) + ". Ujrah per bulan = " + fmtPlain(TU) + " ÷ " + t + " = " + rpNum(U) + ". Yang dibayar nasabah adalah sewa manfaat aset, bukan angsuran harga aset.");
+    });
+
+    /* --- Ijarah: total ujrah selama masa sewa --- */
+    [[2000000,24],[1500000,18],[3500000,24],[750000,36]
+    ].forEach(function(s){
+      var u = s[0], t = s[1], T = u * t;
+      addNum("Nasabah menyewa aset dengan ujrah " + rpNum(u) + " per bulan selama " + t + " bulan. Berapa total ujrah yang diterima bank selama masa sewa?",
+        T, [u, u * 12, u * t / 12],
+        "Total ujrah = " + rpNum(u) + " × " + t + " bulan = " + rpNum(T) + ".");
+    });
+
+    /* --- IMBT: total = (ujrah × tenor) + harga beli akhir; hibah tanpa tambahan biaya --- */
+    [[2000000,24,1000000],[1500000,36,2000000],[3000000,12,5000000]
+    ].forEach(function(s){
+      var u = s[0], t = s[1], beli = s[2], T = u * t + beli;
+      addNum("IMBT dengan ujrah " + rpNum(u) + " per bulan selama " + t + " bulan. Di akhir masa sewa nasabah membeli aset seharga " + rpNum(beli) + ". Berapa total pembayaran nasabah sampai aset menjadi miliknya?",
+        T, [u * t, (u + beli) * t, beli],
+        "Total = (" + rpNum(u) + " × " + t + ") + " + rpNum(beli) + " = " + rpNum(u * t) + " + " + rpNum(beli) + " = " + rpNum(T) + ". Harga beli dibayar sekali di akhir masa sewa melalui akad jual beli tersendiri, bukan setiap bulan.");
+    });
+    (function(){
+      var u = 2500000, t = 20, T = u * t;
+      addNum("IMBT dengan ujrah " + rpNum(u) + " per bulan selama " + t + " bulan, dan pengalihan kepemilikan di akhir masa sewa dilakukan dengan akad hibah. Berapa total pembayaran nasabah?",
+        T, [T + 1000000, u * (t + 1), u],
+        "Pengalihan dengan hibah tidak menambah biaya pembelian: Total = " + rpNum(u) + " × " + t + " = " + rpNum(T) + ". Aset berpindah melalui akad hibah tersendiri di akhir masa sewa.");
+    })();
+
+    /* --- Soal konsep & fikih akad (22 soal) --- */
+    addConcept("Sebuah usaha mudharabah bulan ini rugi Rp2.000.000 tanpa kelalaian nasabah (mudharib). Siapa yang menanggung kerugian finansial itu?",
+      "Bank sebagai shahibul maal",
+      ["Nasabah, karena ia yang mengelola", "Dibagi dua sama besar", "Ditanggung asuransi, bank dan nasabah bebas"],
+      "Dalam mudharabah, kerugian finansial ditanggung pemilik modal (bank). Mudharib hanya kehilangan jerih payahnya — kecuali kerugian akibat kelalaiannya, baru ia wajib mengganti.");
+    addConcept("AO sebuah bank syariah langsung menandatangani akad murabahah dengan nasabah, padahal barang belum dibeli bank dan nasabah diminta membeli sendiri tanpa akad wakalah. Penilaian yang tepat:",
+      "Tidak sah — bank menjual barang yang belum dimilikinya",
+      ["Sah, karena nasabah sudah berjanji membeli", "Sah, murabahah memang tidak mensyaratkan kepemilikan", "Sah selama margin disepakati"],
+      "Fatwa DSN-MUI No. 04 mensyaratkan bank memiliki barang terlebih dahulu. Bila nasabah yang membeli, harus ada akad wakalah yang terpisah dan ditandatangani sebelum akad murabahah.");
+    addConcept("Klausul akad mudharabah berbunyi: 'Nasabah wajib menyetor Rp1.000.000 per bulan kepada bank sebagai bagi hasil, berapapun hasil usaha.' Klausul ini bermasalah karena…",
+      "Menetapkan hasil tetap memutus kaitan dengan laba riil dan menyerupai bunga",
+      ["Nominalnya terlalu kecil", "Bagi hasil harus dibayar tahunan", "Tidak masalah, yang penting disepakati"],
+      "Bagi hasil wajib berupa persentase (nisbah) dari keuntungan riil. Setoran tetap tanpa memandang hasil usaha adalah ciri pinjaman berbunga, bukan mudharabah.");
+    addConcept("Nasabah ijarah menyewa mesin produksi dari bank. Mesin rusak berat karena usia pakai (bukan kelalaian nasabah). Biaya perbaikan besar ditanggung…",
+      "Bank sebagai pemilik aset",
+      ["Nasabah sebagai pemakai", "Dibagi dua", "Dibebankan ke ujrah bulan berikutnya"],
+      "Dalam ijarah, aset tetap milik bank sehingga risiko dan pemeliharaan pokok aset menjadi tanggung jawab bank. Penyewa hanya menanggung kerusakan akibat kelalaiannya dan pemeliharaan ringan.");
+    addConcept("Sebuah bank mengenakan denda keterlambatan angsuran murabahah kepada nasabah mampu yang sengaja menunda, lalu mencatat denda itu sebagai pendapatan bank. Menurut Fatwa DSN-MUI No. 17/DSN-MUI/IX/2000, perlakuan yang benar adalah…",
+      "Denda disalurkan untuk dana sosial, bukan pendapatan bank",
+      ["Sudah benar, denda adalah hak bank", "Denda ditambahkan ke margin akad berikutnya", "Denda hanya boleh dikenakan satu kali"],
+      "Sanksi (ta'zir) bagi nasabah mampu yang menunda pembayaran bertujuan mendisiplinkan; dananya wajib disalurkan untuk kepentingan sosial agar tidak menjadi riba bagi bank.");
+    addConcept("Pada IMBT, bank dan nasabah sepakat aset beralih ke nasabah di akhir masa sewa. Cara penyusunan akad yang benar adalah…",
+      "Akad ijarah berdiri sendiri; janji (wa'd) pengalihan terpisah, dan pemindahan dilakukan dengan akad hibah/jual beli tersendiri di akhir masa",
+      ["Ijarah dan jual beli digabung dalam satu akad sekaligus", "Cukup kesepakatan lisan karena sudah saling percaya", "Nasabah otomatis menjadi pemilik setelah angsuran sewa terakhir"],
+      "Dua akad tidak boleh digabungkan dalam satu transaksi. Wa'd pengalihan dibuat terpisah dari akad ijarah, dan pemindahan kepemilikan dieksekusi dengan akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27).");
+    addConcept("Nasabah terlambat mengangsur murabahah karena usahanya bangkrut (bukan kesengajaan). Tindakan bank yang sesuai prinsip syariah adalah…",
+      "Memberi penangguhan/penjadwalan ulang tanpa tambahan beban atas sisa kewajiban",
+      ["Mengenakan denda dan menaikkan margin sisa angsuran", "Menyita seluruh aset nasabah tanpa proses", "Membatalkan akad dan menuntut harga jual dua kali lipat"],
+      "QS Al-Baqarah ayat 280 memerintahkan memberi tangguh kepada pihak yang kesulitan. Penjadwalan ulang tidak boleh menambah beban kewajiban nasabah; denda hanya bagi yang mampu tetapi sengaja menunda.");
+    addConcept("Murabahah disebut jual beli amanah. Konsekuensi yang benar bagi bank adalah…",
+      "Bank wajib menyampaikan harga perolehan dan margin secara jujur kepada nasabah",
+      ["Bank boleh menyembunyikan harga perolehan agar margin lebih besar", "Bank cukup menyampaikan harga jual akhir saja", "Kejujuran harga hanya berlaku bila nasabah bertanya"],
+      "Dalam murabahah, harga perolehan dan margin adalah amanah yang wajib dibuka sejak akad (Fatwa DSN-MUI No. 04). Menyembunyikannya termasuk tadlis dan merusak keabsahan jual beli amanah.");
+    addConcept("Nasabah melunasi murabahah lebih cepat dari jadwal. Perlakuan yang sesuai Fatwa DSN-MUI No. 04 adalah…",
+      "Bank boleh memberi potongan (muqasah) dari sisa kewajiban, tetapi potongan itu tidak boleh diperjanjikan di awal akad",
+      ["Bank wajib memberi potongan sebesar margin yang belum berjalan, dan dicantumkan di akad", "Nasabah dikenai denda karena melunasi lebih awal", "Sisa margin tetap wajib dibayar penuh tanpa boleh ada potongan apa pun"],
+      "Muqasah adalah kebijakan sukarela bank saat pelunasan dipercepat; bila diperjanjikan di awal, ia berubah menjadi syarat yang menyerupai bunga. Denda pelunasan awal tidak dikenal dalam murabahah.");
+    addConcept("Dalam musyarakah, modal bank 75% dan nasabah 25%, tetapi nisbah keuntungan disepakati 60:40. Menurut Fatwa DSN-MUI No. 08, kesepakatan ini…",
+      "Sah — nisbah keuntungan boleh berbeda dari porsi modal selama disepakati",
+      ["Tidak sah — nisbah laba harus selalu sama dengan porsi modal", "Sah hanya bila nisbah mengikuti pihak yang bekerja", "Tidak sah — nisbah harus selalu 50:50"],
+      "Keuntungan dibagi menurut nisbah kesepakatan dan boleh menyimpang dari porsi modal; yang wajib mengikuti porsi modal hanyalah pembagian kerugian.");
+    addConcept("Klausul musyarakah berbunyi: 'Pihak kedua menjamin modal bank kembali utuh apapun hasil usaha.' Penilaian yang tepat:",
+      "Klausul tidak sah — mitra tidak boleh menjamin modal mitra lain, kecuali kerugian akibat kelalaiannya sendiri",
+      ["Sah, karena melindungi bank", "Sah bila dibuat secara tertulis", "Tidak sah hanya bila modalnya besar"],
+      "Jaminan pengembalian modal menghapus unsur risiko (dhaman) yang menjadi dasar kehalalan keuntungan. Jaminan hanya berlaku atas kerugian akibat ta'addi, taqshir, atau pelanggaran syarat oleh pihak yang bersangkutan.");
+    addConcept("Pada mudharabah muqayyadah, shahibul maal menetapkan modal hanya boleh dipakai untuk usaha kuliner halal di kota tertentu. Ketentuan ini…",
+      "Diperbolehkan — pembatasan jenis usaha, tempat, atau waktu adalah ciri muqayyadah",
+      ["Dilarang — mudharib harus bebas sepenuhnya", "Mengubah akad menjadi ijarah", "Hanya boleh bila nisbah ikut diubah"],
+      "Mudharabah muqayyadah memang memberi batasan yang mengikat mudharib; pelanggaran atas batasan itu membuat mudharib bertanggung jawab atas kerugian. Kebebasan penuh adalah ciri mudharabah muthlaqah.");
+    addConcept("Akad ijarah ditandatangani dengan ujrah ditulis 'sebesar keikhlasan penyewa setiap bulan'. Status akad ini:",
+      "Cacat — ujrah harus jelas nominal dan jangka waktunya agar tidak mengandung gharar",
+      ["Sah, karena kedua pihak sama-sama rela", "Sah, ujrah boleh ditentukan belakangan", "Otomatis berubah menjadi akad hibah"],
+      "Ujrah adalah harga atas manfaat aset; ketidakjelasannya menimbulkan gharar dan perselisihan. Fatwa DSN-MUI No. 09 mensyaratkan ujrah yang jelas dan disepakati di awal.");
+    addConcept("IMBT dengan pengalihan melalui hibah di akhir masa sewa dilaksanakan dengan cara…",
+      "Akad hibah tersendiri dibuat di akhir masa sewa; selama sewa berjalan, akad yang berlaku hanya ijarah",
+      ["Kepemilikan berpindah otomatis sejak akad ijarah ditandatangani", "Hibah digabung ke dalam akad ijarah sejak awal", "Cukup dengan janji lisan tanpa akad apa pun"],
+      "Wa'd pengalihan dibuat terpisah dari akad ijarah, dan eksekusi hibahnya memakai akad tersendiri di akhir masa sewa (Fatwa DSN-MUI No. 27). Menggabungkan dua akad dalam satu transaksi dilarang.");
+    addConcept("Nasabah membutuhkan barang yang tidak tersedia di bank. Urutan akad yang benar agar murabahah sah adalah…",
+      "Akad wakalah ditandatangani dulu (bank mewakilkan pembelian kepada nasabah atas nama bank), baru kemudian akad murabahah",
+      ["Murabahah dulu, wakalah menyusul belakangan", "Cukup murabahah saja, kepemilikan dianggap ada", "Nasabah membeli atas nama sendiri lalu bank mengganti biayanya"],
+      "Bank harus lebih dulu memiliki barang. Wakalah menjembatani pembelian oleh nasabah atas nama bank, dan harus mendahului akad murabahah (Fatwa DSN-MUI No. 04).");
+    addConcept("Barang murabahah yang sudah dibeli bank rusak di gudang sebelum diserahkan kepada nasabah. Risiko kerugian ditanggung…",
+      "Bank — barang masih milik dan dalam penguasaan bank sebelum serah terima",
+      ["Nasabah, karena ia yang memesan barang", "Dibagi dua antara bank dan nasabah", "Supplier dalam segala keadaan"],
+      "Risiko mengikuti kepemilikan (al-kharaj bi al-dhaman). Sebelum serah terima (qabd), barang dan risikonya ada pada bank sebagai penjual.");
+    addConcept("Sanksi denda (ta'zir) dalam pembiayaan syariah hanya boleh dikenakan kepada nasabah yang…",
+      "Mampu membayar tetapi sengaja menunda-nunda pembayaran",
+      ["Terlambat karena usahanya sedang merugi", "Baru pertama kali terlambat membayar", "Mengajukan permohonan penjadwalan ulang"],
+      "Fatwa DSN-MUI No. 17 membatasi ta'zir pada nasabah mampu yang beritikad tidak baik. Nasabah yang benar-benar kesulitan justru wajib diberi kelonggaran (QS Al-Baqarah: 280).");
+    addConcept("Kerugian mudharabah terbukti terjadi karena mudharib memakai dana di luar kesepakatan (mukhalafah). Akibatnya…",
+      "Mudharib wajib mengganti kerugian tersebut",
+      ["Tetap ditanggung bank seluruhnya", "Akad otomatis berubah menjadi musyarakah", "Kerugian dibagi menurut nisbah"],
+      "Pengecualian tanggung jawab mudharib gugur bila ada ta'addi (melampaui batas), taqshir (lalai), atau mukhalafah (melanggar syarat) — dalam kondisi itu mudharib menanggung kerugian yang timbul.");
+    addConcept("Ciri khas musyarakah mutanaqishah (MMQ) yang dipakai pada pembiayaan kepemilikan rumah adalah…",
+      "Porsi kepemilikan nasabah atas aset bertambah bertahap seiring pembelian bagian bank, sementara porsi bank menyusut",
+      ["Modal bank dan nasabah selalu tetap sampai akhir masa", "Nasabah menyewa selamanya tanpa pernah memiliki aset", "Keuntungan dibagi menurut porsi modal yang berubah-ubah"],
+      "Pada MMQ, nasabah secara berkala membeli unit kepemilikan bank hingga aset menjadi miliknya penuh; selama masa itu ia juga membayar ujrah atas porsi aset bank yang ia manfaatkan.");
+    addConcept("Selama masa ijarah, biaya pemeliharaan ringan harian aset (misalnya oli dan pembersihan rutin kendaraan operasional) ditanggung…",
+      "Penyewa — pemeliharaan ringan akibat pemakaian menjadi bebannya",
+      ["Bank dalam segala hal", "Dibagi dua sama besar", "Ditangguhkan sampai akhir masa sewa"],
+      "Pemilik (bank) menanggung pemeliharaan pokok dan risiko aset; penyewa menanggung pemeliharaan ringan yang timbul dari pemakaiannya serta kerusakan akibat kelalaiannya.");
+    addConcept("Setelah akad murabahah berjalan, harga pasar barang naik tajam dan bank ingin menaikkan margin di tengah jalan. Sikap yang benar:",
+      "Tidak boleh — harga jual murabahah tetap sebagaimana disepakati sejak akad sampai lunas",
+      ["Boleh bila nasabah menyetujui secara lisan", "Boleh satu kali selama tenor berjalan", "Boleh dengan menambah tenor angsuran"],
+      "Harga jual adalah utang tetap nasabah sejak akad. Mengubahnya di tengah jalan menambah beban tanpa akad jual beli baru dan menyerupai praktik riba.");
+    addConcept("Nasabah membatalkan pembelian setelah bank membeli barang murabahah dan membayar urbun (uang muka). Perlakuan urbun menurut Fatwa DSN-MUI No. 04:",
+      "Bank hanya boleh mengambil sebesar kerugian riil yang dialaminya; kelebihan urbun dikembalikan kepada nasabah",
+      ["Seluruh urbun otomatis hangus menjadi milik bank", "Urbun dikembalikan penuh apapun yang terjadi", "Urbun dicatat sebagai pendapatan denda bank"],
+      "Urbun berfungsi sebagai jaminan keseriusan, bukan alat menghukum. Bank hanya berhak atas ganti kerugian riil akibat pembatalan; bila urbun kurang dari kerugian, bank dapat menuntut sisanya, dan bila lebih, sisanya tetap hak nasabah.");
+
+    function shuffleArr(a){
+      for (var i = a.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1)), tmp = a[i];
+        a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    var QUIZ = [];
+    function newSession(){
+      QUIZ = shuffleArr(BANK.slice()).slice(0, 10).map(function(item){
+        var order = shuffleArr(item.opts.map(function(_, i){ return i; }));
+        return { q: item.q, expl: item.expl,
+                 opts: order.map(function(i){ return item.opts[i]; }),
+                 ans: order.indexOf(0) };
+      });
+    }
     var qi = 0, qScore = 0, qAnswered = false;
     function renderQuiz(){
       var item = QUIZ[qi];
@@ -1209,16 +1449,18 @@
       }
     });
     $("quiz-restart").addEventListener("click", function(){
+      newSession();
       qi = 0; qScore = 0;
       $("quiz-done").classList.add("hidden");
       $("quiz-box").classList.remove("hidden");
       renderQuiz();
     });
+    newSession();
     renderQuiz();
     </script>
 
 <script>
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.0.4";
 const RELEASES_URL = "https://github.com/elhakim45/mizan-produk-lks/releases/latest";
 async function checkUpdate(manual){
   const status = document.getElementById("updateStatus");
